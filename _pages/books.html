@@ -17,6 +17,18 @@ author_profile: false
   </dl>
 </section>
 
+<section class="lp-wrap lp-section" id="year-in-books">
+  <h2>My years in books</h2>
+  <div class="bk-years">
+    {% for y in site.data.reading_years %}
+    <a class="bk-year" href="{{ base_path }}/images/books/{{ y.year }}-in-books.jpg">
+      <img src="{{ base_path }}/images/books/{{ y.year }}-in-books.jpg" width="1200" height="1511" loading="lazy" alt="My {{ y.year }} in books: covers of the {{ y.books }} books I read, {{ y.pages }} pages in total">
+      <span class="bk-meta">{{ y.year }} · {{ y.books }} books · {{ y.pages }} pages</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
 <section class="lp-wrap hub-tools">
   <label class="gv-search hub-search">
     <span class="t-dim" aria-hidden="true">⌕</span>

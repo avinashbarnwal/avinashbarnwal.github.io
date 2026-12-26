@@ -92,6 +92,26 @@
   font-size: 0.68em;
   color: $sr-text-3;
 }
+.bk-years {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.6em 1.2em;
+}
+.bk-year {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  &:hover { color: inherit; }
+  &:hover img { transform: translateY(-4px); }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(30, 32, 51, 0.18);
+    transition: transform 0.25s;
+  }
+}
 .bk-book--0 .bk-cover { background: linear-gradient(160deg, #4250d5, #1e2033); }
 .bk-book--1 .bk-cover { background: linear-gradient(160deg, #e96c2f, #a5460f); }
 .bk-book--2 .bk-cover { background: linear-gradient(160deg, #1e2033, #3333cc); }
@@ -299,7 +319,7 @@
   .hub-year .hub-grid { grid-column: auto; }
 }
 @media (max-width: 560px) {
-  .bk-shelf { grid-template-columns: repeat(2, 1fr); gap: 1.2em 0.9em; }
+  .bk-shelf, .bk-years { grid-template-columns: repeat(2, 1fr); gap: 1.2em 0.9em; }
   .tc-card { flex-direction: column; align-items: flex-start; }
 }
 

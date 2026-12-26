@@ -1,0 +1,16 @@
+# Yearly Goodreads posters shown on /books/. Poster file: images/books/<year>-in-books.jpg
+- year: 2026
+  books: 21
+  pages: "6,764"
+- year: 2025
+  books: 36
+  pages: "10,534"
+- year: 2024
+  books: 55
+  pages: "16,584"
+- year: 2023
+  books: 39
+  pages: "10,179"
+- year: 2022
+  books: 41
+  pages: "10,167"
