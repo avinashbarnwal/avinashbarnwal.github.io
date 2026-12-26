@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/hbr_guide_generative_ai_managers
 date: 2026-03-24
+book_cover: hbr_guide_generative_ai_managers.jpg
 ---
 
 *By Elisa Farri*

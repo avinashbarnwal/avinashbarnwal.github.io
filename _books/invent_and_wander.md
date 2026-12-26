@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/invent_and_wander
 date: 2026-03-16
+book_cover: invent_and_wander.jpg
 ---
 
 *By Jeff Bezos*

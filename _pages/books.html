@@ -8,59 +8,133 @@ author_profile: false
 
 {% include base_path %}
 {% assign books = site.books | sort: "date" | reverse %}
-{% assign newest = books | first %}{% assign oldest = books | last %}
-{% include hub-hero.html eyebrow="Bookshelf" title="Books" sub="Notes and key ideas from books on leadership, business, communication and life." %}
-<section class="lp-wrap">
-  <dl class="gv-stats">
-    <div><dt>{{ books.size }}</dt><dd>books summarised</dd></div>
-    <div><dt>{{ oldest.date | date: "%Y" }}–{{ newest.date | date: "%y" }}</dt><dd>reading years</dd></div>
-  </dl>
-</section>
+{% assign years = site.data.reading_years %}
+{% assign total_books = 0 %}{% assign total_pages = 0 %}{% assign most = 0 %}
+{% for y in years %}
+  {% assign total_books = total_books | plus: y.books %}
+  {% assign total_pages = total_pages | plus: y.pages %}
+  {% if y.books > most %}{% assign most = y.books %}{% endif %}
+{% endfor %}
+{% assign first_year = years | last %}
 
-<section class="lp-wrap lp-section" id="year-in-books">
-  <h2>My years in books</h2>
-  <div class="bk-years">
-    {% for y in site.data.reading_years %}
-    <a class="bk-year" href="{{ base_path }}/images/books/{{ y.year }}-in-books.jpg">
-      <img src="{{ base_path }}/images/books/{{ y.year }}-in-books.jpg" width="1200" height="1511" loading="lazy" alt="My {{ y.year }} in books: covers of the {{ y.books }} books I read, {{ y.pages }} pages in total">
-      <span class="bk-meta">{{ y.year }} · {{ y.books }} books · {{ y.pages }} pages</span>
-    </a>
+<section class="lp-wrap bk-top" id="bk-top">
+  <div class="bk-intro">
+    <h1>Books</h1>
+    <p>I have read {{ total_books }} books and {% include thousands.html n=total_pages %} pages since {{ first_year.year }}. My notes on {{ books.size }} books are below.</p>
+    <ul class="bk-years">
+      {% for y in years %}
+      <li><a href="#shelf-{{ y.year }}" data-year="{{ y.year }}">
+        <span class="bk-years__y">{{ y.year }}</span>
+        <span class="bk-years__track"><span style="width: {{ y.books | times: 100 | divided_by: most }}%"></span></span>
+        <span class="bk-years__n">{{ y.books }} books</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="bk-shelves">
+    {% for y in years %}
+    <figure class="bk-panel{% if forloop.first %} is-on{% endif %}" id="shelf-{{ y.year }}">
+      <figcaption>
+        <strong>{{ y.year }}</strong>
+        <span>{% include thousands.html n=y.pages %} pages</span>
+        <span>{{ y.rating }} average rating</span>
+      </figcaption>
+      <img src="{{ base_path }}/images/books/{{ y.year }}-shelf.jpg" width="1400" height="976"{% unless forloop.first %} loading="lazy"{% endunless %} alt="Shelves holding the covers of the {{ y.books }} books I read in {{ y.year }}">
+      <p><span>Longest: {{ y.longest }}, {{ y.longest_pages }} pages</span> <a href="{{ base_path }}/images/books/{{ y.year }}-in-books.jpg">Full {{ y.year }} poster</a></p>
+    </figure>
     {% endfor %}
   </div>
 </section>
 
-<section class="lp-wrap hub-tools">
-  <label class="gv-search hub-search">
-    <span class="t-dim" aria-hidden="true">⌕</span>
-    <input id="bk-search" type="search" placeholder="Search books…" aria-label="Search books">
-  </label>
-</section>
+<section class="lp-wrap bk-notes" id="notes">
+  <div class="bk-bar">
+    <h2>Notes and summaries</h2>
+    <label class="gv-search">
+      <span class="t-dim" aria-hidden="true">⌕</span>
+      <input id="bk-search" type="search" placeholder="Search title, author or idea" aria-label="Search book notes">
+    </label>
+  </div>
 
-<section class="lp-wrap lp-section bk-shelf" id="bk-shelf">
-  {% for b in books %}
-  {% assign hue = forloop.index0 | modulo: 6 %}
-  {% assign parts = b.title | split: ":" %}
-  {% if parts.size == 1 and b.title contains "(" %}{% assign parts = b.title | remove: ")" | split: "(" %}{% endif %}
-  <a class="bk-book bk-book--{{ hue }}" href="{{ base_path }}{{ b.url }}" data-search="{{ b.title | downcase | escape }} {{ b.content | strip_html | strip_newlines | truncatewords: 40, '' | downcase | escape }}">
-    <span class="bk-cover">
-      <span class="bk-cover__title">{{ parts[0] | strip }}</span>
-      {% if parts.size > 1 %}<span class="bk-cover__sub">{{ parts[1] | strip }}</span>{% endif %}
-    </span>
-    <span class="bk-meta">Read {{ b.date | date: "%b %Y" }}</span>
-  </a>
+  {% assign groups = books | group_by_exp: "b", "b.date | date: '%Y'" %}
+  {% for g in groups %}
+  <section class="bk-group">
+    <h3>{{ g.name }} <span>{{ g.items.size }} {% if g.items.size == 1 %}note{% else %}notes{% endif %}</span></h3>
+    <div class="bk-grid">
+      {% for b in g.items %}
+      {% assign parts = b.title | split: ":" %}
+      {% if parts.size == 1 and b.title contains "(" %}{% assign parts = b.title | remove: ")" | split: "(" %}{% endif %}
+      {% assign head = parts[0] | strip %}
+      {% assign sub = b.title | remove_first: parts[0] | remove_first: ":" | remove_first: "(" | remove: ")" | strip %}
+      {% comment %} Newer notes open with "By <author>" and a one-line summary. {% endcomment %}
+      {% assign paras = b.content | split: "</p>" %}
+      {% assign byline = paras[0] | strip_html | strip %}
+      {% assign by = byline | slice: 0, 3 %}
+      <a class="bk-card" href="{{ base_path }}{{ b.url }}" data-search="{{ b.title | downcase | escape }} {{ b.content | strip_html | strip_newlines | truncatewords: 150, '' | downcase | escape }}">
+        {% if b.book_cover %}
+        <img src="{{ base_path }}/images/books/covers/{{ b.book_cover }}" alt="" width="250" height="375" loading="lazy">
+        {% else %}
+        <span class="bk-blank" aria-hidden="true">{{ head }}</span>
+        {% endif %}
+        <span class="bk-card__text">
+          <strong>{{ head }}</strong>
+          {% if by == "By " %}
+          <span class="bk-card__by">{{ byline | remove_first: "By " }}</span>
+          <span class="bk-card__sum">{{ paras[1] | strip_html | strip }}</span>
+          {% elsif sub != "" %}
+          <span class="bk-card__sum">{{ sub }}</span>
+          {% endif %}
+          <span class="bk-card__date">{{ b.date | date: "%B %Y" }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
   {% endfor %}
+  <p class="bk-none" id="bk-none" role="status" hidden>No notes match that search.</p>
 </section>
 
 <script>
 (function () {
-  /* Search filter. Block comments only. */
-  var input = document.getElementById("bk-search");
-  var books = document.querySelectorAll(".bk-book");
-  input.addEventListener("input", function () {
-    var q = input.value.trim().toLowerCase();
-    for (var i = 0; i < books.length; i++) {
-      books[i].style.display = !q || books[i].getAttribute("data-search").indexOf(q) !== -1 ? "" : "none";
+  /* Year switcher: without JS every shelf shows, one after another. */
+  var top = document.getElementById("bk-top");
+  var links = top.querySelectorAll("[data-year]");
+  function show(year) {
+    for (var i = 0; i < links.length; i++) {
+      var y = links[i].getAttribute("data-year");
+      links[i].setAttribute("aria-pressed", y === year ? "true" : "false");
+      document.getElementById("shelf-" + y).classList.toggle("is-on", y === year);
     }
+  }
+  for (var i = 0; i < links.length; i++) {
+    links[i].setAttribute("role", "button");
+    links[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      show(this.getAttribute("data-year"));
+    });
+    links[i].addEventListener("keydown", function (e) {
+      if (e.key === " ") { e.preventDefault(); this.click(); }
+    });
+  }
+  top.classList.add("is-js");
+  var asked = /^#shelf-(\d{4})$/.exec(location.hash);
+  show(asked && document.getElementById("shelf-" + asked[1]) ? asked[1] : links[0].getAttribute("data-year"));
+
+  /* Search: hides cards, then any year left empty. */
+  var groups = document.querySelectorAll(".bk-group");
+  document.getElementById("bk-search").addEventListener("input", function () {
+    var q = this.value.trim().toLowerCase(), total = 0;
+    for (var g = 0; g < groups.length; g++) {
+      var cards = groups[g].querySelectorAll(".bk-card"), hits = 0;
+      for (var c = 0; c < cards.length; c++) {
+        var hit = !q || cards[c].getAttribute("data-search").indexOf(q) !== -1;
+        cards[c].hidden = !hit;
+        if (hit) hits++;
+      }
+      groups[g].hidden = !hits;
+      groups[g].querySelector("h3 span").textContent = hits + (hits === 1 ? " note" : " notes");
+      total += hits;
+    }
+    document.getElementById("bk-none").hidden = total > 0;
   });
 })();
 </script>

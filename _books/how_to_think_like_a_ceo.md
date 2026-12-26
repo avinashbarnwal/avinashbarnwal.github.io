@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/how_to_think_like_a_ceo
 date: 2026-05-30
+book_cover: how_to_think_like_a_ceo.jpg
 ---
 
 *By D.A. Benton*

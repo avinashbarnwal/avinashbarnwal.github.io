@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/how_to_win_friends_influence_ppl
 date: 2022-03-26
+book_cover: how_to_win_friends_influence_ppl.jpg
 ---
 
 ## SIX WAYS TO MAKE PEOPLE LIKE YOU PRINCIPLE 

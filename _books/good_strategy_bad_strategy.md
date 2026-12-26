@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/good_strategy_bad_strategy
 date: 2026-06-13
+book_cover: good_strategy_bad_strategy.jpg
 ---
 
 *By Richard P. Rumelt*

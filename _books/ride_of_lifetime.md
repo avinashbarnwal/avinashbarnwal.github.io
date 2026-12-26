@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/ride_of_a_lifetime
 date: 2022-12-30
+book_cover: ride_of_lifetime.jpg
 ---
 
 

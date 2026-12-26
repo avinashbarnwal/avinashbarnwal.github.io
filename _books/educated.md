@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/educated
 date: 2026-02-05
+book_cover: educated.jpg
 ---
 
 *By Tara Westover*

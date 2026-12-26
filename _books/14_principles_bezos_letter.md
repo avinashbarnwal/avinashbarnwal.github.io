@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/14_principles_bezos_letter
 date: 2022-01-26
+book_cover: 14_principles_bezos_letter.jpg
 ---
 
 ## Test

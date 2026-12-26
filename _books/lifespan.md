@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/lifespan
 date: 2026-02-16
+book_cover: lifespan.jpg
 ---
 
 *By David A. Sinclair*

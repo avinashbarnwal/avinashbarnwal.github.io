@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/no_ego_leadership
 date: 2022-01-26
+book_cover: no_ego.jpg
 ---
 
 ## Conclusions

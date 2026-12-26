@@ -4,6 +4,7 @@ collection: books
 type: "Fictional"
 permalink: /books/the_correspondent
 date: 2026-10-11
+book_cover: the_correspondent.jpg
 ---
 
 *By Virginia Evans*

@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/make_it_snow
 date: 2026-02-15
+book_cover: make_it_snow.jpg
 ---
 
 *By Denise Persson*

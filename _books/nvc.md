@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/nvc
 date: 2022-11-25
+book_cover: nvc.jpg
 ---
 
 # Chapter 7 - Receiving Empathically   

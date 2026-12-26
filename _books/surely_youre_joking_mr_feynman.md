@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/surely_youre_joking_mr_feynman
 date: 2026-08-27
+book_cover: surely_youre_joking_mr_feynman.jpg
 ---
 
 *By Richard P. Feynman*

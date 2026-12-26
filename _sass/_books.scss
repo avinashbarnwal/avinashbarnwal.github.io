@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Books page (/books/)
+   Palette from _agentic.scss; the yellow matches the reading posters.
+   ========================================================================== */
+
+$bk-yellow : #ffd66a;
+$bk-ink    : #2b1a0e;
+
+/* Year switcher and shelf */
+.bk-top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  gap: 3em;
+  align-items: center;
+  padding-top: 3em;
+}
+.bk-intro {
+  h1 { margin: 0 0 0.3em; font-size: 3.2rem; line-height: 1.05; letter-spacing: -0.03em; }
+  p { margin: 0 0 1.6em; color: $sr-text-2; font-size: 1.05rem; line-height: 1.55; }
+}
+.bk-years {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li { margin: 0; padding: 0; }
+  a {
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr) 5em;
+    gap: 0.8em;
+    align-items: center;
+    min-height: 46px;
+    margin: 0 -0.8em;
+    padding: 0 0.8em;
+    border-radius: 10px;
+    color: $sr-text-2;
+    font-size: 0.95rem;
+    text-decoration: none;
+    &:hover { background: rgba(255, 255, 255, 0.7); }
+    &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 2px; }
+    &[aria-pressed="true"] {
+      background: #fff;
+      color: $sr-text;
+      .bk-years__y { font-weight: 700; }
+      .bk-years__track span { background: $sr-indigo; }
+    }
+  }
+}
+.bk-years__n { text-align: right; font-variant-numeric: tabular-nums; }
+.bk-years__track span {
+  display: block;
+  height: 10px;
+  border-radius: 3px;
+  background: $sr-indigo-lt;
+}
+
+.bk-shelves { display: grid; gap: 1.5em; }
+.bk-top.is-js .bk-panel:not(.is-on) { display: none; }
+.bk-panel {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: $bk-yellow;
+  color: $bk-ink;
+  scroll-margin-top: 90px;
+  figcaption, p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2em 1.4em;
+    margin: 0;
+    padding: 1.1em 1.5em 0.2em;
+    color: $bk-ink;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  figcaption strong { margin-right: auto; font-size: 1.9rem; line-height: 1.1; }
+  img { display: block; width: 100%; height: auto; border-radius: 0; }
+  p { justify-content: space-between; padding: 0.2em 1.5em 1.2em; }
+  a { color: $bk-ink; font-weight: 600; text-decoration: underline; }
+}
+
+/* Notes */
+.bk-notes { padding-top: 5em; }
+.bk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em 2em;
+  h2 { margin: 0; padding: 0; border: 0; font-size: 1.9rem; line-height: 1.15; }
+  .gv-search { flex: 0 1 380px; margin: 0; }
+  .gv-search input { min-width: 0; font-size: 1rem; }
+}
+.bk-group {
+  padding-top: 2.4em;
+  h3 {
+    margin: 0 0 1em;
+    font-size: 1.35rem;
+    span { margin-left: 0.4em; color: $sr-text-3; font-size: 0.95rem; font-weight: 400; }
+  }
+}
+.bk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.2em 2em;
+}
+.bk-card {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 1.1em;
+  align-items: start;
+  color: $sr-text-2;
+  text-decoration: none;
+  &:hover { color: $sr-text-2; }
+  &:hover strong { color: $sr-indigo-dk; text-decoration: underline; }
+  &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 6px; border-radius: 4px; }
+  img, .bk-blank {
+    display: block;
+    width: 104px;
+    height: 156px;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(30, 32, 51, 0.25), 0 8px 18px rgba(30, 32, 51, 0.16);
+  }
+  img { object-fit: cover; }
+}
+.bk-blank {
+  padding: 0.9em 0.7em;
+  overflow: hidden;
+  background: $agent-ink;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.bk-card__text {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  strong { display: block; color: $sr-text; font-size: 1.05rem; line-height: 1.25; }
+  > span { display: block; }
+}
+.bk-card__by { margin-top: 0.15em; color: $sr-text-3; }
+
+.bk-card__text > .bk-card__sum {
+  display: -webkit-box;
+  margin-top: 0.45em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+.bk-card__date { margin-top: 0.5em; color: $sr-text-3; font-size: 0.85rem; }
+.bk-none { padding: 2.5em 0; color: $sr-text-2; }
+.bk-group[hidden], .bk-card[hidden], .bk-none[hidden] { display: none; }
+
+@media (max-width: 960px) {
+  .bk-top { grid-template-columns: minmax(0, 1fr); gap: 1.8em; padding-top: 2em; }
+  .bk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .bk-intro h1 { font-size: 2.5rem; }
+  .bk-notes { padding-top: 3.5em; }
+  .bk-bar .gv-search { flex-basis: 100%; }
+  .bk-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6em; }
+}

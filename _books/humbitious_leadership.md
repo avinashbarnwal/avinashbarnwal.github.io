@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/humbitious_leadership
 date: 2022-02-20
+book_cover: humbitious_leadership.jpg
 ---
 
 # An Overview of Humility and Ambition in Leadership

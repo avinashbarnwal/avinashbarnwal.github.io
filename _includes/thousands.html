@@ -1,0 +1,1 @@
+{%- assign th = include.n | divided_by: 1000 -%}{%- assign rest = include.n | modulo: 1000 | prepend: "000" | slice: -3, 3 -%}{{ th }},{{ rest }}

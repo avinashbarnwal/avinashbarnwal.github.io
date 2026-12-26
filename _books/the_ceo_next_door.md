@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/the_ceo_next_door
 date: 2026-03-20
+book_cover: the_ceo_next_door.jpg
 ---
 
 *By Elena L. Botelho*

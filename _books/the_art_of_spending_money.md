@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/the_art_of_spending_money
 date: 2026-06-15
+book_cover: the_art_of_spending_money.jpg
 ---
 
 *By Morgan Housel*

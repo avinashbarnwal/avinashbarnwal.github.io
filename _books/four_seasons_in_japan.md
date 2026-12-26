@@ -4,6 +4,7 @@ collection: books
 type: "Fictional"
 permalink: /books/four_seasons_in_japan
 date: 2026-08-12
+book_cover: four_seasons_in_japan.jpg
 ---
 
 *By Nick Bradley*

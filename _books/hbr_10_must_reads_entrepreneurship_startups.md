@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/hbr_10_must_reads_entrepreneurship_startups
 date: 2026-05-25
+book_cover: hbr_10_must_reads_entrepreneurship_startups.jpg
 ---
 
 *By Harvard Business Review*

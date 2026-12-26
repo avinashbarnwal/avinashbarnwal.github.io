@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/who_was_mark_twain
 date: 2026-01-07
+book_cover: who_was_mark_twain.jpg
 ---
 
 *By April Jones Prince*

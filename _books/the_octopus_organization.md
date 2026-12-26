@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/the_octopus_organization
 date: 2026-06-28
+book_cover: the_octopus_organization.jpg
 ---
 
 *By Phil Le-Brun*

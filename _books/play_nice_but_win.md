@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/play_nice_but_win
 date: 2022-07-17
+book_cover: play_nice_but_win.jpg
 ---
 
 

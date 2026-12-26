@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/execution
 date: 2022-11-03
+book_cover: execution.jpg
 ---
 
 

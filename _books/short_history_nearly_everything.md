@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/short_history
 date: 2024-10-20
+book_cover: short_history_nearly_everything.jpg
 ---
 
 

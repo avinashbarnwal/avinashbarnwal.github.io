@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/the_creative_act
 date: 2026-09-09
+book_cover: the_creative_act.jpg
 ---
 
 *By Rick Rubin*

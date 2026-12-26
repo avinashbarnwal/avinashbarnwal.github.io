@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/the_unusual_billionaires
 date: 2026-11-07
+book_cover: the_unusual_billionaires.jpg
 ---
 
 *By Saurabh Mukherjea*

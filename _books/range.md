@@ -4,6 +4,7 @@ collection: books
 type: "Non-Fictional"
 permalink: /books/range
 date: 2026-09-27
+book_cover: range.jpg
 ---
 
 *By David Epstein*
