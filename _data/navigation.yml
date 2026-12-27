@@ -6,6 +6,9 @@ main:
   - title: "Running"
     url: /running/
 
+  - title: "Books"
+    url: /books/
+
   - title: "Publications"
     url: /publications/
 
@@ -20,9 +23,6 @@ main:
 
   - title: "CV"
     url: /cv/
-
-  - title: "Books"
-    url: /books/
 
   - title: "Life"
     url: /life/
