@@ -135,47 +135,160 @@ $bk-ink    : #2b1a0e;
   span { display: block; margin-top: 0.2em; color: $sr-text-3; font-size: 1rem; font-weight: 400; }
 }
 .ab-summary { max-width: 65ch; margin: 0 0 1.4em; color: $sr-text-2; }
-.ab-trees { columns: 2; column-gap: 1.5em; }
-.ab-tree, .ab-tree ul, .ab-links { margin: 0; padding: 0; list-style: none; }
-.ab-tree {
-  margin-bottom: 1.5em;
-  padding: 1.2em;
-  border-radius: 14px;
-  background: #fff;
-  break-inside: avoid;
-  li { position: relative; margin: 0; padding: 0; }
-  ul { margin-left: 0.7em; }
-  ul > li { padding: 0.8em 0 0 1.4em; }
-  /* Connector: a trunk down the left and an elbow into each name. */
-  ul > li::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1em;
-    height: 1.6em;
-    border: solid $sr-indigo-lt;
-    border-width: 0 0 2px 2px;
-    border-bottom-left-radius: 8px;
-  }
-  ul > li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    border-left: 2px solid $sr-indigo-lt;
-  }
-  > li > .ab-node strong { font-size: 1.2rem; }
+
+/* The map: branches grow from the book's spine, one colour per family. */
+@each $i, $c in (0: #4250d5, 1: #b4461a, 2: #2c7548, 3: #8a3a86, 4: #0f6b7c, 5: #7d5800) {
+  .ab-f#{$i} { --ab-c: #{$c}; }
 }
-.ab .ab-node__name {
+.ab-room { overflow: hidden; border-radius: 16px; background: mix($bk-yellow, #fff, 22%); }
+.ab-map {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 40px;
+  padding: 24px;
+  svg { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
+  ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  li { display: flex; align-items: center; gap: 44px; margin: 0; padding: 0; }
+}
+.ab-tree { flex: 1; justify-content: space-evenly; min-width: 0; }
+.ab-map > .ab-tree { gap: 22px; }
+.ab-spine {
+  position: relative;
+  display: flex;
+  flex: 0 0 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px 3px 3px 5px;
+  background: $bk-ink;
+  box-shadow: inset 5px 0 0 rgba(255, 255, 255, 0.12), inset 0 18px 0 -10px $bk-yellow, inset 0 -18px 0 -10px $bk-yellow;
+  span {
+    max-height: 520px;
+    overflow: hidden;
+    color: $bk-yellow;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+.ab-face {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ab-c);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ab-node {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  width: calc((100cqw - 152px - (var(--cols) - 1) * 44px) / var(--cols));
+  max-width: 230px;
+  min-height: 48px;
   margin: 0;
-  strong { margin-right: 0.5em; color: $sr-text; }
-  span { color: $sr-indigo-dk; font-size: 0.9rem; }
+  padding: 6px 12px 6px 7px;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(43, 26, 14, 0.14);
+  color: $bk-ink;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  &, * { transition: none; }
+  &:hover { box-shadow: 0 0 0 2px var(--ab-c); }
+  &:focus-visible { outline: 3px solid $sr-indigo; outline-offset: 3px; }
+  &.is-tied { box-shadow: 0 0 0 2px $bk-ink; }
+  &[aria-pressed="true"] {
+    background: var(--ab-c);
+    color: #fff;
+    .ab-face { background: #fff; color: var(--ab-c); }
+    .ab-node__rel, .ab-node__role { color: #fff; }
+  }
 }
-.ab .ab-node__role { margin: 0; color: $sr-text-2; font-size: 0.9rem; line-height: 1.4; }
-.ab-links-h { margin: 0.6em 0 0.6em; font-size: 1.15rem; }
-.ab-links { columns: 2; column-gap: 1.5em; li { margin: 0 0 0.5em; color: $sr-text-2; font-size: 0.95rem; break-inside: avoid; } strong { color: $sr-text; } }
+.ab-room { container-type: inline-size; }
+.ab-node__text {
+  min-width: 0;
+  strong { display: block; font-size: 0.92rem; line-height: 1.2; overflow-wrap: anywhere; }
+}
+.ab-node__rel { display: block; color: var(--ab-c); font-size: 0.82rem; line-height: 1.25; }
+.ab-node__role { display: none; }
+
+.ab-branch { fill: none; stroke: var(--ab-c); stroke-linecap: round; opacity: 0.4; &.is-on { opacity: 1; } }
+.ab-w0 { stroke-width: 7; }
+.ab-w1 { stroke-width: 4; }
+.ab-w2 { stroke-width: 2.75; }
+.ab-w3 { stroke-width: 2; }
+.ab-tie { fill: none; stroke: $bk-ink; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+
+/* The branches grow once when a tree arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  .ab-map:not(.is-still) {
+    .ab-branch { stroke-dasharray: 1; animation: ab-grow 0.45s calc(var(--d) * 0.22s) ease-out backwards; }
+    .ab-node { animation: ab-bud 0.3s calc(var(--d) * 0.22s + 0.25s) ease-out backwards; }
+  }
+}
+@keyframes ab-grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ab-bud { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+
+/* Not enough width for every generation: the same tree runs downwards. */
+.ab-map.is-stack {
+  display: block;
+  padding: 16px;
+  ul { gap: 14px; }
+  li { display: block; }
+  li > ul { margin: 14px 0 0 clamp(24px, calc(130px / var(--cols)), 36px); }
+  > .ab-tree { margin: 22px 0 0 32px; gap: 26px; }
+  .ab-spine {
+    justify-content: flex-start;
+    min-height: 48px;
+    padding: 8px 18px;
+    box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.12), inset 8px 0 0 $bk-yellow;
+    span { white-space: normal; writing-mode: horizontal-tb; transform: none; }
+  }
+  .ab-node { align-items: flex-start; width: 100%; max-width: 460px; border-radius: 22px; }
+  .ab-node__text { padding: 2px 0 4px; }
+  .ab-node__role { display: block; margin-top: 2px; color: $sr-text-2; font-size: 0.86rem; line-height: 1.35; }
+  .ab-node[aria-pressed="true"] .ab-node__role { color: #fff; }
+  .ab-branch { stroke-width: 2.5; opacity: 0.55; &.is-on { opacity: 1; } }
+  + .ab-card { display: none; }
+}
+.ab-card {
+  display: flex;
+  gap: 14px;
+  min-height: 118px;
+  margin: 0 24px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(43, 26, 14, 0.18);
+  color: $bk-ink;
+  .ab-face { width: 48px; height: 48px; font-size: 1.05rem; }
+  p { margin: 0; }
+  ul { display: flex; flex-wrap: wrap; gap: 0.2em 1.6em; margin: 0.4em 0 0; padding: 0; list-style: none; }
+  li { margin: 0; font-size: 0.95rem; }
+}
+.ab .ab-card__name { strong { margin-right: 0.5em; font-size: 1.2rem; } span { color: var(--ab-c); } }
+.ab-ties {
+  margin: 0 24px;
+  padding: 18px 0 22px;
+  border-top: 1px solid rgba(43, 26, 14, 0.18);
+  color: $bk-ink;
+  h4 { margin: 0 0 0.5em; font-size: 1.05rem; }
+  ul { columns: 2; column-gap: 2em; margin: 0; padding: 0; list-style: none; }
+  li { margin: 0 0 0.4em; font-size: 0.95rem; break-inside: avoid; }
+}
 .ab .ab-note { margin: 1.4em 0 0; color: $sr-text-3; font-size: 0.9rem; }
 
 /* Notes */
@@ -258,7 +371,7 @@ $bk-ink    : #2b1a0e;
 @media (max-width: 640px) {
   .ab { padding-top: 3.5em; }
   .ab-row { flex-wrap: wrap; input { flex-basis: 100%; } button { width: 100%; } }
-  .ab-trees, .ab-links { columns: 1; }
+  .ab-ties { margin: 0 16px; ul { columns: 1; } }
   .bk-intro h1 { font-size: 2.5rem; }
   .bk-notes { padding-top: 3.5em; }
   .bk-bar .gv-search { flex-basis: 100%; }
