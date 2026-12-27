@@ -1,0 +1,49 @@
+# One photo per race for /running/, newest first. Images live in images/running/.
+- race: "Chennai Half Marathon"
+  date: "Nov 2026"
+  image: "2026-chennai-half-marathon.jpg"
+  width: 1200
+  height: 1800
+  alt: "Avinash running in a blue race shirt, bib 21287, making a peace sign"
+- race: "The Hindu Made of Chennai Run"
+  date: "Aug 2026"
+  image: "2026-made-of-chennai-run.jpg"
+  width: 1200
+  height: 1500
+  alt: "Avinash running in a white race shirt, bib 10059, past a painted wall"
+- race: "Freshworks Chennai Marathon"
+  date: "Jan 2026"
+  image: "2026-chennai-marathon.jpg"
+  width: 1200
+  height: 1500
+  alt: "Avinash smiling in a blue race shirt, bib 32333, making a peace sign"
+- race: "Hexaware Dream Runners Half Marathon"
+  date: "Jul 2025"
+  image: "2025-dream-runners-half-marathon.jpg"
+  width: 1200
+  height: 1800
+  alt: "Avinash running down the middle of a road in a navy race shirt, bib 22208"
+- race: "Chennai Rolling Run"
+  date: "Jul 2024"
+  image: "2024-chennai-rolling-run.jpg"
+  width: 800
+  height: 533
+  alt: "Avinash running in a black long-sleeved shirt, bib 32127"
+- race: "Freshworks Chennai Marathon"
+  date: "Jan 2024"
+  image: "2024-chennai-marathon.jpg"
+  width: 799
+  height: 533
+  alt: "Avinash, in black with bib 22099, running among other runners on a tree-lined road"
+- race: "Chennai Rolling Run"
+  date: "Jul 2023"
+  image: "2023-chennai-rolling-run.jpg"
+  width: 600
+  height: 401
+  alt: "Avinash running along a palm-lined road, bib 10385"
+- race: "Chennai Rolling Run"
+  date: "2022"
+  image: "2022-chennai-rolling-run.jpg"
+  width: 800
+  height: 533
+  alt: "Avinash making a peace sign while running on a highway, bib 21171"

@@ -1,23 +1,22 @@
 ---
 layout: landing
 title: "Running"
-excerpt: "One race photo from each year of running"
+excerpt: "One photo from each of my races"
 permalink: /running/
 author_profile: false
 ---
 
 {% include base_path %}
-{% assign years = site.data.running_years %}
-{% assign first_year = years | last %}
+{% assign races = site.data.running_races %}
 
 <section class="lp-wrap rn">
   <h1>Running</h1>
-  <p class="rn-intro">One race photo from each year since {{ first_year.year }}.</p>
+  <p class="rn-intro">One photo from each race, newest first.</p>
   <div class="rn-grid">
-    {% for y in years %}
-    <figure class="rn-photo{% if y.height > y.width %} rn-photo--tall{% endif %}">
-      <img src="{{ base_path }}/images/running/{{ y.year }}.jpg" width="{{ y.width }}" height="{{ y.height }}"{% if forloop.index > 2 %} loading="lazy"{% endif %} alt="{{ y.alt }}">
-      <figcaption><strong>{{ y.year }}</strong> <span>{{ y.race }}</span></figcaption>
+    {% for r in races %}
+    <figure class="rn-photo{% if r.height > r.width %} rn-photo--tall{% endif %}">
+      <img src="{{ base_path }}/images/running/{{ r.image }}" width="{{ r.width }}" height="{{ r.height }}"{% if forloop.index > 2 %} loading="lazy"{% endif %} alt="{{ r.alt }}">
+      <figcaption><strong>{{ r.race }}</strong> <span>{{ r.date }}</span></figcaption>
     </figure>
     {% endfor %}
   </div>

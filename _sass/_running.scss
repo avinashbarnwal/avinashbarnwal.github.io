@@ -1,6 +1,6 @@
 /* ==========================================================================
    Running page (/running/)
-   Tall photos sit two to a row, wide ones three to a row.
+   Two photos to a row; tall and wide ones are each cropped to one shape.
    ========================================================================== */
 
 .rn {
@@ -10,12 +10,11 @@
 .rn-intro { margin: 0 0 2em; color: $sr-text-2; font-size: 1.05rem; line-height: 1.55; }
 .rn-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2em 1.5em;
 }
 .rn-photo {
   display: block;
-  grid-column: span 2;
   margin: 0;
   img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
   figcaption {
@@ -31,9 +30,8 @@
   strong { color: $sr-text; font-size: 1.2rem; }
 }
 .rn-photo--tall {
-  grid-column: span 3;
   img { aspect-ratio: 4 / 5; object-position: 50% 25%; }
 }
 @media (max-width: 700px) {
-  .rn-photo, .rn-photo--tall { grid-column: 1 / -1; }
+  .rn-grid { grid-template-columns: minmax(0, 1fr); }
 }
