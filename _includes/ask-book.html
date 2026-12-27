@@ -1,0 +1,29 @@
+<section class="lp-wrap ab" id="ask-book">
+  <h2>Ask Book</h2>
+  <p class="ab-intro">Name any book to see its characters as a tree: who they are and how they connect.</p>
+  <form class="ab-form" id="ab-form">
+    <label class="ab-label" for="ab-q">Book, or a question about its characters</label>
+    <div class="ab-row">
+      <input id="ab-q" type="text" maxlength="300" autocomplete="off" required placeholder="The families in Pride and Prejudice">
+      <button class="agent-btn agent-btn--primary" id="ab-go" type="submit">Draw the tree</button>
+    </div>
+    <p class="ab-try">Try
+      <button type="button" data-ask="Four Seasons in Japan">Four Seasons in Japan</button>
+      <button type="button" data-ask="The Correspondent">The Correspondent</button>
+      <button type="button" data-ask="Pride and Prejudice">Pride and Prejudice</button>
+    </p>
+  </form>
+  <form class="ab-key" id="ab-key" hidden>
+    <label class="ab-label" for="ab-key-in">Your Claude API key</label>
+    <div class="ab-row">
+      <input id="ab-key-in" type="password" autocomplete="off" spellcheck="false" required placeholder="sk-ant-...">
+      <button class="agent-btn agent-btn--primary" type="submit">Save key</button>
+    </div>
+    <p>Answers come from Claude and are billed to your key, usually a few cents each. The key is saved in this browser and sent only to Anthropic. Create one in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>, and don't save it on a shared computer.</p>
+  </form>
+  <p class="ab-status" id="ab-status" role="status"></p>
+  <div class="ab-out" id="ab-out"></div>
+  <p class="ab-forget" id="ab-forget" hidden>Your API key is saved in this browser. <button type="button">Forget key</button></p>
+  <noscript><p>Ask Book needs JavaScript.</p></noscript>
+</section>
+<script src="{{ base_path }}/assets/js/ask-book.js" defer></script>
