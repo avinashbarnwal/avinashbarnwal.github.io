@@ -80,13 +80,11 @@
         "content-type": "application/json",
         "x-api-key": key,
         "anthropic-version": "2026-10-21",
-        "anthropic-beta": "server-side-fallback-2026-07-01",
         "anthropic-dangerous-direct-browser-access": "true"
       },
       body: JSON.stringify({
-        model: "claude-opus-5-6",
+        model: "claude-haiku-5-5",
         max_tokens: 16000,
-        fallbacks: "default",
         output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
         system: SYSTEM,
         messages: [{ role: "user", content: question }]
