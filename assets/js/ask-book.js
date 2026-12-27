@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var API = "https://ask-book.SUBDOMAIN.workers.dev/";
+  var API = "https://ask-book.book-ai.workers.dev/";
   var TIMEOUT_MS = 120000;
 
   function $(id) { return document.getElementById(id); }
