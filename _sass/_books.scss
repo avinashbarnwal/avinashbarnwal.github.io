@@ -84,7 +84,6 @@ $bk-ink    : #2b1a0e;
 .ab {
   padding-top: 5em;
   scroll-margin-top: 60px;
-  [hidden] { display: none; }
   h2 { margin: 0 0 0.3em; padding: 0; border: 0; font-size: 1.9rem; line-height: 1.15; }
   form { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   p { font-size: 1rem; line-height: 1.5; }
@@ -113,7 +112,7 @@ $bk-ink    : #2b1a0e;
   button:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 2px; }
   button:disabled { opacity: 0.55; cursor: default; }
 }
-.ab-try, .ab-forget {
+.ab-try {
   margin: 0.7em 0 0;
   color: $sr-text-3;
   button {
@@ -128,7 +127,6 @@ $bk-ink    : #2b1a0e;
     &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 2px; }
   }
 }
-.ab .ab-key { max-width: 720px; margin-top: 1.6em; p { margin: 0.7em 0 0; color: $sr-text-2; font-size: 0.95rem; } }
 .ab-status { min-height: 1.5em; margin: 1.2em 0 0; color: $sr-text-2; &.is-error { color: #a32414; font-weight: 600; } }
 .ab-title {
   margin: 0.8em 0 0.3em;
