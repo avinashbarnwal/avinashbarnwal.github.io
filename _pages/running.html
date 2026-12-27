@@ -1,0 +1,24 @@
+---
+layout: landing
+title: "Running"
+excerpt: "One race photo from each year of running"
+permalink: /running/
+author_profile: false
+---
+
+{% include base_path %}
+{% assign years = site.data.running_years %}
+{% assign first_year = years | last %}
+
+<section class="lp-wrap rn">
+  <h1>Running</h1>
+  <p class="rn-intro">One race photo from each year since {{ first_year.year }}.</p>
+  <div class="rn-grid">
+    {% for y in years %}
+    <figure class="rn-photo{% if y.height > y.width %} rn-photo--tall{% endif %}">
+      <img src="{{ base_path }}/images/running/{{ y.year }}.jpg" width="{{ y.width }}" height="{{ y.height }}"{% if forloop.index > 2 %} loading="lazy"{% endif %} alt="{{ y.alt }}">
+      <figcaption><strong>{{ y.year }}</strong> <span>{{ y.race }}</span></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>

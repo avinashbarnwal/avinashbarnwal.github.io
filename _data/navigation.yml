@@ -3,6 +3,9 @@ main:
   - title: "AI"
     url: /ai/
 
+  - title: "Running"
+    url: /running/
+
   - title: "Publications"
     url: /publications/
 
