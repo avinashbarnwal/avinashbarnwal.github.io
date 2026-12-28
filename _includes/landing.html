@@ -1,17 +1,29 @@
 {% include base_path %}
 <!-- Hero -->
-<section class="lp-hero lp-wrap">
-  <a class="lp-pill" href="{{ base_path }}/cv/"><span class="lp-pill__dot"></span>Now: Head of Analytics &amp; Data Science at Autocash.ai <span aria-hidden="true">→</span></a>
-  <h1 class="lp-hero__title">Agentic AI for <span class="agent-grad">finance</span>.</h1>
-  <p class="lp-hero__sub">
-    I build AI agents and ML systems that forecast cash, price risk and automate finance work,
-    backed by a Ph.D. in Statistics and 14 years in lending and capital markets.
-  </p>
-  <div class="lp-hero__cta">
-    <a class="agent-btn agent-btn--primary" href="#try">Ask my agent</a>
-    <a class="agent-btn" href="{{ base_path }}/cv/">View CV</a>
+<section class="bx-hero">
+  <div class="bx-hero__text">
+    <h1>Agentic AI <svg class="bx-mark" viewBox="0 0 3 3" aria-hidden="true"><path fill="#e51300" d="M0 2h1v1H0z"/><path fill="#ff5229" d="M1 2h1v1H1zM1 1h1v1H1z"/><path fill="#ff8205" d="M2 1h1v2H2z"/><path fill="#ffaf01" d="M2 0h1v1H2z"/></svg><br>for finance.</h1>
+    <p class="lp-hero__sub">
+      I build AI agents and ML systems that forecast cash, price risk and automate finance work,
+      backed by a Ph.D. in Statistics and 14 years in lending and capital markets.
+    </p>
+    <div class="lp-hero__cta">
+      <a class="agent-btn agent-btn--primary" href="#try">Ask my agent</a>
+      <a class="agent-btn" href="{{ base_path }}/cv/">View CV</a>
+    </div>
   </div>
+  {% include blocks.html %}
+</section>
+<a class="bx-news" href="{{ base_path }}/cv/">Now: Head of Analytics &amp; Data Science at Autocash.ai <span aria-hidden="true">→</span></a>
 
+<!-- Experience strip -->
+<section class="lp-logos" aria-label="Experience across">
+  <ul class="lp-logos__row">
+    <li>Autocash.ai</li><li>Kapitus</li><li>Deutsche Bank</li><li>Indiabulls</li><li>Fullerton India</li><li>Stony Brook</li><li>IIT Kharagpur</li>
+  </ul>
+</section>
+
+<section class="lp-wrap bx-run">
   <div class="agent-term lp-hero__shot" aria-label="Agent run introducing Avinash">
     <div class="agent-term__bar">
       <span class="agent-term__dots"><i></i><i></i><i></i></span>
@@ -26,14 +38,6 @@
 <span class="t-step">reflect</span> focus = agentic AI for finance
 <span class="t-ok">done</span>    <span class="t-str">"Builds AI agents and ML systems that help businesses make better money decisions."</span></pre>
   </div>
-</section>
-
-<!-- Experience strip -->
-<section class="lp-logos lp-wrap">
-  <p class="lp-eyebrow lp-eyebrow--center">Experience across</p>
-  <ul class="lp-logos__row">
-    <li>Autocash.ai</li><li>Kapitus</li><li>Deutsche Bank</li><li>Indiabulls</li><li>Fullerton India</li><li>Stony Brook</li><li>IIT Kharagpur</li>
-  </ul>
 </section>
 
 {% include finance-agent-demo.html %}
@@ -84,10 +88,10 @@
     <svg viewBox="-20 0 660 300" id="agent-loop" role="img">
       <defs>
         <radialGradient id="al-glow"><stop offset="0" stop-color="#f59970" stop-opacity="0.9"/><stop offset="1" stop-color="#f59970" stop-opacity="0"/></radialGradient>
-        <linearGradient id="al-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3333cc"/><stop offset="1" stop-color="#1e2033"/></linearGradient>
+        <linearGradient id="al-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e51300"/><stop offset="1" stop-color="#ff5229"/></linearGradient>
       </defs>
       <!-- loop and spokes -->
-      <rect class="al-loop" x="90" y="60" width="420" height="180" rx="40"/>
+      <rect class="al-loop" x="90" y="60" width="420" height="180" rx="0"/>
       <line class="al-spoke" data-i="0" x1="300" y1="150" x2="90"  y2="60"/>
       <line class="al-spoke" data-i="1" x1="300" y1="150" x2="510" y2="60"/>
       <line class="al-spoke" data-i="2" x1="300" y1="150" x2="510" y2="240"/>
@@ -104,10 +108,10 @@
       <circle r="18" fill="url(#al-glow)" id="al-glow-dot"/>
       <circle class="al-dot" r="6" id="al-dot"/>
       <!-- nodes -->
-      <g class="al-node" data-i="0" transform="translate(90 60)"><rect x="-58" y="-22" width="116" height="44" rx="22"/><text y="6">① Plan</text></g>
-      <g class="al-node" data-i="1" transform="translate(510 60)"><rect x="-58" y="-22" width="116" height="44" rx="22"/><text y="6">② Act</text></g>
-      <g class="al-node" data-i="2" transform="translate(510 240)"><rect x="-58" y="-22" width="116" height="44" rx="22"/><text y="6">③ Check</text></g>
-      <g class="al-node" data-i="3" transform="translate(90 240)"><rect x="-58" y="-22" width="116" height="44" rx="22"/><text y="6">④ Remember</text></g>
+      <g class="al-node" data-i="0" transform="translate(90 60)"><rect x="-58" y="-22" width="116" height="44" rx="0"/><text y="6">① Plan</text></g>
+      <g class="al-node" data-i="1" transform="translate(510 60)"><rect x="-58" y="-22" width="116" height="44" rx="0"/><text y="6">② Act</text></g>
+      <g class="al-node" data-i="2" transform="translate(510 240)"><rect x="-58" y="-22" width="116" height="44" rx="0"/><text y="6">③ Check</text></g>
+      <g class="al-node" data-i="3" transform="translate(90 240)"><rect x="-58" y="-22" width="116" height="44" rx="0"/><text y="6">④ Remember</text></g>
       <!-- tool calls that appear during Act -->
       <g class="al-tools" transform="translate(524 106)">
         <text y="8">ledger.query()</text><text y="26">bank_feed.sync()</text><text y="44">forecast.run()</text>

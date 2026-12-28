@@ -16,7 +16,7 @@
 .rn-photo {
   display: block;
   margin: 0;
-  img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; }
   figcaption {
     display: flex;
     flex-wrap: wrap;

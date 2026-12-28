@@ -31,14 +31,14 @@ $bk-ink    : #2b1a0e;
     min-height: 46px;
     margin: 0 -0.8em;
     padding: 0 0.8em;
-    border-radius: 10px;
+    border-radius: 0;
     color: $sr-text-2;
     font-size: 0.95rem;
     text-decoration: none;
-    &:hover { background: rgba(255, 255, 255, 0.7); }
+    &:hover { background: $sr-card; }
     &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 2px; }
     &[aria-pressed="true"] {
-      background: #fff;
+      background: $sr-card;
       color: $sr-text;
       .bk-years__y { font-weight: 700; }
       .bk-years__track span { background: $sr-indigo; }
@@ -49,7 +49,7 @@ $bk-ink    : #2b1a0e;
 .bk-years__track span {
   display: block;
   height: 10px;
-  border-radius: 3px;
+  border-radius: 0;
   background: $sr-indigo-lt;
 }
 
@@ -59,7 +59,7 @@ $bk-ink    : #2b1a0e;
   display: block;
   margin: 0;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 0;
   background: $bk-yellow;
   color: $bk-ink;
   scroll-margin-top: 90px;
@@ -100,9 +100,9 @@ $bk-ink    : #2b1a0e;
     height: 48px;
     margin: 0;
     padding: 0 1em;
-    border: 1px solid #8d92ad;
-    border-radius: 10px;
-    background: #fff;
+    border: 1px solid #6d6d78;
+    border-radius: 0;
+    background: $sr-card;
     box-shadow: none;
     color: $sr-text;
     font-size: 1rem;
@@ -127,7 +127,7 @@ $bk-ink    : #2b1a0e;
     &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 2px; }
   }
 }
-.ab-status { min-height: 1.5em; margin: 1.2em 0 0; color: $sr-text-2; &.is-error { color: #a32414; font-weight: 600; } }
+.ab-status { min-height: 1.5em; margin: 1.2em 0 0; color: $sr-text-2; &.is-error { color: #ff8e7f; font-weight: 600; } }
 .ab-title {
   margin: 0.8em 0 0.3em;
   font-size: 1.6rem;
@@ -137,10 +137,10 @@ $bk-ink    : #2b1a0e;
 .ab-summary { max-width: 65ch; margin: 0 0 1.4em; color: $sr-text-2; }
 
 /* The map: branches grow from the book's spine, one colour per family. */
-@each $i, $c in (0: #4250d5, 1: #b4461a, 2: #2c7548, 3: #8a3a86, 4: #0f6b7c, 5: #7d5800) {
+@each $i, $c in (0: #ff8e61, 1: #ffc53a, 2: #5fcaa3, 3: #d9a0f2, 4: #72bcff, 5: #f58ba0) {
   .ab-f#{$i} { --ab-c: #{$c}; }
 }
-.ab-room { overflow: hidden; border-radius: 16px; background: mix($bk-yellow, #fff, 22%); }
+.ab-room { overflow: hidden; border-radius: 0; border: 1px solid $sr-border; background: $sr-card; }
 .ab-map {
   position: relative;
   display: flex;
@@ -159,13 +159,12 @@ $bk-ink    : #2b1a0e;
   flex: 0 0 56px;
   align-items: center;
   justify-content: center;
-  border-radius: 5px 3px 3px 5px;
-  background: $bk-ink;
-  box-shadow: inset 5px 0 0 rgba(255, 255, 255, 0.12), inset 0 18px 0 -10px $bk-yellow, inset 0 -18px 0 -10px $bk-yellow;
+  border-radius: 0;
+  background: $bk-yellow;
   span {
     max-height: 520px;
     overflow: hidden;
-    color: $bk-yellow;
+    color: $bk-ink;
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.1;
@@ -182,9 +181,8 @@ $bk-ink    : #2b1a0e;
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
   background: var(--ab-c);
-  color: #fff;
+  color: $sr-page-bg;
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1;
@@ -201,22 +199,22 @@ $bk-ink    : #2b1a0e;
   margin: 0;
   padding: 6px 12px 6px 7px;
   border: 0;
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(43, 26, 14, 0.14);
-  color: $bk-ink;
+  border-radius: 0;
+  background: $sr-surface-2;
+  box-shadow: 0 0 0 1px $sr-border;
+  color: $sr-text;
   font: inherit;
   text-align: left;
   cursor: pointer;
   &, * { transition: none; }
   &:hover { box-shadow: 0 0 0 2px var(--ab-c); }
   &:focus-visible { outline: 3px solid $sr-indigo; outline-offset: 3px; }
-  &.is-tied { box-shadow: 0 0 0 2px $bk-ink; }
+  &.is-tied { box-shadow: 0 0 0 2px $sr-text; }
   &[aria-pressed="true"] {
     background: var(--ab-c);
-    color: #fff;
-    .ab-face { background: #fff; color: var(--ab-c); }
-    .ab-node__rel, .ab-node__role { color: #fff; }
+    color: $sr-page-bg;
+    .ab-face { background: $sr-page-bg; color: var(--ab-c); }
+    .ab-node__rel, .ab-node__role { color: $sr-page-bg; }
   }
 }
 .ab-room { container-type: inline-size; }
@@ -232,7 +230,7 @@ $bk-ink    : #2b1a0e;
 .ab-w1 { stroke-width: 4; }
 .ab-w2 { stroke-width: 2.75; }
 .ab-w3 { stroke-width: 2; }
-.ab-tie { fill: none; stroke: $bk-ink; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.ab-tie { fill: none; stroke: $sr-text; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
 
 /* The branches grow once when a tree arrives. */
 @media (prefers-reduced-motion: no-preference) {
@@ -256,13 +254,12 @@ $bk-ink    : #2b1a0e;
     justify-content: flex-start;
     min-height: 48px;
     padding: 8px 18px;
-    box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.12), inset 8px 0 0 $bk-yellow;
     span { white-space: normal; writing-mode: horizontal-tb; transform: none; }
   }
-  .ab-node { align-items: flex-start; width: 100%; max-width: 460px; border-radius: 22px; }
+  .ab-node { align-items: flex-start; width: 100%; max-width: 460px; border-radius: 0; }
   .ab-node__text { padding: 2px 0 4px; }
   .ab-node__role { display: block; margin-top: 2px; color: $sr-text-2; font-size: 0.86rem; line-height: 1.35; }
-  .ab-node[aria-pressed="true"] .ab-node__role { color: #fff; }
+  .ab-node[aria-pressed="true"] .ab-node__role { color: $sr-page-bg; }
   .ab-branch { stroke-width: 2.5; opacity: 0.55; &.is-on { opacity: 1; } }
   + .ab-card { display: none; }
 }
@@ -272,8 +269,8 @@ $bk-ink    : #2b1a0e;
   min-height: 118px;
   margin: 0 24px;
   padding: 18px 0;
-  border-top: 1px solid rgba(43, 26, 14, 0.18);
-  color: $bk-ink;
+  border-top: 1px solid $sr-border;
+  color: $sr-text;
   .ab-face { width: 48px; height: 48px; font-size: 1.05rem; }
   p { margin: 0; }
   ul { display: flex; flex-wrap: wrap; gap: 0.2em 1.6em; margin: 0.4em 0 0; padding: 0; list-style: none; }
@@ -283,8 +280,8 @@ $bk-ink    : #2b1a0e;
 .ab-ties {
   margin: 0 24px;
   padding: 18px 0 22px;
-  border-top: 1px solid rgba(43, 26, 14, 0.18);
-  color: $bk-ink;
+  border-top: 1px solid $sr-border;
+  color: $sr-text;
   h4 { margin: 0 0 0.5em; font-size: 1.05rem; }
   ul { columns: 2; column-gap: 2em; margin: 0; padding: 0; list-style: none; }
   li { margin: 0 0 0.4em; font-size: 0.95rem; break-inside: avoid; }
@@ -325,12 +322,12 @@ $bk-ink    : #2b1a0e;
   text-decoration: none;
   &:hover { color: $sr-text-2; }
   &:hover strong { color: $sr-indigo-dk; text-decoration: underline; }
-  &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 6px; border-radius: 4px; }
+  &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 6px; border-radius: 0; }
   img, .bk-blank {
     display: block;
     width: 104px;
     height: 156px;
-    border-radius: 3px;
+    border-radius: 0;
     box-shadow: 0 1px 2px rgba(30, 32, 51, 0.25), 0 8px 18px rgba(30, 32, 51, 0.16);
   }
   img { object-fit: cover; }

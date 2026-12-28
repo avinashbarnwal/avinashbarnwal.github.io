@@ -16,8 +16,8 @@
     margin: 0;
     padding: 1.2em 1.1em;
     border: 1px solid $sr-border;
-    border-radius: 14px;
-    background: #fff;
+    border-radius: 0;
+    background: $sr-card;
   }
   h3 { margin: 0.45em 0 0.3em; font-size: 1em; color: $sr-text; }
   p  { margin: 0; font-size: 0.82em; color: $sr-text-3; }
@@ -32,8 +32,8 @@
   a {
     padding: 0.45em 0.9em;
     border: 1px solid $sr-border;
-    border-radius: 999px;
-    background: #fff;
+    border-radius: 0;
+    background: $sr-card;
     color: $sr-text-2;
     font-size: 0.85em;
     text-decoration: none;
@@ -47,8 +47,8 @@
 .ca-agent {
   margin-bottom: 1.2em;
   border: 1px solid $sr-border;
-  border-radius: 16px;
-  background: #fff;
+  border-radius: 0;
+  background: $sr-card;
   overflow: hidden;
   scroll-margin-top: 80px;
 }
@@ -65,7 +65,7 @@
 }
 .ca-agent__n {
   padding: 0.5em 0.65em;
-  border-radius: 10px;
+  border-radius: 0;
   background: $agent-ink;
   color: #fff;
   font-family: $agent-mono;
@@ -74,7 +74,7 @@
 }
 .ca-tag {
   padding: 0.3em 0.7em;
-  border-radius: 999px;
+  border-radius: 0;
   background: $sr-indigo-wash;
   color: $sr-indigo-dk;
   font-family: $agent-mono;
@@ -140,7 +140,7 @@
    -------------------------------------------------------------------------- */
 $pf-in     : #6b7280;
 $pf-decide : $sr-indigo;
-$pf-out    : #2f8f5b;
+$pf-out    : #5fcaa3;
 $pf-llm    : $sr-orange;
 
 .pf-wrap {
@@ -166,8 +166,8 @@ $pf-llm    : $sr-orange;
   padding: 0.7em 0.75em 0.75em;
   border: 1px solid $sr-border;
   border-top: 3px solid $sr-indigo-lt;
-  border-radius: 10px;
-  background: #fff;
+  border-radius: 0;
+  background: $sr-card;
   font-size: 0.8em;
   line-height: 1.35;
   &:not(:last-child):after {
@@ -204,7 +204,7 @@ $pf-llm    : $sr-orange;
 .pf-node.pf--decide { width: 13.5em; }
 .pf--decide { border-top-color: $pf-decide; background: $sr-indigo-wash; .pf-kind { color: $pf-decide; } }
 .pf--out    { border-top-color: $pf-out; .pf-kind { color: $pf-out; } }
-.pf--llm    { border-top-color: $pf-llm; background: lighten($sr-orange-lt, 14%); .pf-kind { color: darken($pf-llm, 8%); } }
+.pf--llm    { border-top-color: $pf-llm; background: #2e1b16; .pf-kind { color: $sr-indigo; } }
 .pf--human  { border: 0; border-top: 3px solid $sr-orange; background: $agent-ink; .pf-kind { color: $sr-orange-lt; } .pf-label { color: #fff; } }
 
 .pf-branches {
@@ -214,8 +214,8 @@ $pf-llm    : $sr-orange;
   li {
     margin: 0.25em 0 0;
     padding: 0.25em 0.45em;
-    border-radius: 6px;
-    background: #fff;
+    border-radius: 0;
+    background: $sr-card;
     font-size: 0.92em;
   }
   span { color: $sr-text-3; }
@@ -238,8 +238,8 @@ $pf-llm    : $sr-orange;
     padding: 0.35em 0.8em;
     border: 1px solid $sr-border;
     border-top-width: 3px;
-    border-radius: 8px;
-    background: #fff;
+    border-radius: 0;
+    background: $sr-card;
     font-size: 0.8em;
     color: $sr-text-2;
   }

@@ -4,9 +4,9 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+        <button aria-label="More pages"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/"><svg class="bx-mark" viewBox="0 0 3 3" aria-hidden="true"><path fill="#e51300" d="M0 2h1v1H0z"/><path fill="#ff5229" d="M1 2h1v1H1zM1 1h1v1H1z"/><path fill="#ff8205" d="M2 1h1v2H2z"/><path fill="#ffaf01" d="M2 0h1v1H2z"/></svg>{{ site.title }}</a></li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
@@ -19,5 +19,6 @@
         <ul class="hidden-links hidden"></ul>
       </nav>
     </div>
+    <a class="masthead__cta" href="mailto:{{ site.author.email }}">Get in touch</a>
   </div>
 </div>

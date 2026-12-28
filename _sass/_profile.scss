@@ -12,11 +12,10 @@
   @include breakpoint($large) {
     padding: 1.4em 1.2em 1.2em;
     border: 1px solid $sr-border;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.82);
+    border-radius: 0;
+    background: $sr-card;
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
-    box-shadow: 0 10px 30px rgba(51, 51, 204, 0.08);
     text-align: center;
   }
 }
@@ -33,7 +32,7 @@
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border: 3px solid #fff;
+  border: 3px solid $sr-page-bg;
   border-radius: 50%;
 }
 .ap-ring {
@@ -64,7 +63,7 @@
   z-index: 2;
   width: 9px;
   height: 9px;
-  border: 2px solid #fff;
+  border: 2px solid $sr-page-bg;
   border-radius: 50%;
   background: #22c55e;
   &:after {
@@ -105,12 +104,12 @@
   margin: 0.6em 0 0;
   min-height: 2.2em;
   padding: 0.3em 0.7em;
-  border-radius: 999px;
+  border-radius: 0;
   background: $agent-ink;
   font-family: $agent-mono;
   font-size: 0.62em;
   line-height: 1.3;
-  color: #e4e6f0;
+  color: $sr-text;
   max-width: 100%;
   @include breakpoint($large) { margin-top: 0.9em; }
 }
@@ -149,7 +148,7 @@
 .ap-cta {
   display: block;
   padding: 0.6em 0.8em;
-  border-radius: 999px;
+  border-radius: 0;
   background: linear-gradient(90deg, $sr-indigo-dk, $sr-indigo, $sr-orange, $sr-indigo-dk);
   background-size: 200% 100%;
   color: #fff !important;
@@ -158,7 +157,7 @@
   text-decoration: none !important;
   animation: ap-shine 6s linear infinite;
   transition: box-shadow 0.2s, transform 0.2s;
-  &:hover { box-shadow: 0 6px 18px rgba(51, 51, 204, 0.3); transform: translateY(-1px); }
+  &:hover { transform: translateY(-1px); }
 }
 .ap-cta__spark { display: inline-block; animation: ap-spin 4s linear infinite; }
 
@@ -177,8 +176,8 @@
     gap: 0.35em;
     padding: 0.35em 0.65em;
     border: 1px solid $sr-border;
-    border-radius: 999px;
-    background: #fff;
+    border-radius: 0;
+    background: $sr-card;
     color: $sr-text-2;
     text-decoration: none;
     transition: border-color 0.2s, color 0.2s;

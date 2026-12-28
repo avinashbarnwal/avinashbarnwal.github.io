@@ -5,10 +5,9 @@
 .fx {
   overflow: hidden;
   border: 1px solid $agent-line;
-  border-radius: 20px;
+  border-radius: 0;
   background: $agent-ink;
-  color: #e4e6f0;
-  box-shadow: 0 30px 80px rgba(51, 51, 204, 0.18), 0 4px 12px rgba(30, 32, 51, 0.1);
+  color: $sr-text;
 }
 .fx-bar {
   display: flex;
@@ -33,7 +32,7 @@
     margin: 0;
     padding: 0.3em 0.75em;
     border: 1px solid $agent-line;
-    border-radius: 999px;
+    border-radius: 0;
     font-family: $agent-mono;
     font-size: 0.68em;
     color: $agent-muted;
@@ -78,16 +77,16 @@
   margin: 0 0 0.45em;
   padding: 0.5em 0.7em;
   border: 1px solid $agent-line;
-  border-radius: 10px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.03);
   font-size: 0.74em;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.35s, transform 0.35s, border-color 0.3s;
   &.is-in { opacity: 1; transform: none; }
-  &.is-tagged { border-color: rgba(167, 192, 241, 0.35); }
+  &.is-tagged { border-color: rgba(255, 175, 1, 0.35); }
 }
-.fx-row__name { color: #e4e6f0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fx-row__name { color: $sr-text; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .fx-row__amt { font-family: $agent-mono; font-weight: 700; text-align: right; }
 .fx-row--in .fx-row__amt { color: $agent-green; }
 .fx-row--out .fx-row__amt { color: #f59970; }
@@ -96,8 +95,8 @@
   justify-self: start;
   margin-top: 0.35em;
   padding: 0.1em 0.55em;
-  border-radius: 999px;
-  background: rgba(106, 136, 226, 0.22);
+  border-radius: 0;
+  background: rgba(255, 175, 1, 0.22);
   font-family: $agent-mono;
   font-size: 0.85em;
   color: $sr-indigo-lt;
@@ -113,15 +112,15 @@
   border-top: 1px dashed $agent-line;
   font-family: $agent-mono;
   font-size: 0.68em;
-  color: #c9cce0;
+  color: $sr-text-2;
   min-height: 2.6em;
 }
 
 /* Chart */
 .fx-chart { position: relative; padding: 1.1em 1.1em 0.6em; }
 .fx-legend { margin-left: auto; display: inline-flex; align-items: center; gap: 0.35em; }
-.fx-k { display: inline-block; width: 14px; height: 3px; margin-left: 0.5em; border-radius: 2px; vertical-align: middle; }
-.fx-k--act { background: #e4e6f0; }
+.fx-k { display: inline-block; width: 14px; height: 3px; margin-left: 0.5em; border-radius: 0; vertical-align: middle; }
+.fx-k--act { background: $sr-text; }
 .fx-k--fc  { background: $sr-indigo-lt; }
 .fx-k--min { background: $sr-orange; }
 #fx-svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -132,10 +131,10 @@
 .fx-min { stroke: $sr-orange; stroke-width: 1.5; stroke-dasharray: 5 5; opacity: 0.8; }
 .fx-min-label { fill: #f59970; text-anchor: end; }
 .fx-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.fx-line--act { stroke: #e4e6f0; }
+.fx-line--act { stroke: $sr-text; }
 .fx-line--fc  { stroke: $sr-indigo-lt; stroke-dasharray: 6 6; transition: opacity 0.5s; }
 .fx-line--adj { stroke: $agent-green; }
-.fx-band { fill: rgba(167, 192, 241, 0.14); opacity: 0; transition: opacity 0.8s 1.2s; }
+.fx-band { fill: rgba(255, 175, 1, 0.14); opacity: 0; transition: opacity 0.8s 1.2s; }
 .is-forecast .fx-band { opacity: 1; }
 .is-acted .fx-line--fc { opacity: 0.3; }
 
@@ -154,8 +153,8 @@
   padding: 0.9em 1em;
   min-height: 7.4em;
   border: 1px solid rgba(239, 68, 68, 0.45);
-  border-radius: 14px;
-  background: rgba(38, 41, 64, 0.96);
+  border-radius: 0;
+  background: #212126;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
@@ -165,7 +164,7 @@
   transition: opacity 0.35s, transform 0.35s, border-color 0.3s;
   &.is-in { opacity: 1; transform: none; }
   &.is-ok { border-color: rgba(155, 211, 106, 0.5); }
-  p { margin: 0.45em 0 0; font-size: 0.72em; line-height: 1.5; color: #c9cce0; }
+  p { margin: 0.45em 0 0; font-size: 0.72em; line-height: 1.5; color: $sr-text-2; }
 }
 .fx-toast__head { display: flex; align-items: center; gap: 0.5em; font-size: 0.8em; color: #fff; }
 .fx-toast__icon {
@@ -185,14 +184,14 @@
 .fx-btn {
   padding: 0.3em 0.8em;
   border: 1px solid $agent-line;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 0.68em;
   font-weight: 600;
-  color: #c9cce0;
+  color: $sr-text-2;
   transition: transform 0.15s, background 0.2s;
 }
 .fx-btn--go { border-color: $sr-orange; background: $sr-orange; color: #fff; }
-.fx-btn--go.is-pressed { transform: scale(0.92); background: #a5460f; box-shadow: 0 0 0 4px rgba(233, 108, 47, 0.3); }
+.fx-btn--go.is-pressed { transform: scale(0.92); background: #a5460f; }
 
 @media (max-width: 800px) {
   .fx-body { grid-template-columns: 1fr; }
