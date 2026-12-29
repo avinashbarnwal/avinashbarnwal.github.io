@@ -35,6 +35,28 @@ author_profile: false
   </dl>
 </section>
 
+<!-- Google Scholar figures, from _data/scholar.yml -->
+{% assign gs = site.data.scholar %}
+{% assign gs_max = 1 %}{% for y in gs.years %}{% if y.n > gs_max %}{% assign gs_max = y.n %}{% endif %}{% endfor %}
+<section class="lp-wrap gs" id="citations">
+  <h2>Citations</h2>
+  <div class="gs-row">
+    <dl class="gs-stats">
+      <div><dt>{{ gs.citations }}</dt><dd>citations</dd></div>
+      <div><dt>{{ gs.citations_since_2021 }}</dt><dd>since 2021</dd></div>
+      <div><dt>{{ gs.h_index }}</dt><dd>h-index</dd></div>
+      <div><dt>{{ gs.i10_index }}</dt><dd>i10-index</dd></div>
+    </dl>
+    <figure class="gs-chart">
+      <figcaption>Citations per year</figcaption>
+      <ol>
+        {% for y in gs.years %}<li><span class="gs-n">{{ y.n }}</span><span class="gs-bar" style="height: {{ y.n | times: 130 | divided_by: gs_max }}px"></span><span class="gs-y">{{ y.year }}</span></li>{% endfor %}
+      </ol>
+    </figure>
+  </div>
+  <p class="gs-note">From <a href="{{ site.author.googlescholar }}">Google Scholar</a>, {{ gs.updated | date: "%-d %B %Y" }}.</p>
+</section>
+
 <!-- Filters -->
 <section class="lp-wrap pb-filters-wrap">
   <div class="pb-filters" id="pb-filters" role="group" aria-label="Filter by topic">
@@ -72,6 +94,8 @@ author_profile: false
         {% if p.preprint %}<a class="agent-btn" href="{{ p.preprint }}">arXiv</a>{% endif %}
         {% if p.poster %}<a class="agent-btn" href="{{ base_path }}{{ p.poster }}">Poster</a>{% endif %}
         {% if p.citation %}<button type="button" class="agent-btn pb-cite" data-cite="{{ p.citation | strip_html | escape }}">Cite</button>{% endif %}
+        {% assign cited = gs.papers | where: "permalink", p.permalink | first %}
+        {% if cited %}<a class="agent-btn" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites={{ cited.cites }}">Cited by {{ cited.n }}</a>{% endif %}
       </div>
     </article>
     {% if forloop.last %}</div>{% endif %}

@@ -1,0 +1,24 @@
+# Google Scholar figures shown on the Publications page. Scholar has no feed,
+# so copy new numbers from the profile by hand and change the date.
+updated: 2026-12-29
+citations: 263
+citations_since_2021: 240
+h_index: 3
+i10_index: 3
+years:
+  - { year: 2017, n: 2 }
+  - { year: 2018, n: 4 }
+  - { year: 2019, n: 7 }
+  - { year: 2020, n: 8 }
+  - { year: 2021, n: 11 }
+  - { year: 2022, n: 24 }
+  - { year: 2023, n: 27 }
+  - { year: 2024, n: 50 }
+  - { year: 2025, n: 48 }
+  - { year: 2026, n: 79 }
+# Per paper: permalink on this site, citations, and Scholar's id for the citing papers.
+papers:
+  - { permalink: /publication/2020-06-15-arxiv, n: 203, cites: "15779912003454352354" }
+  - { permalink: /publication/2015-10-01-lba, n: 37, cites: "9682116082749535999" }
+  - { permalink: /publication/2019-05-11-crypto, n: 22, cites: "9952624100563536799" }
+  - { permalink: /publication/2019-05-11-network-elasticnet, n: 1, cites: "9903586475940177197" }
