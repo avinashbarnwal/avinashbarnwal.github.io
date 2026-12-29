@@ -57,8 +57,8 @@
   }
 
   /* Pitch by McLeod's normalised difference. Picks the first strong peak, so it does not jump an octave down. */
-  function pitch(buf, rate) {
-    var W = 1024, i, t, power = 0;
+  function pitch(buf, rate, W) {
+    var i, t, power = 0;
     for (i = 0; i < W; i++) power += buf[i] * buf[i];
     if (Math.sqrt(power / W) < 0.004) return 0;
     var lo = Math.floor(rate / 1000), hi = Math.min(buf.length - W - 1, Math.ceil(rate / 65));
@@ -85,16 +85,18 @@
   }
 
   /* Settings and earlier scores, kept in this browser only */
-  var memory = { sa: 49, tempo: "slow", scores: {} };
+  var memory = { sa: 49, tempo: "slow", scores: {}, songs: {} };
   try {
     var kept = JSON.parse(localStorage.getItem(STORE));
     if (kept && kept.scores) memory = kept;
+    if (!memory.songs) memory.songs = {};
   } catch (e) { /* private mode: start fresh */ }
   function remember() { try { localStorage.setItem(STORE, JSON.stringify(memory)); } catch (e) { /* not kept */ } }
 
   var ex = $("mc-ex"), sa = $("mc-sa"), tempo = $("mc-tempo"), own = $("mc-own"), headphones = $("mc-drone");
   var status = $("mc-status"), canvas = $("mc-canvas"), result = $("mc-result"), advice = $("mc-advice");
   var singBtn = $("mc-sing"), listenBtn = $("mc-listen"), findBtn = $("mc-find"), askBtn = $("mc-ask");
+  var recBtn = $("sg-rec"), pickBtn = $("sg-pick"), guideIn = $("sg-guide");
   var ctx = null, run = null, last = null, clip = null, asking = false;
   var notes = parse(PHRASE.hold), trace = [], active = -1;
 
@@ -212,10 +214,11 @@
 
   /* ---- one run: listening, singing or finding Sa ---- */
   function lock(on, button) {
-    [ex, sa, tempo, own, headphones, singBtn, listenBtn, findBtn].forEach(function (c) { c.disabled = on && c !== button; });
+    [ex, sa, tempo, own, headphones, singBtn, listenBtn, findBtn, recBtn, pickBtn, guideIn].forEach(function (c) { c.disabled = on && c !== button; });
     askBtn.disabled = on || asking;
     singBtn.textContent = on && button === singBtn ? "Stop" : "Sing";
     listenBtn.textContent = on && button === listenBtn ? "Stop" : "Listen first";
+    recBtn.textContent = on && button === recBtn ? "Stop and check my singing" : "Record my song";
     findBtn.textContent = on && button === findBtn ? "Stop" : "Find my Sa";
   }
   function begin(button) {
@@ -245,7 +248,7 @@
     r.source = ctx.createMediaStreamSource(r.stream); /* kept on r so it is not collected mid-take */
     r.source.connect(node);
     var buf = new Float32Array(2048);
-    return function () { node.getFloatTimeDomainData(buf); return pitch(buf, ctx.sampleRate); };
+    return function () { node.getFloatTimeDomainData(buf); return pitch(buf, ctx.sampleRate, 1024); };
   }
 
   function listen() {
@@ -371,7 +374,7 @@
     result.appendChild(el("div", "mc-replay"));
     var b = el("button", "agent-btn agent-btn--primary", "Get coaching on this take");
     b.type = "button"; b.id = "mc-coach";
-    b.addEventListener("click", function () { coach(""); });
+    b.addEventListener("click", function () { coach("", advice, b); });
     result.appendChild(b);
     result.hidden = false;
     say("Done.");
@@ -406,17 +409,17 @@
 
   /* ---- the AI coach ---- */
   function fail(message) { var e = new Error(message); e.shown = true; return e; }
-  function coach(question) {
+  function coach(question, box, btn) {
     if (asking) return;
     asking = true;
     askBtn.disabled = true;
-    var btn = $("mc-coach");
     if (btn) btn.disabled = true;
-    advice.textContent = "";
-    advice.appendChild(el("p", "mc-wait", "The coach is thinking. This can take up to half a minute."));
+    box.textContent = "";
+    box.appendChild(el("p", "mc-wait", "The coach is thinking. This can take up to half a minute."));
     var body = {};
     if (question) body.question = question;
-    if (last) body.take = last.take;
+    if (last && last.take) body.take = last.take;
+    if (last && last.song) body.song = last.song;
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 100000);
     fetch(API, { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
       .then(function (res) {
@@ -425,10 +428,10 @@
           return d;
         });
       })
-      .then(function (d) { advise(d, question); })
+      .then(function (d) { advise(d, question, box); })
       .catch(function (e) {
-        advice.textContent = "";
-        advice.appendChild(el("p", "ab-status is-error", e.shown ? e.message : e.name === "AbortError" ? "That took too long. Try again." : "Couldn't reach the coach. Check your connection and try again."));
+        box.textContent = "";
+        box.appendChild(el("p", "ab-status is-error", e.shown ? e.message : e.name === "AbortError" ? "That took too long. Try again." : "Couldn't reach the coach. Check your connection and try again."));
       })
       .then(function () {
         clearTimeout(timer);
@@ -437,15 +440,15 @@
         if (btn) btn.disabled = false;
       });
   }
-  function advise(d, question) {
-    advice.textContent = "";
-    advice.appendChild(el("h3", "", question || "Your coaching"));
-    advice.appendChild(el("p", "", d.summary));
+  function advise(d, question, box) {
+    box.textContent = "";
+    box.appendChild(el("h4", "", question || "Your coaching"));
+    box.appendChild(el("p", "", d.summary));
     if (d.strength) {
       var good = el("p");
       good.appendChild(el("strong", "", "Going well: "));
       good.appendChild(document.createTextNode(d.strength));
-      advice.appendChild(good);
+      box.appendChild(good);
     }
     if (d.tips.length) {
       var ol = el("ol");
@@ -455,10 +458,10 @@
         li.appendChild(el("p", "", t.drill));
         ol.appendChild(li);
       });
-      advice.appendChild(ol);
+      box.appendChild(ol);
     }
     if (d.next_exercise && PHRASE[d.next_exercise]) {
-      if (d.next_reason) advice.appendChild(el("p", "", d.next_reason));
+      if (d.next_reason) box.appendChild(el("p", "", d.next_reason));
       var label = ex.querySelector('option[value="' + d.next_exercise + '"]').textContent;
       var b = el("button", "agent-btn", "Practise next: " + label + ", " + d.next_tempo);
       b.type = "button";
@@ -470,9 +473,382 @@
         $("coach").scrollIntoView();
         listenBtn.focus({ preventScroll: true });
       });
-      advice.appendChild(b);
+      box.appendChild(b);
     }
   }
+
+  /* ---- singing a song ---- */
+  var MAX = 240;       /* seconds */
+  var RATE = 32000;    /* recordings are decoded at this rate, and halved for pitch */
+  var HOP = 0.025;     /* seconds between pitch readings */
+  var songBox = $("sg-result"), songAdvice = $("sg-advice"), songStatus = $("sg-status");
+
+  function tell(text, isError) {
+    if (songStatus.textContent !== text) songStatus.textContent = text;
+    songStatus.classList.toggle("is-error", !!isError);
+  }
+  function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+
+  function decode(blob, what) {
+    if (blob.size > 60e6) return Promise.reject(fail(what + " is too big. Use one of up to 4 minutes."));
+    return blob.arrayBuffer().then(function (data) {
+      var off = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, RATE);
+      return new Promise(function (ok, no) {
+        var p = off.decodeAudioData(data, ok, no); /* callbacks for older Safari; newer browsers also return a promise */
+        if (p && p.catch) p.catch(no);
+      });
+    }).catch(function () { throw fail(what + " couldn't be read. Try an MP3, M4A or WAV file."); }).then(function (a) {
+      if (a.duration > MAX + 5) throw fail(what + " is longer than 4 minutes. Trim it to one part of the song.");
+      var mono = a.getChannelData(0).slice();
+      for (var c = 1; c < a.numberOfChannels; c++) { var d = a.getChannelData(c); for (var i = 0; i < mono.length; i++) mono[i] += d[i]; }
+      if (a.numberOfChannels > 1) for (i = 0; i < mono.length; i++) mono[i] /= a.numberOfChannels;
+      return mono;
+    });
+  }
+
+  /* Pitch in cents every HOP seconds, NaN where there is no clear note. Works in slices so the page stays responsive. */
+  function track(pcm, label) {
+    var half = new Float32Array(pcm.length >> 1), peak = 0, i;
+    for (i = 0; i < half.length; i++) { half[i] = (pcm[2 * i] + pcm[2 * i + 1]) / 2; peak = Math.max(peak, Math.abs(half[i])); }
+    if (peak > 0.001) for (i = 0; i < half.length; i++) half[i] *= 0.5 / peak; /* quiet recordings count too */
+    var rate = RATE / 2, step = Math.round(HOP * rate), span = 800;
+    var n = Math.max(0, Math.floor((half.length - span) / step)), out = new Float32Array(n), at = 0;
+    return new Promise(function (ok) {
+      (function slice() {
+        var until = performance.now() + 30;
+        while (at < n && performance.now() < until) {
+          var hz = pitch(half.subarray(at * step, at * step + span), rate, 512);
+          out[at++] = hz ? cents(hz / 440) : NaN;
+        }
+        if (at < n) { tell(label + " " + Math.round(100 * at / n) + "%"); setTimeout(slice, 0); return; }
+        /* A lone reading far from both neighbours is a tracking slip */
+        for (var j = 1; j < n - 1; j++) if (Math.abs(out[j] - out[j - 1]) > 300 && Math.abs(out[j] - out[j + 1]) > 300) out[j] = NaN;
+        ok(out);
+      })();
+    });
+  }
+
+  /* Held notes: at least a quarter of a second near one pitch. Notes are split on a smoothed line,
+     so a wide wobble stays one note, and then measured on the real one. */
+  function heldNotes(t) {
+    var found = [], i, j, min = Math.round(0.25 / HOP), smooth = new Float32Array(t.length).fill(NaN);
+    for (i = 0; i < t.length; i++) {
+      if (isNaN(t[i])) continue;
+      var win = [t[i]];
+      for (j = 1; j <= 8 && !isNaN(t[i - j]) && !isNaN(t[i + j]) && i - j >= 0 && i + j < t.length; j++) win.push(t[i - j], t[i + j]);
+      smooth[i] = median(win);
+    }
+    i = 0;
+    while (i < t.length) {
+      if (isNaN(t[i])) { i++; continue; }
+      var got = [t[i]], mid = smooth[i], line = [mid];
+      j = i + 1;
+      /* A quick step is the same note sung again, so it starts a new one */
+      while (j < t.length && Math.abs(smooth[j] - mid) < 65 && !(j - i > 3 && Math.abs(smooth[j] - smooth[j - 3]) > 45)) { got.push(t[j]); line.push(smooth[j]); mid = median(line.slice(-12)); j++; }
+      if (got.length < min) { i++; continue; }
+      var trim = Math.max(1, Math.min(4, Math.floor(got.length / 8))), core = got.slice(trim, -trim), calm = line.slice(trim, -trim);
+      var edge = Math.max(2, Math.floor(calm.length / 4)), slope = median(calm.slice(-edge)) - median(calm.slice(0, edge));
+      var flat = core.map(function (c, k) { return c - slope * k / core.length; });
+      found.push({ from: i, to: j, at: i * HOP, secs: got.length * HOP, c: median(core), slope: slope, wobble: (quantile(flat, 0.9) - quantile(flat, 0.1)) / 2 });
+      i = j;
+    }
+    return found;
+  }
+
+  /* The singer's own tuning near a moment: where held notes fall between semitones, as a circular mean */
+  function tuning(held, at, reach) {
+    var x = 0, y = 0;
+    held.forEach(function (n) {
+      if (Math.abs(n.at - at) > reach) return;
+      var a = n.c / 100 * 2 * Math.PI, w = Math.min(n.secs, 1.5);
+      x += w * Math.cos(a); y += w * Math.sin(a);
+    });
+    return Math.atan2(y, x) / (2 * Math.PI) * 100;
+  }
+  function near(c) { return c - 100 * Math.round(c / 100); }
+
+  /* Lines the take up with the guide (dynamic time warping), finding the change of key on the way.
+     Returns, for each take reading, how far it is from the guide in cents. */
+  function follow(take, guide) {
+    function voiced(t) {
+      var o = [];
+      for (var i = 0; i + 1 < t.length; i += 2) if (!isNaN(t[i])) o.push({ i: i, c: t[i] });
+      return o;
+    }
+    var a = voiced(take), b = voiced(guide), n = a.length, m = b.length;
+    var shift = median(a.map(function (p) { return p.c; })) - median(b.map(function (p) { return p.c; }));
+    function align(shift) {
+      var dir = new Uint8Array(n * m), prev = new Float32Array(m), row = new Float32Array(m), i, j;
+      for (i = 0; i < n; i++) {
+        for (j = 0; j < m; j++) {
+          var cost = Math.min(300, Math.abs(a[i].c - b[j].c - shift));
+          var d = i && j ? prev[j - 1] : i || j ? Infinity : 0, u = i ? prev[j] + 8 : Infinity, l = j ? row[j - 1] + 8 : Infinity;
+          if (d <= u && d <= l) { row[j] = d + cost; dir[i * m + j] = 0; }
+          else if (u <= l) { row[j] = u + cost; dir[i * m + j] = 1; }
+          else { row[j] = l + cost; dir[i * m + j] = 2; }
+        }
+        var swap = prev; prev = row; row = swap;
+      }
+      var path = []; i = n - 1; j = m - 1;
+      while (i >= 0 && j >= 0) {
+        path.push([i, j]);
+        var k = dir[i * m + j];
+        if (k !== 2) i--;
+        if (k !== 1) j--;
+      }
+      return { path: path, cost: prev[m - 1] / path.length };
+    }
+    var best = null;
+    /* The middle pitches can differ by a few semitones if notes were held longer, so try nearby keys too */
+    [0, -200, 200].forEach(function (nudge) {
+      var s = shift + nudge, r;
+      for (var pass = 0; pass < 3; pass++) {
+        r = align(s);
+        var next = median(r.path.map(function (p) { return a[p[0]].c - b[p[1]].c; }));
+        if (Math.abs(next - s) < 3) break;
+        s = next;
+      }
+      if (!best || r.cost < best.cost) best = { path: r.path, cost: r.cost, shift: s };
+    });
+    var off = new Float32Array(take.length).fill(NaN), line = new Float32Array(take.length).fill(NaN), seen = {};
+    best.path.forEach(function (p) { (seen[a[p[0]].i] = seen[a[p[0]].i] || []).push(b[p[1]].c + best.shift); });
+    Object.keys(seen).forEach(function (i) {
+      line[i] = median(seen[i]);
+      off[i] = take[i] - line[i];
+    });
+    return { off: off, line: line };
+  }
+
+  var WHY = {
+    flat: "flat", sharp: "sharp", between: "between two notes", unsteady: "unsteady",
+    sagging: "sinks while you hold it", rising: "rises while you hold it", off_melody: "not the note in the guide"
+  };
+
+  function judge(t, guide) {
+    var held = heldNotes(t), heldSecs = held.reduce(function (s, n) { return s + n.secs; }, 0);
+    if (held.length < 5 || heldSecs < 3) throw fail("I couldn't hear enough clear singing. Sing a longer part, closer to the microphone and without backing music.");
+    var g = guide ? follow(t, guide) : null, missed = 0, matched = 0, compared = 0, moments = [];
+    held.forEach(function (n) {
+      var off = near(n.c - tuning(held, n.at, 12));
+      missed += Math.abs(off) * n.secs;
+      if (g) {
+        var d = [];
+        for (var i = n.from; i < n.to; i++) if (!isNaN(g.off[i])) d.push(g.off[i]);
+        if (d.length) {
+          off = median(d);
+          compared += n.secs;
+          if (Math.abs(off) <= 60) matched += n.secs;
+        }
+      }
+      var size = Math.abs(off), kind = null, by = off;
+      if (g && size > 70) kind = "off_melody";
+      else if (!g && size > 42) kind = "between";
+      else if (size > 25) kind = off < 0 ? "flat" : "sharp";
+      var weight = kind ? Math.min(size, 150) : 0;
+      if (n.secs >= 0.5 && n.wobble > 35 && kind !== "off_melody") { kind = "unsteady"; by = n.wobble; weight = n.wobble; }
+      if (n.secs >= 0.6 && Math.abs(n.slope) > 30 && Math.abs(n.slope) > n.wobble && kind !== "off_melody") { kind = n.slope < 0 ? "sagging" : "rising"; by = n.slope; weight = Math.abs(by); }
+      n.kind = kind;
+      if (kind) moments.push({ at: n.at, secs: n.secs, kind: kind, cents: Math.round(by), weight: weight * Math.min(n.secs, 1.5) });
+    });
+    moments.sort(function (a, b) { return b.weight - a.weight; });
+    /* Spread them out: one per two seconds */
+    var top = [];
+    moments.forEach(function (m) { if (top.length < 6 && top.every(function (o) { return Math.abs(o.at - m.at) > 2; })) top.push(m); });
+    top.sort(function (a, b) { return a.at - b.at; });
+
+    /* Drift: follow the tuning in small steps, so it can pass a whole semitone */
+    var first = held[0].at, end = held[held.length - 1].at, drift = 0;
+    if (end - first > 20) {
+      var was = tuning(held, first + 5, 5);
+      for (var at = first + 8; at <= end - 5; at += 3) {
+        if (held.filter(function (n) { return Math.abs(n.at - at) <= 5; }).length < 4) continue;
+        var now = tuning(held, at, 5);
+        drift += near(now - was); was = now;
+      }
+    }
+    var runs = [], from = -1, seen = -1, gap = 0.4 / HOP;
+    for (var i = 0; i <= t.length; i++) {
+      var on = i < t.length && !isNaN(t[i]);
+      if (on) { if (from < 0) from = i; seen = i; }
+      else if (from >= 0 && (i - seen > gap || i === t.length)) { if ((seen - from) * HOP > 0.4) runs.push((seen - from) * HOP); from = -1; }
+    }
+    return {
+      held: held, moments: top, line: g && g.line,
+      miss: Math.round(missed / heldSecs), wobble: Math.round(median(held.map(function (n) { return n.wobble; }))),
+      drift: Math.round(drift), phrases: Math.max(1, runs.length), usual: runs.length ? median(runs) : 0, longest: runs.length ? Math.max.apply(null, runs) : 0,
+      match: g ? Math.round(100 * matched / (compared || 1)) : undefined
+    };
+  }
+
+  function wav(pcm) {
+    var v = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+    function text(at, s) { for (var i = 0; i < s.length; i++) v.setUint8(at + i, s.charCodeAt(i)); }
+    text(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); text(8, "WAVEfmt "); v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); text(36, "data"); v.setUint32(40, pcm.length * 2, true);
+    for (var i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
+    return new Blob([v], { type: "audio/wav" });
+  }
+
+  var songView = null, songClip = null;
+  function drawSong() {
+    if (!songView) return;
+    var c = songView.canvas, t = songView.t, r = songView.r, w = c.clientWidth, h = c.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (!w) return;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    var g = c.getContext("2d");
+    g.scale(dpr, dpr);
+    var all = r.held.map(function (n) { return n.c; }), lo = Math.min.apply(null, all) - 200, hi = Math.max.apply(null, all) + 300;
+    var X = function (i) { return i / t.length * w; }, Y = function (v) { return h - (v - lo) / (hi - lo) * h; };
+    function line(a, colour, width, step) {
+      g.strokeStyle = colour; g.lineWidth = width; g.lineJoin = "round"; g.beginPath();
+      var p = -1;
+      for (var i = 0; i < a.length; i += step) {
+        if (isNaN(a[i])) { p = -1; continue; }
+        if (p >= 0 && Math.abs(a[i] - a[p]) < 700) g.lineTo(X(i), Y(a[i])); else g.moveTo(X(i), Y(a[i]));
+        p = i;
+      }
+      g.stroke();
+    }
+    if (r.line) line(r.line, "#6d6d78", 6, 2);
+    line(t, "#ff8e61", 2, 1);
+    g.font = "600 13px " + getComputedStyle(c).fontFamily; g.textAlign = "center"; g.textBaseline = "middle";
+    r.moments.forEach(function (m, k) {
+      var n = r.held.filter(function (o) { return o.at === m.at; })[0], x = Math.max(12, Math.min(w - 12, X((n.from + n.to) / 2))), y = Math.max(12, Y(n.c) - 22);
+      g.fillStyle = "#ffaf01"; g.beginPath(); g.arc(x, y, 10, 0, 7); g.fill();
+      g.fillStyle = "#101014"; g.fillText(k + 1, x, y + 0.5);
+    });
+  }
+
+  function fact(dl, big, small) {
+    var d = el("div"); d.appendChild(el("dt", "", big)); d.appendChild(el("dd", "", small)); dl.appendChild(d);
+  }
+  function showSong(pcm, t, r, blob, name, guideSecs) {
+    var key = name.toLowerCase() + (r.match === undefined ? "" : "|guide"), before = name ? memory.songs[key] : undefined;
+    var main = r.match === undefined ? r.miss : r.match;
+    last = { song: {
+      name: name, seconds: Math.max(1, Math.round(pcm.length / RATE)), miss: r.miss, wobble: r.wobble, drift: r.drift, held: r.held.length,
+      phrases: r.phrases, usual: Math.round(r.usual), longest: Math.round(r.longest),
+      moments: r.moments.map(function (m) { return { at: Math.floor(m.at), kind: m.kind, cents: m.cents }; })
+    } };
+    if (r.match !== undefined) { last.song.match = r.match; last.song.pace = Math.max(10, Math.min(1000, Math.round(100 * pcm.length / RATE / guideSecs))); }
+    if (before !== undefined) last.song.before = before;
+    if (name) { memory.songs[key] = main; remember(); }
+
+    songBox.textContent = "";
+    var dl = el("dl", "mc-facts");
+    if (r.match !== undefined) fact(dl, r.match + "%", "of held notes follow the guide");
+    fact(dl, r.miss + " cents", "average miss: " + (r.miss < 10 ? "very good" : r.miss <= 16 ? "fair" : "loose"));
+    fact(dl, r.wobble + " cents", "wobble on held notes: " + (r.wobble <= 15 ? "steady" : r.wobble <= 30 ? "a little shaky" : "shaky"));
+    fact(dl, Math.abs(r.drift) < 20 ? "Stable" : Math.abs(r.drift) + " cents " + (r.drift < 0 ? "lower" : "higher"), "tuning by the end");
+    fact(dl, Math.round(r.longest) + " s", "longest phrase");
+    songBox.appendChild(dl);
+    if (before !== undefined) songBox.appendChild(el("p", "mc-key", "Last time: " + (r.match === undefined ? before + " cents average miss." : before + "% followed the guide.")));
+
+    if (r.match < 60) songBox.appendChild(el("p", "", "That's a low match. Check that both recordings cover the same part of the same song."));
+    var frame = el("div", "mc-chart"), canvas = el("canvas", "mc-canvas");
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "Your pitch through the song, with the numbered moments below marked");
+    frame.appendChild(canvas); songBox.appendChild(frame);
+    if (r.line) songBox.appendChild(el("p", "mc-key", "Orange is you. The grey band is the guide, moved to your key."));
+
+    if (songClip) URL.revokeObjectURL(songClip);
+    songClip = URL.createObjectURL(blob || wav(pcm));
+    var player = el("audio"); player.controls = true; player.src = songClip;
+    if (r.moments.length) {
+      songBox.appendChild(el("h4", "", "Moments to fix"));
+      var ol = el("ol", "mc-moments");
+      r.moments.forEach(function (m) {
+        var li = el("li"), b = el("button", "agent-btn", "Play " + clock(m.at)), size = Math.abs(m.cents);
+        b.type = "button";
+        b.addEventListener("click", function () { 
+          player.currentTime = Math.max(0, m.at - 1);
+          var p = player.play();
+          if (p && p.catch) p.catch(function () { /* replaced by a new take */ });
+        });
+        li.appendChild(b);
+        li.appendChild(el("span", "", m.kind === "flat" || m.kind === "sharp" ? size + " cents " + m.kind : WHY[m.kind].charAt(0).toUpperCase() + WHY[m.kind].slice(1)));
+        ol.appendChild(li);
+      });
+      songBox.appendChild(ol);
+    } else songBox.appendChild(el("p", "", "No single moment stood out."));
+    var replay = el("div", "mc-replay"); replay.appendChild(player); songBox.appendChild(replay);
+    songBox.appendChild(el("p", "mc-key", r.match === undefined
+      ? "Without a guide, this checks tuning and steadiness, not whether the melody is right. Meend and gamak can be marked by mistake."
+      : "Each moment is a difference from the guide. Your own variations and gamak are marked too."));
+    var go = el("button", "agent-btn agent-btn--primary", "Get coaching on this song");
+    go.type = "button"; go.id = "sg-coach";
+    go.addEventListener("click", function () { last = mine; coach("", songAdvice, go); });
+    var mine = last;
+    songBox.appendChild(go);
+    songBox.hidden = false;
+    songView = { canvas: canvas, t: t, r: r };
+    drawSong();
+    tell("Done.");
+  }
+
+  function check(blob, recorded) {
+    var r = run || begin(null), guide = guideIn.files[0], name = $("sg-name").value.trim().replace(/\s+/g, " "), pcm, mine, guideSecs = 0;
+    r.song = true;
+    lock(true, null);
+    songBox.hidden = true; songAdvice.textContent = ""; songView = null;
+    tell("Reading your singing.");
+    decode(blob, "That recording").then(function (p) { pcm = p; return track(p, "Checking your pitch."); }).then(function (t) {
+      mine = t;
+      if (!guide) return null;
+      tell("Reading the guide.");
+      return decode(guide, "The version to compare with").then(function (p) {
+        guideSecs = p.length / RATE;
+        return track(p, "Checking the guide.");
+      }).then(function (g) {
+        var clear = g.filter(function (c) { return !isNaN(c); }).length * HOP;
+        if (clear < 3 || clear < 0.3 * guideSecs) throw fail("The version to compare with doesn't have a clear solo voice. Use one without instruments, or remove it and try again.");
+        tell("Comparing the two.");
+        return new Promise(function (ok) { setTimeout(function () { ok(g); }, 50); });
+      });
+    }).then(function (g) {
+      showSong(pcm, mine, judge(mine, g), recorded ? null : blob, name, guideSecs);
+    }).catch(function (e) {
+      tell(e.shown ? e.message : "Something went wrong checking that recording. Try again.", true);
+    }).then(function () { end(r); });
+  }
+
+  function recordSong() {
+    if (!window.MediaRecorder) { tell("This browser can't record. Use a recording instead.", true); return; }
+    var r = begin(recBtn), parts = [];
+    r.song = true;
+    tell("Allow the microphone if your browser asks.");
+    audio().then(microphone).then(function (stream) {
+      r.stream = stream;
+      var rec = new MediaRecorder(stream), read = listenIn(r), t0 = ctx.currentTime, heard = t0;
+      rec.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
+      rec.onstop = function () {
+        clearInterval(r.timer);
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        check(new Blob(parts, { type: rec.mimeType }), true);
+      };
+      r.finish = function () { if (rec.state !== "inactive") rec.stop(); };
+      rec.start(1000);
+      r.timer = setInterval(function () {
+        var now = ctx.currentTime;
+        if (read()) heard = now;
+        if (now - t0 >= MAX) { r.finish(); return; }
+        tell("Recording " + clock(now - t0) + (now - heard > 4 ? ". I can't hear you. Move closer to the microphone." : ". Sing."));
+      }, 200);
+    }).catch(function (e) { tell(micProblem(e), true); end(r); });
+  }
+
+  recBtn.addEventListener("click", function () {
+    if (run) { if (run.finish) run.finish(); return; }
+    recordSong();
+  });
+  pickBtn.addEventListener("click", function () { $("sg-file").click(); });
+  $("sg-file").addEventListener("change", function () {
+    var f = this.files[0];
+    if (f && !run) check(f, false);
+    this.value = ""; /* so the same file can be chosen again */
+  });
+  window.addEventListener("resize", drawSong);
 
   /* ---- wiring ---- */
   function toggle(button, start) {
@@ -493,11 +869,11 @@
   $("mc-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var q = $("mc-q").value.trim();
-    if (q && !run) coach(q);
+    if (q && !run) coach(q, $("mc-answer"), null);
   });
   /* A hidden tab stops drawing, which would leave the microphone open */
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden && run) { end(run); say("Stopped, because you left the page."); }
+    if (document.hidden && run && !run.song) { end(run); say("Stopped, because you left the page."); }
   });
   window.addEventListener("pagehide", function () { if (run) end(run); });
   window.addEventListener("resize", draw);

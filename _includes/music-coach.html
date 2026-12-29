@@ -1,6 +1,6 @@
 <section class="lp-wrap ab mc" id="coach">
   <h2>AI Music Coach</h2>
-  <p class="ab-intro">Pick an exercise, listen to it, then sing it. You see your pitch against each swara as you sing, and the coach tells you what to work on next.</p>
+  <p class="ab-intro">Pick an exercise, listen to it, then sing it. You see your pitch against each swara as you sing, and the coach tells you what to work on next. Or <a href="#song">sing a whole song</a>.</p>
 
   <form class="mc-setup" id="mc-setup">
     <label for="mc-ex">Exercise
@@ -43,6 +43,28 @@
   <div class="mc-result" id="mc-result" hidden></div>
   <div class="mc-advice" id="mc-advice" aria-live="polite"></div>
 
+  <div class="mc-song" id="song">
+    <h3>Sing a song</h3>
+    <p class="ab-intro">Sing any song, up to 4 minutes. You get the moments to fix, each with a play button, and the coach turns them into a practice plan. Sing without backing music, or keep it in your headphones.</p>
+    <div class="mc-setup">
+      <label class="mc-wide" for="sg-name">Song name (optional)
+        <input id="sg-name" type="text" maxlength="80" autocomplete="off" placeholder="Moko Kahan Dhundhe Re Bande">
+      </label>
+      <label class="mc-wide" for="sg-guide">A version to compare with (optional)
+        <input id="sg-guide" type="file" accept="audio/*" disabled>
+        <span>Your guru singing the same part, without instruments. The key can be different.</span>
+      </label>
+    </div>
+    <div class="mc-buttons">
+      <button class="agent-btn agent-btn--primary" id="sg-rec" type="button" disabled>Record my song</button>
+      <button class="agent-btn" id="sg-pick" type="button" disabled>Use a recording</button>
+      <input id="sg-file" type="file" accept="audio/*" hidden>
+    </div>
+    <p class="ab-status" id="sg-status" role="status"></p>
+    <div id="sg-result" hidden></div>
+    <div class="mc-advice" id="sg-advice" aria-live="polite"></div>
+  </div>
+
   <form class="ab-form" id="mc-form">
     <label class="ab-label" for="mc-q">Ask the coach</label>
     <div class="ab-row">
@@ -50,7 +72,8 @@
       <button class="agent-btn" id="mc-ask" type="submit" disabled>Ask</button>
     </div>
   </form>
-  <p class="mc-privacy">Your singing stays in this browser. When you ask the coach, only your question and your scores are sent to the AI. It can't hear your tone or breath, and it can be wrong, so trust your guru over it.</p>
+  <div class="mc-advice" id="mc-answer" aria-live="polite"></div>
+  <p class="mc-privacy">Your singing and any recordings you choose stay in this browser. When you ask the coach, only your question, your scores and the song name are sent to the AI. It can't hear your tone or breath, and it can be wrong, so trust your guru over it.</p>
   <noscript><p>The coach needs JavaScript.</p></noscript>
 </section>
 <script src="{{ base_path }}/assets/js/music-coach.js?v={{ site.time | date: '%s' }}" async></script>

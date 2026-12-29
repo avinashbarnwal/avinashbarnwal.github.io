@@ -26,16 +26,18 @@
     &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 1px; }
     &:disabled { opacity: 0.55; }
   }
-  .mc-own, .mc-check { grid-column: 1 / -1; }
-  .mc-own span { display: block; margin-top: 0.4em; color: $sr-text-3; font-weight: 400; }
+  .mc-own, .mc-check, .mc-wide { grid-column: 1 / -1; }
+  .mc-own span, .mc-wide span { display: block; margin-top: 0.4em; color: $sr-text-3; font-weight: 400; }
+  input[type="file"] { display: block; width: 100%; margin: 0.4em 0 0; color: $sr-text-2; font: inherit; font-weight: 400; }
   .mc-check { display: flex; align-items: flex-start; gap: 0.6em; color: $sr-text-2; font-weight: 400; cursor: pointer; }
   .mc-check input { flex: none; width: 20px; height: 20px; margin: 0.1em 0 0; accent-color: $sr-indigo; }
 }
+.mc-buttons input[hidden] { display: none; }
 .mc-buttons { display: flex; flex-wrap: wrap; gap: 0.7em; margin: 1.3em 0 0; }
 .mc button { min-height: 48px; margin: 0; padding: 0 1.4em; font-family: inherit; font-size: 0.95rem; cursor: pointer; &:disabled { opacity: 0.55; cursor: default; } }
 #mc-status { font-size: 1.25rem; }
 .mc-chart { margin: 0.8em 0 0; border: 1px solid $sr-border; background: $sr-card; }
-#mc-canvas { display: block; width: 100%; height: 300px; font-family: inherit; }
+#mc-canvas, .mc-canvas { display: block; width: 100%; height: 300px; font-family: inherit; }
 .mc-result { margin: 1.6em 0 0; }
 .mc-score {
   display: flex;
@@ -62,16 +64,41 @@
 .mc-advice {
   max-width: 68ch;
   margin: 1.8em 0 0;
-  h3 { margin: 0 0 0.4em; font-size: 1.6rem; line-height: 1.2; }
+  h4 { margin: 0 0 0.4em; font-size: 1.6rem; line-height: 1.2; }
   p { margin: 0 0 0.9em; color: $sr-text-2; }
   strong { color: $sr-text; }
   ol { margin: 0 0 1em; padding-left: 1.3em; }
   li { margin: 0 0 0.6em; color: $sr-text-2; font-size: 1rem; }
   li p { margin: 0.1em 0 0; }
 }
+/* Sing a song */
+.mc-song {
+  margin: 3.5em 0 0;
+  padding: 2.5em 0 0;
+  border-top: 1px solid $sr-border;
+  scroll-margin-top: 48px;
+  h3 { margin: 0 0 0.3em; font-size: 1.6rem; line-height: 1.2; }
+  h4 { margin: 1.4em 0 0.6em; font-size: 1.15rem; }
+}
+#sg-status { font-size: 1.1rem; }
+.mc-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 1.2em 0 0;
+  padding: 0 1px 1px 0;
+  div { margin: 0 -1px -1px 0; padding: 1em 1.1em; border: 1px solid $sr-border; background: $sr-card; }
+  dt { margin: 0; color: $sr-text; font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
+  dd { margin: 0.2em 0 0; color: $sr-text-3; font-size: 0.95rem; }
+}
+.mc-moments {
+  margin: 0 0 1.4em;
+  padding-left: 1.4em;
+  li { margin: 0 0 0.5em; color: $sr-text; font-size: 1rem; }
+  button { margin-right: 0.9em; font-variant-numeric: tabular-nums; }
+}
 .mc .ab-form { margin-top: 2.2em; }
 .mc p.mc-privacy { max-width: 68ch; margin: 1em 0 0; color: $sr-text-3; font-size: 0.95rem; }
 @media (max-width: 600px) {
   .mc-setup { grid-template-columns: 1fr 1fr; label[for="mc-ex"] { grid-column: 1 / -1; } }
-  #mc-canvas { height: 240px; }
+  #mc-canvas, .mc-canvas { height: 240px; }
 }
