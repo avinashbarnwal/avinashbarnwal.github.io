@@ -1,0 +1,56 @@
+<section class="lp-wrap ab mc" id="coach">
+  <h2>AI Music Coach</h2>
+  <p class="ab-intro">Pick an exercise, listen to it, then sing it. You see your pitch against each swara as you sing, and the coach tells you what to work on next.</p>
+
+  <form class="mc-setup" id="mc-setup">
+    <label for="mc-ex">Exercise
+      <select id="mc-ex" disabled>
+        <option value="hold">Steady Sa</option>
+        <option value="sargam">Sargam up and down</option>
+        <option value="jumps">Jumps from Sa</option>
+        <option value="alankar">Alankar in threes</option>
+        <option value="bhupali">Raag Bhupali</option>
+        <option value="yaman">Raag Yaman</option>
+        <option value="desh">Raag Desh</option>
+        <option value="bhairav">Bhairav scale</option>
+        <option value="own">My own phrase</option>
+      </select>
+    </label>
+    <label for="mc-sa">Your Sa
+      <select id="mc-sa" disabled></select>
+    </label>
+    <label for="mc-tempo">Speed
+      <select id="mc-tempo" disabled>
+        <option value="slow">Slow</option>
+        <option value="medium">Medium</option>
+        <option value="fast">Fast</option>
+      </select>
+    </label>
+    <label class="mc-own" for="mc-own" id="mc-own-row" hidden>Swaras to sing
+      <input id="mc-own" type="text" maxlength="160" autocomplete="off" value="Sa Re Ga Ma Pa Pa Ma Ga Re Sa">
+      <span>Up to 24. Use r g d n for komal, M for tivra Ma, Sa' for high and ,Ni for low.</span>
+    </label>
+    <label class="mc-check" for="mc-drone"><input id="mc-drone" type="checkbox" disabled> I'm wearing headphones, so keep the tanpura on while I sing</label>
+  </form>
+
+  <div class="mc-buttons">
+    <button class="agent-btn agent-btn--primary" id="mc-sing" type="button" disabled>Sing</button>
+    <button class="agent-btn" id="mc-listen" type="button" disabled>Listen first</button>
+    <button class="agent-btn" id="mc-find" type="button" disabled>Find my Sa</button>
+  </div>
+  <p class="ab-status" id="mc-status" role="status"></p>
+  <div class="mc-chart"><canvas id="mc-canvas" role="img" aria-label="The swaras of the exercise as blocks, with your pitch drawn over them"></canvas></div>
+  <div class="mc-result" id="mc-result" hidden></div>
+  <div class="mc-advice" id="mc-advice" aria-live="polite"></div>
+
+  <form class="ab-form" id="mc-form">
+    <label class="ab-label" for="mc-q">Ask the coach</label>
+    <div class="ab-row">
+      <input id="mc-q" type="text" maxlength="400" autocomplete="off" required placeholder="Why do I go flat on high notes?">
+      <button class="agent-btn" id="mc-ask" type="submit" disabled>Ask</button>
+    </div>
+  </form>
+  <p class="mc-privacy">Your singing stays in this browser. When you ask the coach, only your question and your scores are sent to the AI. It can't hear your tone or breath, and it can be wrong, so trust your guru over it.</p>
+  <noscript><p>The coach needs JavaScript.</p></noscript>
+</section>
+<script src="{{ base_path }}/assets/js/music-coach.js?v={{ site.time | date: '%s' }}" async></script>

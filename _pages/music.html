@@ -7,7 +7,9 @@ author_profile: false
 ---
 
 {% include base_path %}
-{% include hub-hero.html eyebrow="Music" title="सुर · Music" sub="Notes from learning Hindustani classical vocal music: the thaat system, raags, and songs I practise." %}
+{% include hub-hero.html eyebrow="Music" title="सुर · Music" sub="Notes from learning Hindustani classical vocal music: the thaat system, raags, and songs I practise. Plus an AI coach to sing with." %}
+
+{% include music-coach.html %}
 
 {% assign sections = "journey|My journey|Certifications and milestones.,theory|Theory|Thaats and raags.,songs|Songs|Bhajans and Kabir's dohas I practise." | split: "," %}
 {% for s in sections %}
