@@ -136,6 +136,27 @@ $bk-ink    : #2b1a0e;
 }
 .ab-summary { max-width: 65ch; margin: 0 0 1.4em; color: $sr-text-2; }
 
+/* Written answers */
+.ab-part {
+  max-width: 68ch;
+  margin: 0 0 1.6em;
+  h4 { margin: 0 0 0.3em; font-size: 1.15rem; }
+  p { margin: 0; color: $sr-text-2; }
+  ul { margin: 0.5em 0 0; padding-left: 1.2em; }
+  li { margin: 0 0 0.3em; color: $sr-text-2; font-size: 1rem; line-height: 1.5; }
+}
+.ab-books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 1px 1px 0;
+  list-style: none;
+  li { margin: 0 -1px -1px 0; padding: 1.2em; border: 1px solid $sr-border; background: $sr-card; }
+  strong { display: block; color: $sr-text; font-size: 1.1rem; line-height: 1.3; }
+  span { color: $sr-indigo; font-size: 0.95rem; }
+  p { margin: 0.6em 0 0; color: $sr-text-2; font-size: 0.95rem; }
+}
+
 /* The map: branches grow from the book's spine, one colour per family. */
 @each $i, $c in (0: #ff8e61, 1: #ffc53a, 2: #5fcaa3, 3: #d9a0f2, 4: #72bcff, 5: #f58ba0) {
   .ab-f#{$i} { --ab-c: #{$c}; }
@@ -367,6 +388,7 @@ $bk-ink    : #2b1a0e;
 }
 @media (max-width: 640px) {
   .ab { padding-top: 3.5em; }
+  .ab-books { grid-template-columns: minmax(0, 1fr); }
   .ab-row { flex-wrap: wrap; input { flex-basis: 100%; } button { width: 100%; } }
   .ab-ties { margin: 0 16px; ul { columns: 1; } }
   .bk-intro h1 { font-size: 2.5rem; }

@@ -24,14 +24,14 @@ author_profile: false
 
   <section id="upcoming">
     <h2>Upcoming races in 2027</h2>
-    <p class="rn-intro">Races in Chennai and Bengaluru. Dates can move, so check the race's page before you plan around one.</p>
+    <p class="rn-intro">Races in Chennai and Bengaluru. Dates and venues can change, so check the race's page before you plan around one.</p>
     <div class="rn-cities">
       {% for c in site.data.upcoming_races %}
       <div class="rn-city">
         <h3>{{ c.city }}</h3>
         <ol>
           {% for r in c.races %}
-          <li data-date="{{ r.date | date: '%Y-%m-%d' }}"><a href="{{ r.url }}"><time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: '%a %-d %b' }}</time><span><strong>{{ r.race }}</strong>{{ r.distances }}</span></a></li>
+          <li data-date="{{ r.date | date: '%Y-%m-%d' }}"><a href="{{ r.url }}"><time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: '%a %-d %b' }}</time><span><strong>{{ r.race }}</strong><span class="rn-place">{{ r.place }}</span>{{ r.distances }}</span></a></li>
           {% endfor %}
         </ol>
         <p class="rn-later">2027 date not announced yet, with the usual month: {{ c.later }}.</p>

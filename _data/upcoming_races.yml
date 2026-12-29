@@ -3,21 +3,21 @@
 # Past races hide themselves. "later" lists races whose 2027 date is not out yet.
 - city: "Chennai"
   races:
-    - { date: 2027-01-03, race: "Freshworks Chennai Marathon", distances: "10K, half, 20 miles, full", url: "https://www.thechennaimarathon.com/" }
-    - { date: 2027-01-24, race: "SRMIST Republic Day Run", distances: "3K, 5K, 10K", url: "https://www.citywoofer.com/e/republic-day-run-2027" }
-    - { date: 2027-02-07, race: "Avadi Marathon", distances: "5K, 10K, half, full", url: "https://www.district.in/events/avadi-marathon-2027-feb6-2027-buy-tickets" }
-    - { date: 2027-02-14, race: "Patriotic Run", distances: "3K, 5K, 10K", url: "https://www.district.in/events/patriotic-run-2027-4th-edition-feb13-2027-buy-tickets" }
-    - { date: 2027-02-28, race: "SBI Green Marathon", distances: "5K, 10K, half", url: "https://greenmarathon.in/" }
-    - { date: 2027-02-28, race: "Azurap's TN Marathon", distances: "3K, 5K, 10K", url: "https://azuraptnmarathon.in/product/marathon/" }
+    - { date: 2027-01-03, race: "Freshworks Chennai Marathon", place: "Starts at Napier Bridge", distances: "10K, half, 20 miles, full", url: "https://www.thechennaimarathon.com/" }
+    - { date: 2027-01-24, race: "SRMIST Republic Day Run", place: "SRM campus, Kattankulathur", distances: "3K, 5K, 10K", url: "https://www.citywoofer.com/e/republic-day-run-2027" }
+    - { date: 2027-02-07, race: "Avadi Marathon", place: "Ajeya Stadium, Avadi", distances: "5K, 10K, half, full", url: "https://www.district.in/events/avadi-marathon-2027-feb6-2027-buy-tickets" }
+    - { date: 2027-02-14, race: "Patriotic Run", place: "Olcott Memorial School, Besant Nagar", distances: "3K, 5K, 10K", url: "https://www.district.in/events/patriotic-run-2027-4th-edition-feb13-2027-buy-tickets" }
+    - { date: 2027-02-28, race: "SBI Green Marathon", place: "G Square Tranquil", distances: "5K, 10K, half", url: "https://greenmarathon.in/" }
+    - { date: 2027-02-28, race: "Azurap's TN Marathon", place: "Besant Nagar", distances: "3K, 5K, 10K", url: "https://azuraptnmarathon.in/product/marathon/" }
   later: "Chennai Rolling Run (July), Dream Runners Half Marathon (July), Made of Chennai Run (August), Chennai Half Marathon (November)"
 - city: "Bengaluru"
   races:
-    - { date: 2027-01-24, race: "MAHETHON", distances: "3K, 5K, 10K, half", url: "https://racemart.in/events/mahethon-2027" }
-    - { date: 2027-01-31, race: "SBI Green Marathon", distances: "5K, 10K, half", url: "https://greenmarathon.in/" }
-    - { date: 2027-02-07, race: "Tuffman Bengaluru Half Marathon", distances: "3K, 5K, 10K, half", url: "https://konfhub.com/tuffman-bengaluru-half-marathon-3rd-edition" }
-    - { date: 2027-02-14, race: "Bagmane Run", distances: "3K, 5K, 10K", url: "https://www.indiarunning.com/events/bagmane_run_20_22923" }
-    - { date: 2027-02-21, race: "Namma Hejje Bengaluru Half Marathon", distances: "3K, 5K, 10K, half", url: "https://bibevents.com/events/nammahejje2027" }
-    - { date: 2027-03-14, race: "Namma Power Run", distances: "5K, 10K, 10 miles, half", url: "https://nammapowerrun.com/" }
-    - { date: 2027-03-21, race: "Cubbon Classic 10K", distances: "10K", url: "https://cubbonclassic10k.com/" }
-    - { date: 2027-04-25, race: "TCS World 10K Bengaluru", distances: "10K", url: "https://tcsworld10k.procam.in/" }
+    - { date: 2027-01-24, race: "MAHETHON", place: "MAHE Bengaluru campus, Yelahanka", distances: "3K, 5K, 10K, half", url: "https://racemart.in/events/mahethon-2027" }
+    - { date: 2027-01-31, race: "SBI Green Marathon", place: "NICE Road Toll Plaza, Madanayakanahalli", distances: "5K, 10K, half", url: "https://greenmarathon.in/" }
+    - { date: 2027-02-07, race: "Tuffman Bengaluru Half Marathon", place: "NICE Road Tollgate, Hosakerehalli", distances: "3K, 5K, 10K, half", url: "https://konfhub.com/tuffman-bengaluru-half-marathon-3rd-edition" }
+    - { date: 2027-02-14, race: "Bagmane Run", place: "WTC, Bagmane Tech Park", distances: "3K, 5K, 10K", url: "https://www.indiarunning.com/events/bagmane_run_20_22923" }
+    - { date: 2027-02-21, race: "Namma Hejje Bengaluru Half Marathon", place: "Near Turahalli Forest, Banashankari (proposed)", distances: "3K, 5K, 10K, half", url: "https://bibevents.com/events/nammahejje2027" }
+    - { date: 2027-03-14, race: "Namma Power Run", place: "NICE Road, Hosakerehalli", distances: "5K, 10K, 10 miles, half", url: "https://nammapowerrun.com/" }
+    - { date: 2027-03-21, race: "Cubbon Classic 10K", place: "Sree Kanteerava Stadium, Gate A", distances: "10K", url: "https://cubbonclassic10k.com/" }
+    - { date: 2027-04-25, race: "TCS World 10K Bengaluru", place: "RSI Cricket Ground (expected, as in 2026)", distances: "10K", url: "https://tcsworld10k.procam.in/" }
   later: "Bengaluru Marathon (September), Bengaluru Midnight Marathon (December)"

@@ -1,10 +1,11 @@
-/* Ask Book (/books/): sends the question to the Ask Book backend and draws the answer as a tree.
+/* Ask Book (/books/): sends the question to the Ask Book backend and shows a written answer, or a map when the question is about characters.
    The backend holds the Claude API key. Never put a key in this file: the repository is public. */
 (function () {
   "use strict";
 
   var API = "https://ask-book.book-ai.workers.dev/";
   var TIMEOUT_MS = 120000;
+  var CAVEAT = "Written by Claude from memory, so check details against the book.";
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -210,6 +211,33 @@
     card.appendChild(text);
   }
 
+  /* A written answer: short sections, then any books it recommends. */
+  function answer(data, out) {
+    data.sections.forEach(function (s) {
+      var part = el("section", "ab-part");
+      part.appendChild(el("h4", "", s.heading));
+      if (s.text) part.appendChild(el("p", "", s.text));
+      if (s.points.length) {
+        var ul = el("ul");
+        s.points.forEach(function (p) { ul.appendChild(el("li", "", p)); });
+        part.appendChild(ul);
+      }
+      out.appendChild(part);
+    });
+    if (data.books.length) {
+      var list = el("ul", "ab-books");
+      data.books.forEach(function (b) {
+        var li = el("li");
+        li.appendChild(el("strong", "", b.title));
+        li.appendChild(el("span", "", b.author));
+        li.appendChild(el("p", "", b.note));
+        list.appendChild(li);
+      });
+      out.appendChild(list);
+    }
+    out.appendChild(el("p", "ab-note", CAVEAT));
+  }
+
   function draw(data) {
     var out = $("ab-out");
     out.textContent = "";
@@ -220,6 +248,7 @@
       out.appendChild(h);
     }
     if (data.summary) out.appendChild(el("p", "ab-summary", data.summary));
+    if (data.status === "answer") { answer(data, out); return 0; }
     if (data.status !== "ok" || !data.characters.length) return 0;
 
     var t = branches(data.characters);
@@ -268,7 +297,7 @@
       more.appendChild(ul);
       room.appendChild(more);
     }
-    out.appendChild(el("p", "ab-note", "Written by Claude from memory, so check details against the book."));
+    out.appendChild(el("p", "ab-note", CAVEAT));
     return nodes.length;
   }
 
@@ -292,12 +321,12 @@
     busy = true;
     go.disabled = true;
     $("ab-out").textContent = "";
-    say("Mapping the characters. This can take up to a minute.");
+    say("Thinking. This can take up to a minute.");
     ask(q).then(function (data) {
       var n = draw(data);
-      say(n ? n + (n === 1 ? " character" : " characters") : "No tree for this one.");
+      say(n ? n + (n === 1 ? " character" : " characters") : "");
     }).catch(function (e) {
-      say(e.shown ? e.message : "Something went wrong drawing the tree. Try again.", true);
+      say(e.shown ? e.message : "Something went wrong showing the answer. Try again.", true);
     }).then(function () { busy = false; go.disabled = false; });
   }
 
