@@ -338,4 +338,7 @@
       run();
     });
   });
+
+  /* The page ships with the buttons off, so nothing can be clicked before this runs. */
+  form.querySelectorAll("button").forEach(function (b) { b.disabled = false; });
 })();

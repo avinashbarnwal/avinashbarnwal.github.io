@@ -5,16 +5,16 @@
     <label class="ab-label" for="ab-q">Your question about books</label>
     <div class="ab-row">
       <input id="ab-q" type="text" maxlength="500" autocomplete="off" required placeholder="What are the main ideas in Atomic Habits?">
-      <button class="agent-btn agent-btn--primary" id="ab-go" type="submit">Ask</button>
+      <button class="agent-btn agent-btn--primary" id="ab-go" type="submit" disabled>Ask</button>
     </div>
     <p class="ab-try">Try
-      <button type="button" data-ask="Characters in The Mahabharata">Characters in The Mahabharata</button>
-      <button type="button" data-ask="Key ideas in Good Strategy Bad Strategy">Key ideas in Good Strategy Bad Strategy</button>
-      <button type="button" data-ask="What should I read after Range by David Epstein?">What to read after Range</button>
+      <button type="button" disabled data-ask="Characters in The Mahabharata">Characters in The Mahabharata</button>
+      <button type="button" disabled data-ask="Key ideas in Good Strategy Bad Strategy">Key ideas in Good Strategy Bad Strategy</button>
+      <button type="button" disabled data-ask="What should I read after Range by David Epstein?">What to read after Range</button>
     </p>
   </form>
   <p class="ab-status" id="ab-status" role="status"></p>
   <div class="ab-out" id="ab-out"></div>
   <noscript><p>Ask Book needs JavaScript.</p></noscript>
 </section>
-<script src="{{ base_path }}/assets/js/ask-book.js" async></script>
+<script src="{{ base_path }}/assets/js/ask-book.js?v={{ site.time | date: '%s' }}" async></script>

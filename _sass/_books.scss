@@ -113,6 +113,7 @@ $bk-ink    : #2b1a0e;
   button:disabled { opacity: 0.55; cursor: default; }
 }
 .ab-try {
+  button:disabled { opacity: 0.55; cursor: default; }
   margin: 0.7em 0 0;
   color: $sr-text-3;
   button {
