@@ -1,7 +1,7 @@
 ---
 layout: landing
 title: "Running"
-excerpt: "Upcoming 2027 races in Chennai and Bengaluru, and one photo from each of my races"
+excerpt: "One photo from each of my races, and upcoming 2027 races in Chennai and Bengaluru"
 permalink: /running/
 author_profile: false
 ---
@@ -11,6 +11,16 @@ author_profile: false
 
 <section class="lp-wrap rn">
   <h1>Running</h1>
+
+  <p class="rn-intro">One photo from each race, newest first. <a href="#upcoming">See upcoming races</a></p>
+  <div class="rn-grid">
+    {% for r in races %}
+    <figure class="rn-photo{% if r.height > r.width %} rn-photo--tall{% endif %}">
+      <img src="{{ base_path }}/images/running/{{ r.image }}" width="{{ r.width }}" height="{{ r.height }}"{% if forloop.index > 2 %} loading="lazy"{% endif %} alt="{{ r.alt }}">
+      <figcaption><strong>{{ r.race }}</strong> <span>{{ r.date }}</span></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
 
   <section id="upcoming">
     <h2>Upcoming races in 2027</h2>
@@ -36,15 +46,4 @@ author_profile: false
       document.querySelectorAll(".rn-city li").forEach(function (li) { li.hidden = li.getAttribute("data-date") < today; });
     })();
   </script>
-
-  <h2>Past races</h2>
-  <p class="rn-intro">One photo from each race, newest first.</p>
-  <div class="rn-grid">
-    {% for r in races %}
-    <figure class="rn-photo{% if r.height > r.width %} rn-photo--tall{% endif %}">
-      <img src="{{ base_path }}/images/running/{{ r.image }}" width="{{ r.width }}" height="{{ r.height }}"{% if forloop.index > 2 %} loading="lazy"{% endif %} alt="{{ r.alt }}">
-      <figcaption><strong>{{ r.race }}</strong> <span>{{ r.date }}</span></figcaption>
-    </figure>
-    {% endfor %}
-  </div>
 </section>

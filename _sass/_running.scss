@@ -9,6 +9,7 @@
 }
 .rn h2 { margin: 1.4em 0 0.3em; padding: 0; border: 0; font-size: 1.9rem; line-height: 1.15; }
 .rn-cities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2em 1.5em; margin-bottom: 4em; }
+#upcoming { padding-top: 2.5em; scroll-margin-top: 48px; }
 .rn-city {
   h3 { margin: 0 0 0.6em; font-size: 1.3rem; }
   ol { margin: 0; padding: 0; border-top: 1px solid $sr-border; list-style: none; }
