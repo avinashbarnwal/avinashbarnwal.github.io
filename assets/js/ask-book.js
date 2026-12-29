@@ -5,7 +5,7 @@
 
   var API = "https://ask-book.book-ai.workers.dev/";
   var TIMEOUT_MS = 120000;
-  var CAVEAT = "Written by Claude from memory, so check details against the book.";
+  var CAVEAT = "Written by AI from memory, so check details against the book.";
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
