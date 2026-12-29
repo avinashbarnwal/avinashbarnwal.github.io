@@ -7,6 +7,19 @@
   padding-top: 3em;
   h1 { margin: 0 0 0.3em; font-size: 3.2rem; line-height: 1.05; letter-spacing: -0.03em; }
 }
+.rn h2 { margin: 1.4em 0 0.3em; padding: 0; border: 0; font-size: 1.9rem; line-height: 1.15; }
+.rn-cities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2em 1.5em; margin-bottom: 4em; }
+.rn-city {
+  h3 { margin: 0 0 0.6em; font-size: 1.3rem; }
+  ol { margin: 0; padding: 0; border-top: 1px solid $sr-border; list-style: none; }
+  li { margin: 0; border-bottom: 1px solid $sr-border; }
+  li[hidden] { display: none; }
+  a { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 0.8em; padding: 0.8em 0.6em; color: $sr-text-2; font-size: 0.95rem; line-height: 1.4; text-decoration: none; }
+  a:hover { background: $sr-surface-2; }
+  time { color: $sr-indigo; font-variant-numeric: tabular-nums; }
+  strong { display: block; color: $sr-text; font-size: 1.05rem; }
+}
+.rn-later { margin: 0.9em 0 0; padding: 0 0.6em; color: $sr-text-3; font-size: 0.9rem; line-height: 1.5; }
 .rn-intro { margin: 0 0 2em; color: $sr-text-2; font-size: 1.05rem; line-height: 1.55; }
 .rn-grid {
   display: grid;
@@ -33,5 +46,5 @@
   img { aspect-ratio: 4 / 5; object-position: 50% 25%; }
 }
 @media (max-width: 700px) {
-  .rn-grid { grid-template-columns: minmax(0, 1fr); }
+  .rn-grid, .rn-cities { grid-template-columns: minmax(0, 1fr); }
 }

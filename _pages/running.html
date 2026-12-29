@@ -1,7 +1,7 @@
 ---
 layout: landing
 title: "Running"
-excerpt: "One photo from each of my races"
+excerpt: "Upcoming 2027 races in Chennai and Bengaluru, and one photo from each of my races"
 permalink: /running/
 author_profile: false
 ---
@@ -11,6 +11,33 @@ author_profile: false
 
 <section class="lp-wrap rn">
   <h1>Running</h1>
+
+  <section id="upcoming">
+    <h2>Upcoming races in 2027</h2>
+    <p class="rn-intro">Races in Chennai and Bengaluru. Dates can move, so check the race's page before you plan around one.</p>
+    <div class="rn-cities">
+      {% for c in site.data.upcoming_races %}
+      <div class="rn-city">
+        <h3>{{ c.city }}</h3>
+        <ol>
+          {% for r in c.races %}
+          <li data-date="{{ r.date | date: '%Y-%m-%d' }}"><a href="{{ r.url }}"><time datetime="{{ r.date | date: '%Y-%m-%d' }}">{{ r.date | date: '%a %-d %b' }}</time><span><strong>{{ r.race }}</strong>{{ r.distances }}</span></a></li>
+          {% endfor %}
+        </ol>
+        <p class="rn-later">2027 date not announced yet, with the usual month: {{ c.later }}.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <script>
+    /* Hide races that have already been run, by the date in India. */
+    (function () {
+      var today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+      document.querySelectorAll(".rn-city li").forEach(function (li) { li.hidden = li.getAttribute("data-date") < today; });
+    })();
+  </script>
+
+  <h2>Past races</h2>
   <p class="rn-intro">One photo from each race, newest first.</p>
   <div class="rn-grid">
     {% for r in races %}
