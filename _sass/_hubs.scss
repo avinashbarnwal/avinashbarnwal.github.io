@@ -352,5 +352,38 @@
   .tv-note__go { color: $sr-indigo; text-decoration: underline; }
   &:hover { background: $sr-surface-2; color: $sr-text-2; }
 }
-.tn-more { margin: 1.4em 0 0; color: $sr-text-2; font-size: 1rem; }
 @media (max-width: 760px) { .tv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2em 0.8em; } .tv-note { aspect-ratio: auto; grid-column: 1 / -1; } }
+
+/* AWS DevOps notes */
+.dv-text { margin: 0 0 1.4em; color: $sr-text-2; font-size: 1.05rem; }
+.dv-list { border-top: 1px solid $sr-border; }
+.dv-item {
+  border-bottom: 1px solid $sr-border;
+  summary {
+    display: flex;
+    gap: 1.2em;
+    align-items: baseline;
+    padding: 1em 0.4em;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: "+"; margin-left: auto; color: $sr-indigo; font-size: 1.4rem; line-height: 1; }
+    &:hover { background: $sr-card; }
+    &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: -2px; }
+  }
+  &[open] summary::after { content: "\2212"; }
+}
+.dv-main {
+  display: block;
+  strong { display: block; color: $sr-text; font-size: 1.1rem; font-weight: 600; }
+  span { display: block; margin-top: 0.2em; color: $sr-text-2; font-size: 1rem; line-height: 1.5; }
+}
+.dv-slides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+  padding: 0.4em 0.4em 1.6em;
+  a { display: block; }
+  img { display: block; width: 100%; height: auto; border-radius: 0; }
+}
+@media (max-width: 760px) { .dv-slides { grid-template-columns: minmax(0, 1fr); } .dv-item summary { gap: 0.6em; } }

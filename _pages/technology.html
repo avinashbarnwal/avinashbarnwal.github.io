@@ -1,36 +1,31 @@
 ---
 layout: landing
-title: "Technology"
-excerpt: "Software I've built and notes on how modern technology works"
+title: "AWS DevOps"
+excerpt: "Study notes for the AWS Certified DevOps Engineer - Professional exam"
 permalink: /technology/
 author_profile: false
 ---
 
 {% include base_path %}
-{% include hub-hero.html eyebrow="Technology" title="Technology" sub="Software I've built, and notes on language models, data systems and the industry behind them." %}
+{% include hub-hero.html eyebrow="Technology" title="AWS DevOps" sub="Study notes for the AWS Certified DevOps Engineer – Professional exam. Open a lesson to see its two slides." %}
 
-<section class="lp-wrap lp-section" id="built">
-  <h2 class="lp-h2">Things I've built</h2>
-  <div class="ai-projects">
-    {% for b in site.data.technology.built %}
-    <article class="ai-proj">
-      <h3><a href="{{ base_path }}{{ b.url }}">{{ b.title }}</a></h3>
-      <p>{{ b.text }}</p>
-      <p class="ai-proj__links"><a href="{{ base_path }}{{ b.url }}">{{ b.label }}</a></p>
-    </article>
-    {% endfor %}
-  </div>
-  <p class="tn-more">My finance agents and their code are on the <a href="{{ base_path }}/ai/">AI page</a>.</p>
-</section>
-
-{% for g in site.data.technology.notes %}
+{% for m in site.data.aws_devops %}
 <section class="lp-wrap lp-section">
-  <h2 class="lp-h2">{{ g.name }}</h2>
-  <div class="lp-posts">
-    {% for t in g.posts %}{% assign p = site.posts | where: "title", t | first %}{% if p %}
-    {% capture m %}{{ p.date | date: "%b %Y" }}{% endcapture %}
-    {% include hub-card.html doc=p meta=m %}
-    {% endif %}{% endfor %}
+  <h2 class="lp-h2">{{ m.title }}</h2>
+  <p class="dv-text">{{ m.text }}</p>
+  <div class="dv-list">
+    {% for l in m.lessons %}
+    <details class="dv-item">
+      <summary>
+        <span class="dv-main"><strong>{{ l.title }}</strong><span>{{ l.idea }}</span></span>
+      </summary>
+      <div class="dv-slides">
+        {% for s in l.slides %}{% assign n = l.page | plus: forloop.index0 %}
+        <a href="{{ base_path }}/images/aws-devops/{{ n }}.webp"><img src="{{ base_path }}/images/aws-devops/{{ n }}.webp" alt="Slide: {{ s | escape }}" width="1456" height="820" loading="lazy"></a>
+        {% endfor %}
+      </div>
+    </details>
+    {% endfor %}
   </div>
 </section>
 {% endfor %}

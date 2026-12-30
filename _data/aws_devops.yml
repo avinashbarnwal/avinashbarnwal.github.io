@@ -1,0 +1,56 @@
+# Content of /technology/: study notes for AWS DevOps Engineer - Professional.
+# page is the first of a lesson's two slides; images are images/aws-devops/<page>.webp
+- title: "Application lifecycle management"
+  text: "How code moves from a commit to running software."
+  lessons:
+    - { title: "Overview", idea: "What the exam covers, and how to prepare for it.", page: 3, slides: ["What the exam covers", "Prepare for the exam and book it"] }
+    - { title: "Continuous integration and delivery", idea: "Delivery waits for a person to approve the last step. Deployment does not.", page: 5, slides: ["From a commit to the customer", "Choose a deployment strategy"] }
+    - { title: "Use CodeCommit", idea: "Ordinary Git, hosted by AWS and controlled through IAM.", page: 7, slides: ["Work in a managed Git repository", "React when the repository changes"] }
+    - { title: "CodeBuild: foundations", idea: "Keep the build steps in buildspec.yml, where everyone can review them.", page: 9, slides: ["What goes in buildspec.yml", "Set up and run a build"] }
+    - { title: "CodeBuild: use the AWS CLI", idea: "Editing the project JSON changes nothing until you run update-project.", page: 11, slides: ["Create and run a project from the terminal", "Where command-line builds go wrong"] }
+    - { title: "CodeDeploy: foundations", idea: "appspec.yml says which files go where and which scripts run at each stage.", page: 13, slides: ["The parts of a deployment", "Ship a first deployment"] }
+    - { title: "CodeDeploy: local instances", idea: "One release process for cloud servers and your own.", page: 15, slides: ["Why deploy to your own servers", "Connect a local server to CodeDeploy"] }
+    - { title: "CodePipeline: foundations", idea: "Each stage saves its output to S3, and the next stage picks it up.", page: 17, slides: ["How CodePipeline joins the services", "Build a first pipeline"] }
+    - { title: "CodePipeline: actions and transitions", idea: "Add the manual approval before the first production run.", page: 19, slides: ["What a pipeline is made of", "Pause a release before production"] }
+    - { title: "CodeStar: bring it all together", idea: "Now retired. The lasting idea is to start every project from one tested template.", page: 21, slides: ["One project across the code services", "What the template sets up"] }
+- title: "Automation"
+  text: "Building environments and infrastructure the same way every time."
+  lessons:
+    - { title: "Elastic Beanstalk: foundations", idea: "You supply the code. Beanstalk creates the servers, proxy and scaling.", page: 24, slides: ["Applications and environments", "Deploy from the console or the CLI"] }
+    - { title: "Elastic Beanstalk: environments and deployments", idea: "Swap URLs between two environments for a blue/green release.", page: 26, slides: ["Choose a deployment policy", "Swap URLs for a blue/green release"] }
+    - { title: "Elastic Beanstalk: work with Docker", idea: "Give Beanstalk a Dockerfile, and it builds and runs the container.", page: 28, slides: ["Why add Docker to Beanstalk", "Deploy a single container"] }
+    - { title: "Elastic Beanstalk: multiple containers", idea: "Use several containers only when scale or structure needs them.", page: 30, slides: ["One environment, several containers", "Read a version 2 Dockerrun file"] }
+    - { title: "Elastic Beanstalk: advanced configuration", idea: "Save the configuration before you change it, so you can load it again.", page: 32, slides: ["Where Beanstalk settings live", "Change settings and recover safely"] }
+    - { title: "ECS: foundations", idea: "A task definition is the blueprint. A task is a running copy of it.", page: 34, slides: ["The parts of ECS", "Choose Fargate or EC2"] }
+    - { title: "ECS: use tasks and services", idea: "Set the host port to 0, and one host can run many containers.", page: 36, slides: ["How a request reaches a container", "Add a new service to a cluster"] }
+    - { title: "CloudFormation: foundations", idea: "Resources are the heart of a template. Make changes there, not by hand.", page: 38, slides: ["Read a CloudFormation template", "From template to running stack"] }
+    - { title: "CloudFormation: deployments and updates", idea: "A change set lets you review a change before anything happens.", page: 40, slides: ["Three ways to change a stack", "Plan a change with a change set"] }
+    - { title: "CloudFormation: use nested stacks", idea: "A child stack must output a value before another child can use it.", page: 42, slides: ["Split one large template into parts", "Package and deploy nested stacks"] }
+    - { title: "Managing apps with OpsWorks", idea: "Managed Chef, now retired. Read it as background.", page: 44, slides: ["OpsWorks is managed Chef", "Stack, layer, instance, app"] }
+    - { title: "Managing apps with OpsWorks, part 2", idea: "Recipes run at five points in a server's life, and their order matters.", page: 46, slides: ["The five lifecycle events", "Scaling choices and cookbook layout"] }
+    - { title: "Managing apps with OpsWorks, part 3", idea: "Change the code, not the server. Replace, don't repair.", page: 48, slides: ["Attach recipes and roll them out", "Keep servers consistent"] }
+- title: "Serverless development"
+  text: "Running code in response to events, with no servers to look after."
+  lessons:
+    - { title: "Lambda foundations", idea: "The trigger starts the function. The role decides what it may use.", page: 51, slides: ["Run code without servers", "Example: react to a file upload"] }
+    - { title: "Lambda: advanced usage", idea: "Three small functions, linked by events, turn a report into audio.", page: 53, slides: ["Turn a report into audio with events", "Build the first function"] }
+    - { title: "Lambda: advanced usage, part 2", idea: "Mark a job complete only after its file is saved.", page: 55, slides: ["What each function needs", "Find the fault in a chain"] }
+    - { title: "Step Functions foundations", idea: "Use it when steps must run in order and you need to track each run.", page: 57, slides: ["What a state machine contains", "Example: move records to a queue"] }
+- title: "Monitoring and logging"
+  text: "Seeing what your systems are doing, and reacting when something changes."
+  lessons:
+    - { title: "Monitoring performance with CloudWatch", idea: "Memory use and disk space are not included. An agent has to send them.", page: 60, slides: ["What CloudWatch gives you at the start", "Send your own metric"] }
+    - { title: "Monitoring logs with CloudWatch", idea: "Logs kept in one place survive when a server is removed.", page: 62, slides: ["Why keep logs in one place", "Send a server's logs to CloudWatch"] }
+    - { title: "CloudWatch alarms", idea: "You start with no alarms at all, so set up the ones you need.", page: 64, slides: ["The parts of an alarm", "Set up a CPU alarm by email"] }
+    - { title: "CloudWatch events", idea: "An alarm watches a number. An event watches for something happening.", page: 66, slides: ["Choose an alarm or an event", "Example: snapshot a server when it stops"] }
+    - { title: "CloudWatch and CloudTrail", idea: "CloudWatch shows how systems perform. CloudTrail shows who changed them.", page: 68, slides: ["CloudTrail records account activity", "Keep activity for longer than 90 days"] }
+- title: "Compliance"
+  text: "Keeping systems set up the way you intended after they go live."
+  lessons:
+    - { title: "AWS Config", idea: "It tells you when a setting is wrong. Fixing it takes extra work.", page: 71, slides: ["How AWS Config checks your setup", "Set up rules and see the results"] }
+    - { title: "AWS Systems Manager", idea: "It looks inside servers and can act, for example by patching them.", page: 73, slides: ["Compare Config with Systems Manager", "Patch a group of servers"] }
+    - { title: "AWS Secrets Manager and Service Catalog", idea: "Keep passwords out of code, and let people launch only approved setups.", page: 75, slides: ["Keep passwords out of your code", "Let people launch only approved setups"] }
+- title: "Before you revise"
+  text: "What has changed on AWS since the course was recorded. Checked 30 December 2026."
+  lessons:
+    - { title: "Changes since the videos", idea: "OpsWorks and CodeStar are retired, and CloudWatch Events is now EventBridge.", page: 77, slides: ["What has changed since the videos", "Tools with a newer replacement"] }
