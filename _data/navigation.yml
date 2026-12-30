@@ -3,6 +3,9 @@ main:
   - title: "AI"
     url: /ai/
 
+  - title: "Technology"
+    url: /technology/
+
   - title: "Running"
     url: /running/
 
@@ -12,11 +15,8 @@ main:
   - title: "Publications"
     url: /publications/
 
-  - title: "Talks"
-    url: /talks/
-
-  - title: "Teaching"
-    url: /teaching/
+  - title: "Talks & Teaching"
+    url: /talks-teaching/
 
   - title: "Blog Posts"
     url: /posts/
@@ -24,8 +24,8 @@ main:
   - title: "CV"
     url: /cv/
 
-  - title: "Life"
-    url: /life/
+  - title: "Travel"
+    url: /travel/
   
   - title: "Geeta"
     url: /geeta/

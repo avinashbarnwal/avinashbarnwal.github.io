@@ -83,11 +83,11 @@ redirect_from:
       </ul>
     </div>
     <div class="cv-list">
-      <h3>Talks <a href="{{ base_path }}/talks/">All →</a></h3>
+      <h3>Talks <a href="{{ base_path }}/talks-teaching/#talks">All →</a></h3>
       <ul>{% for t in site.talks %}
         <li><a href="{{ base_path }}{{ t.url }}">{{ t.title }}</a><span>{{ t.venue }} · {{ t.date | date: "%Y" }}</span></li>{% endfor %}
       </ul>
-      <h3>Teaching <a href="{{ base_path }}/teaching/">All →</a></h3>
+      <h3>Teaching <a href="{{ base_path }}/talks-teaching/#teaching">All →</a></h3>
       <ul>{% for c in site.teaching %}
         <li><a href="{{ base_path }}{{ c.url }}">{{ c.title }}</a><span>{{ c.venue }} · {{ c.date | date: "%Y" }}</span></li>{% endfor %}
       </ul>

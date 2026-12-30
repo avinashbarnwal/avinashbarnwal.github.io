@@ -1,0 +1,53 @@
+---
+layout: landing
+title: "Talks & Teaching"
+excerpt: "Talks, poster presentations and courses I've taught"
+permalink: /talks-teaching/
+redirect_from:
+  - /talks/
+  - /teaching/
+author_profile: false
+---
+
+{% include base_path %}
+{% include hub-hero.html eyebrow="Speaking" title="Talks &amp; Teaching" sub="Research I've presented at conferences, and the course I taught as a graduate student." %}
+
+{% assign talks = site.talks | sort: "date" | reverse %}
+<section class="lp-wrap lp-section tk-list" id="talks">
+  <h2 class="lp-h2">Talks and posters</h2>
+  {% for t in talks %}
+  <article class="tk-card">
+    {% if t.image %}<a class="tk-card__img" href="{{ base_path }}{{ t.url }}"><img src="{{ base_path }}{{ t.image }}" alt="Poster: {{ t.title }}" loading="lazy"></a>{% endif %}
+    <div class="tk-card__body">
+      <div class="pb-card__top">
+        <span class="pb-type pb-type--conference">{{ t.type | default: "Talk" }}</span>
+        <span class="pb-tag">{{ t.date | date: "%b %Y" }}</span>
+      </div>
+      <h3 class="pb-card__title"><a href="{{ base_path }}{{ t.url }}">{{ t.title }}</a></h3>
+      <p class="pb-card__venue">{{ t.venue }}{% if t.location %} · {{ t.location }}{% endif %}</p>
+      <div class="pb-actions">
+        <a class="agent-btn agent-btn--primary" href="{{ base_path }}{{ t.url }}">View poster</a>
+        {% if t.paper %}<a class="agent-btn" href="{{ base_path }}{{ t.paper }}">Read the paper</a>{% endif %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+{% assign courses = site.teaching | sort: "date" | reverse %}
+<section class="lp-wrap lp-section tc-list" id="teaching">
+  <h2 class="lp-h2">Teaching</h2>
+  {% for c in courses %}
+  {% assign code = c.title | split: ":" | first | strip %}
+  {% assign name = c.title | split: ":" | last | strip %}
+  <a class="tc-card" href="{{ base_path }}{{ c.url }}">
+    <span class="tc-card__code">{{ code }}</span>
+    <span class="tc-card__body">
+      <span class="lp-post__meta">{{ c.type }} · {% assign m = c.date | date: "%-m" | plus: 0 %}{% if m >= 8 %}Fall{% elsif m >= 5 %}Summer{% else %}Spring{% endif %} {{ c.date | date: "%Y" }}</span>
+      <span class="tc-card__title">{{ name }}</span>
+      <span class="tc-card__venue">{{ c.venue }}{% if c.location %} · {{ c.location }}{% endif %}</span>
+      <span class="tc-card__role">{{ c.content | strip_html | strip_newlines | remove: "=" | strip }}</span>
+    </span>
+  </a>
+  {% endfor %}
+</section>

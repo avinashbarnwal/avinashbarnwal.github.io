@@ -1,0 +1,29 @@
+---
+layout: landing
+title: "Travel"
+excerpt: "Places I've lived in and visited"
+permalink: /travel/
+redirect_from:
+  - /life/
+author_profile: false
+---
+
+{% include base_path %}
+{% include hub-hero.html eyebrow="Travel" title="Travel" sub="Places I've lived in and visited, in India and the United States." %}
+
+{% for c in site.data.travel %}
+<section class="lp-wrap lp-section">
+  <h2 class="lp-h2">{{ c.country }}</h2>
+  <div class="tv-grid">
+    {% for p in c.places %}
+    <figure>
+      <img src="{{ base_path }}/images/travel/{{ p.photo }}.jpg" alt="{{ p.alt }}" loading="lazy"{% if p.focus %} style="object-position: {{ p.focus }}"{% endif %}>
+      <figcaption>{{ p.name }}</figcaption>
+    </figure>
+    {% endfor %}
+    {% if c.country == "India" %}{% assign ch = site.posts | where: "title", "My Journey in Chennai" | first %}{% if ch %}
+    <a class="tv-note" href="{{ base_path }}{{ ch.url }}"><strong>Chennai</strong><span>Beaches, temples, December floods and karupatti coffee: my notes on living here.</span><span class="tv-note__go">Read my Chennai story</span></a>
+    {% endif %}{% endif %}
+  </div>
+</section>
+{% endfor %}

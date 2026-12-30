@@ -1,0 +1,17 @@
+# Places on /travel/, one photo each. Photos: images/travel/<photo>.jpg
+# focus (optional) is the part of the photo to keep when it is cropped square.
+- country: India
+  places:
+    - { name: "Mumbai", photo: mumbai, alt: "A decorated Ganesh idol and a crowd of devotees" }
+    - { name: "Rishikesh", photo: rishikesh, alt: "A tall statue of Shiva holding a trident", focus: "50% 45%" }
+- country: United States
+  places:
+    - { name: "Niagara Falls", photo: niagara-falls, alt: "Avinash looking out over Niagara Falls" }
+    - { name: "San Francisco", photo: san-francisco, alt: "The Golden Gate Bridge under low cloud" }
+    - { name: "Washington, DC", photo: washington-dc, alt: "Avinash under cherry trees in blossom", focus: "50% 100%" }
+    - { name: "New York City", photo: new-york-city, alt: "A marble statue of Perseus in a museum hall", focus: "50% 30%" }
+    - { name: "Miami", photo: miami, alt: "A white beach and blue sea" }
+    - { name: "Virginia Beach", photo: virginia-beach, alt: "Avinash on the beach at night with lights behind" }
+    - { name: "Arlington", photo: arlington, alt: "Avinash sitting among trees strung with lights" }
+    - { name: "Princeton", photo: princeton, alt: "A Batmobile behind a bed of pink flowers" }
+    - { name: "Stony Brook", photo: stony-brook, alt: "Avinash in a graduation gown at the Stony Brook stadium", focus: "50% 100%" }
