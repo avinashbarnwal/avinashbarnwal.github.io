@@ -1,0 +1,40 @@
+<section class="lp-wrap rl" id="reading-lists">
+  <h2>Reading lists for 2027</h2>
+  <p class="rl-intro">Books that well-known readers recommend, each from a source you can check.</p>
+  <div class="rl-pick" id="rl-pick" hidden>
+    {% for p in site.data.reading_lists %}<button type="button" data-list="rl-{{ p.id }}">{{ p.name }}</button>
+    {% endfor %}
+  </div>
+  {% for p in site.data.reading_lists %}
+  <article class="rl-list" id="rl-{{ p.id }}">
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.about }} <a href="{{ p.url }}">{{ p.source }}</a></p>
+    <ul>
+      {% for b in p.books %}
+      {% assign note = nil %}
+      {% for n in site.books %}{% assign head = n.title | split: ":" | first | strip %}{% if head == b[0] %}{% assign note = n %}{% endif %}{% endfor %}
+      <li><strong>{{ b[0] }}</strong><span>{{ b[1] }}</span>{% if note %}<a href="{{ base_path }}{{ note.url }}">Read my notes</a>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </article>
+  {% endfor %}
+</section>
+<script>
+(function () {
+  /* One list at a time. Without JS every list shows. */
+  var pick = document.getElementById("rl-pick"), buttons = pick.querySelectorAll("button");
+  function show(id) {
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-list") === id;
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+      document.getElementById(buttons[i].getAttribute("data-list")).hidden = !on;
+    }
+  }
+  pick.addEventListener("click", function (e) {
+    if (e.target.tagName === "BUTTON") show(e.target.getAttribute("data-list"));
+  });
+  pick.hidden = false;
+  var asked = location.hash.slice(1);
+  show(asked.indexOf("rl-") === 0 && pick.querySelector('[data-list="' + CSS.escape(asked) + '"]') ? asked : buttons[0].getAttribute("data-list"));
+})();
+</script>

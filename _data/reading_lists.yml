@@ -1,0 +1,99 @@
+# "Reading lists for 2027" on /books/. Only add picks you can trace to the person:
+# their own post, an interview, or a report that quotes them. url is that source.
+- name: Adam Grant
+  id: adam-grant
+  about: "Organisational psychologist. His favourite new releases for 2027, so some may not be out yet."
+  source: "Granted, December 2026"
+  url: https://adamgrant.substack.com/p/the-12-new-books-to-keep-you-grounded
+  books:
+    - ["The Strangest Idea in the World", "Adam Mastroianni"]
+    - ["The Habit Trap", "Markham Heid"]
+    - ["The Orchid Code", "Aliza Pressman"]
+    - ["The Emotional Lives of Parents", "Lisa Damour"]
+    - ["Teenhood", "Vanessa Kroll Bennett"]
+    - ["Cognitive Extinction", "Nita Farahany"]
+    - ["Aliveness", "Oliver Burkeman"]
+    - ["Existential Despair", "Justin McDaniel"]
+    - ["Possessions", "Carey Morewedge"]
+    - ["Is It a Scam? Yep", "Alex Falcone"]
+    - ["Fast and Slow", "Allyson Felix"]
+    - ["Pressure Point", "Paddy Steinfort"]
+- name: Bill Gates
+  id: bill-gates
+  about: "Microsoft co-founder. His five holiday books for 2026."
+  source: "Gates Notes, December 2026"
+  url: https://www.gatesnotes.com/home/home-page-topic/reader/holiday-books-2026
+  books:
+    - ["The Body", "Bill Bryson"]
+    - ["Profits, Prophets, Coaches, and Kings", "Jared Diamond"]
+    - ["Steve Jobs in Exile", "Geoffrey Cain"]
+    - ["Theo of Golden", "Allen Levi"]
+    - ["The Correspondent", "Virginia Evans"]
+- name: Barack Obama
+  id: barack-obama
+  about: "Former US president. His 14 favourite books of 2026."
+  source: "Kirkus Reviews, December 2026"
+  url: https://www.kirkusreviews.com/news-and-features/articles/barack-obama-shares-his-favorite-books-of-2026/
+  books:
+    - ["Kin", "Tayari Jones"]
+    - ["Cool Machine", "Colson Whitehead"]
+    - ["Paradiso 17", "Hannah Lillith Assadi"]
+    - ["American Hagwon", "Min Jin Lee"]
+    - ["Brawler", "Lauren Groff"]
+    - ["Switzy", "Emma Cline"]
+    - ["Exit Party", "Emily St. John Mandel"]
+    - ["Whistler", "Ann Patchett"]
+    - ["London Falling", "Patrick Radden Keefe"]
+    - ["Days of Love and Rage", "Anand Gopal"]
+    - ["Dangerous, Dirty, Violent, and Young", "Zayd Ayers Dohrn"]
+    - ["The Price of Mercy", "Emily Galvin Almanza"]
+    - ["The Infinity Machine", "Sebastian Mallaby"]
+    - ["Fear and Fury", "Heather Ann Thompson"]
+- name: Narayana Murthy
+  id: narayana-murthy
+  about: "Infosys co-founder. Books he said shaped his view of business and society."
+  source: "Outlook, 2015"
+  url: https://outlookindia.com/books/readers-of-the-ark-news-295393
+  books:
+    - ["The Protestant Ethic and the Spirit of Capitalism", "Max Weber"]
+    - ["Black Skin, White Masks", "Frantz Fanon"]
+    - ["A Dying Colonialism", "Frantz Fanon"]
+    - ["The Story of My Experiments with Truth", "M. K. Gandhi"]
+- name: Sudha Murty
+  id: sudha-murty
+  about: "Author and philanthropist. The book she named when asked what she was reading. She also likes Manu Pillai and Shrabani Basu."
+  source: "Gulf News, 2023"
+  url: https://gulfnews.com/friday/art-people/award-winning-author-and-philanthropist-sudha-murty-believes-in-leading-by-example-1.94125664
+  books:
+    - ["India in the Persianate Age", "Richard M. Eaton"]
+- name: A. P. J. Abdul Kalam
+  id: abdul-kalam
+  about: "Former President of India. He called Light from Many Lamps his favourite, for its courage, happiness and knowledge, and often quoted the other two."
+  source: "Man's World India"
+  url: https://www.mansworldindia.com/lifestyle/10-must-reads-from-apj-abdul-kalam-s-library
+  books:
+    - ["Light from Many Lamps", "Lillian Eichler Watson"]
+    - ["Thirukkural", "Thiruvalluvar"]
+    - ["Man, the Unknown", "Alexis Carrel"]
+- name: Satya Nadella
+  id: satya-nadella
+  about: "Hyderabad-born CEO of Microsoft. Five books that inspired him in 2021."
+  source: "Windows Central, 2021"
+  url: https://www.windowscentral.com/microsoft-ceo-satya-nadella-offers-reading-list-tech-and-leadership-knowledge
+  books:
+    - ["Philosopher of the Heart", "Clare Carlisle"]
+    - ["Utopia or Oblivion", "R. Buckminster Fuller"]
+    - ["The Alignment Problem", "Brian Christian"]
+    - ["The Difference", "Scott E. Page"]
+    - ["The Power of Creative Destruction", "Philippe Aghion, Céline Antonin and Simon Bunel"]
+- name: Ramachandra Guha
+  id: ramachandra-guha
+  about: "Historian. His five best books on Gandhi."
+  source: "Five Books, 2019"
+  url: https://fivebooks.com/best-books/gandhi-ramachandra-guha/
+  books:
+    - ["My Days with Gandhi", "Nirmal Kumar Bose"]
+    - ["A Week with Gandhi", "Louis Fischer"]
+    - ["Mahatma Gandhi: Nonviolent Power in Action", "Dennis Dalton"]
+    - ["Gandhi's Religion: A Homespun Shawl", "J. T. F. Jordens"]
+    - ["Harilal Gandhi: A Life", "Chandulal Bhagubhai Dalal"]
