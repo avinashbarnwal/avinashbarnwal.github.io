@@ -3,14 +3,14 @@ main:
   - title: "AI"
     url: /ai/
 
-  - title: "Technology"
-    url: /technology/
 
   - title: "Running"
     url: /running/
 
   - title: "Books"
     url: /books/
+  - title: "Technology"
+    url: /technology/
 
   - title: "Publications"
     url: /publications/
