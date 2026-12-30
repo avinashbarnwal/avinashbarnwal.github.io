@@ -1,0 +1,1 @@
+{% assign dv_bits = include.t | split: "`" %}{% for b in dv_bits %}{% assign odd = forloop.index0 | modulo: 2 %}{% if odd == 1 %}<code>{{ b | escape }}</code>{% else %}{{ b | escape }}{% endif %}{% endfor %}

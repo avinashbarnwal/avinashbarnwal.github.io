@@ -1,56 +1,1424 @@
 # Content of /technology/: study notes for AWS DevOps Engineer - Professional.
-# page is the first of a lesson's two slides; images are images/aws-devops/<page>.webp
-- title: "Application lifecycle management"
-  text: "How code moves from a commit to running software."
+# Each lesson has two parts. A part can hold: sub, flow, cards, steps, table, note, source.
+# Put `backticks` around commands and file names.
+- title: Application lifecycle management
+  text: How code moves from a commit to running software.
   lessons:
-    - { title: "Overview", idea: "What the exam covers, and how to prepare for it.", page: 3, slides: ["What the exam covers", "Prepare for the exam and book it"] }
-    - { title: "Continuous integration and delivery", idea: "Delivery waits for a person to approve the last step. Deployment does not.", page: 5, slides: ["From a commit to the customer", "Choose a deployment strategy"] }
-    - { title: "Use CodeCommit", idea: "Ordinary Git, hosted by AWS and controlled through IAM.", page: 7, slides: ["Work in a managed Git repository", "React when the repository changes"] }
-    - { title: "CodeBuild: foundations", idea: "Keep the build steps in buildspec.yml, where everyone can review them.", page: 9, slides: ["What goes in buildspec.yml", "Set up and run a build"] }
-    - { title: "CodeBuild: use the AWS CLI", idea: "Editing the project JSON changes nothing until you run update-project.", page: 11, slides: ["Create and run a project from the terminal", "Where command-line builds go wrong"] }
-    - { title: "CodeDeploy: foundations", idea: "appspec.yml says which files go where and which scripts run at each stage.", page: 13, slides: ["The parts of a deployment", "Ship a first deployment"] }
-    - { title: "CodeDeploy: local instances", idea: "One release process for cloud servers and your own.", page: 15, slides: ["Why deploy to your own servers", "Connect a local server to CodeDeploy"] }
-    - { title: "CodePipeline: foundations", idea: "Each stage saves its output to S3, and the next stage picks it up.", page: 17, slides: ["How CodePipeline joins the services", "Build a first pipeline"] }
-    - { title: "CodePipeline: actions and transitions", idea: "Add the manual approval before the first production run.", page: 19, slides: ["What a pipeline is made of", "Pause a release before production"] }
-    - { title: "CodeStar: bring it all together", idea: "Now retired. The lasting idea is to start every project from one tested template.", page: 21, slides: ["One project across the code services", "What the template sets up"] }
-- title: "Automation"
-  text: "Building environments and infrastructure the same way every time."
+  - title: Overview
+    idea: What the exam covers, and how to prepare for it.
+    parts:
+    - watch: 6:21–9:08
+      title: What the exam covers
+      table:
+        head:
+        - Domain
+        - Weight
+        - What you need to show
+        rows:
+        - - SDLC automation
+          - 22%
+          - Pipelines, builds and deployment models across the Code services
+        - - Configuration management and IaC
+          - 17%
+          - CloudFormation first, then keeping many accounts and servers consistent
+        - - Security and compliance
+          - 17%
+          - Access control, automated checks and protecting data
+        - - Resilient cloud solutions
+          - 15%
+          - High availability, scaling and recovery
+        - - Monitoring and logging
+          - 15%
+          - Collecting, storing and analysing logs and metrics
+        - - Incident and event response
+          - 14%
+          - Spotting failures and responding to them automatically
+      note:
+        label: Updated
+        text: These are the weights in the current DOP-C02 exam guide, checked on 30 December 2026. The video uses an older version of the exam.
+    - watch: 3:22–14:00
+      title: Prepare for the exam and book it
+      steps:
+      - title: Check your base
+        text: An associate certificate is no longer required, but those concepts make this exam easier.
+      - title: Read the whitepapers
+        text: Start with CI/CD, blue/green deployments, infrastructure as code and Jenkins on AWS.
+      - title: Try sample questions
+        text: About ten are on the certification page. They show the style, not the full difficulty.
+      - title: Book the right version
+        text: Schedule from your AWS certification account, and avoid any exam being retired.
+      - title: On the day
+        text: Bring two valid forms of ID and leave your phone outside.
+      note:
+        label: Updated
+        text: The video quotes 170 minutes. AWS now lists 180 minutes, 75 questions and a $300 fee.
+    id: overview
+  - title: Continuous integration and delivery
+    idea: Delivery waits for a person to approve the last step. Deployment does not.
+    parts:
+    - watch: 1:46–4:33
+      title: From a commit to the customer
+      flow:
+      - title: Source
+        text: Developers merge changes
+      - title: Build
+        text: Compile and package
+      - title: Test
+        text: Staging checks
+      - title: Approve
+        text: Optional manual gate
+      - title: Production
+        text: Customers use it
+      cards:
+      - title: Continuous delivery
+        text: The release is ready to go, but waits until a person approves the last step.
+      - title: Continuous deployment
+        text: Every change that passes its checks goes to production with nobody in between.
+    - watch: 5:00–17:08
+      title: Choose a deployment strategy
+      table:
+        head:
+        - Strategy
+        - How it works
+        - Extra cost
+        - If it fails
+        rows:
+        - - Blue/green
+          - Build a full copy, test it, switch DNS. Also called red/black.
+          - 'High: two copies'
+          - Switch straight back
+        - - A/B testing
+          - Split traffic between two copies with Route 53 weights.
+          - 'High: two copies'
+          - Send 100% back to A
+        - - All at once
+          - Update every instance in place.
+          - None
+          - Likely downtime
+        - - Half at a time
+          - Update half; the rest serve users.
+          - None
+          - Reduced capacity
+        - - One at a time
+          - Slowest. Users may see mixed versions.
+          - None
+          - Small impact
+      note:
+        label: Remember
+        text: 'In a scenario question, find the customer’s priority: cost, downtime or a balance of both.'
+    id: continuous-integration-and-delivery
+  - title: Use CodeCommit
+    idea: Ordinary Git, hosted by AWS and controlled through IAM.
+    parts:
+    - watch: 1:08–14:47
+      title: Work in a managed Git repository
+      sub: CodeCommit is ordinary Git, hosted by AWS and controlled through IAM.
+      cards:
+      - title: Connect
+        text: Clone over HTTPS with IAM credentials, or over SSH with a key linked to your IAM user.
+      - title: Branch
+        text: Create a feature branch from `develop`, commit there, push, then open a pull request.
+      - title: Merge
+        text: Review the changes and comments, check the target branch, merge, then pull `develop` again.
+      note:
+        label: Remember
+        text: An edit in the console is a real commit. Teammates on that branch must pull before they can push.
+    - watch: 6:43–9:50
+      title: React when the repository changes
+      table:
+        head:
+        - ''
+        - Notifications
+        - Triggers
+        rows:
+        - - Fires on
+          - Pull request updates, and comments on pull requests or commits
+          - Repository events such as a push, or a branch being created or deleted
+        - - Filter by
+          - Event type
+          - Event type and branch
+        - - Goes to
+          - An SNS topic, through a CloudWatch event
+          - An SNS topic or a Lambda function directly
+        - - Good for
+          - Telling people that a review needs attention
+          - Starting automated work
+      note:
+        label: Example
+        text: 'A common pattern: a trigger calls Lambda, and Lambda posts to a Slack channel through a webhook.'
+    id: use-codecommit
+  - title: 'CodeBuild: foundations'
+    idea: Keep the build steps in buildspec.yml, where everyone can review them.
+    parts:
+    - watch: 5:57–8:18
+      title: What goes in buildspec.yml
+      table:
+        head:
+        - Section
+        - What it does
+        rows:
+        - - env
+          - Sets plain variables, and pulls secrets from Parameter Store so they stay out of the repo and logs
+        - - phases
+          - Splits the work into install, pre_build, build and post_build
+        - - commands
+          - Lists what to run in each phase, such as `npm install` or the tests
+        - - finally
+          - Runs whether the commands passed or failed
+        - - artifacts
+          - Names the files to keep, for example a zip sent to S3
+      note:
+        label: Remember
+        text: Keep the build steps in this file rather than typing them into the console, so everyone can see and review them.
+    - watch: 8:18–23:33
+      title: Set up and run a build
+      steps:
+      - title: Test locally
+        text: Run the `codebuild_build.sh` script with Docker to check the buildspec before pushing.
+      - title: Pick a source
+        text: CodeCommit, S3, GitHub or Bitbucket.
+      - title: Pick an environment
+        text: A managed image or your own Docker image, with 3, 7 or 15 GB of memory.
+      - title: Set role and output
+        text: Let AWS create the service role, and use an S3 bucket in the same region.
+      - title: Start and check
+        text: Read the phase details and logs. Triggers can run builds on a schedule.
+      note:
+        label: Remember
+        text: A build fails if the buildspec names a Parameter Store value or a user that does not exist.
+    id: codebuild-foundations
+  - title: 'CodeBuild: use the AWS CLI'
+    idea: Editing the project JSON changes nothing until you run update-project.
+    parts:
+    - watch: 1:50–16:35
+      title: Create and run a project from the terminal
+      sub: Name, source, artifacts, environment and service role are the parts to fill in.
+      table:
+        head:
+        - Command (each starts with aws codebuild)
+        - What it does
+        rows:
+        - - '`list-projects`'
+          - Shows the projects you already have
+        - - '`create-project --generate-cli-skeleton`'
+          - Prints a JSON template to fill in
+        - - '`create-project --cli-input-json file://project.json`'
+          - Creates the project from that file
+        - - '`start-build --project-name my-app`'
+          - Runs a build
+        - - '`list-builds-for-project --project-name my-app`'
+          - Lists the builds for one project
+    - watch: 9:13–18:27
+      title: Where command-line builds go wrong
+      cards:
+      - title: Old settings
+        text: Editing the JSON file changes nothing by itself. Run `update-project`, or builds keep the old values.
+      - title: Missing role
+        text: The console creates a service role for you. On the command line you create it and paste in its ARN.
+      - title: Wrong flags
+        text: The project flag varies. Creating one uses `--name`; starting a build uses `--project-name`.
+      note:
+        label: Remember
+        text: Store the project JSON beside `buildspec.yml` in Git. The demo role has far more access than a real one should.
+    id: codebuild-use-the-aws-cli
+  - title: 'CodeDeploy: foundations'
+    idea: appspec.yml says which files go where and which scripts run at each stage.
+    parts:
+    - watch: 2:51–18:58
+      title: The parts of a deployment
+      table:
+        head:
+        - Part
+        - What it is
+        rows:
+        - - appspec.yml
+          - 'The instructions: which files go where, and which scripts run at each stage'
+        - - Agent
+          - A small service on each EC2 instance that waits for new deployments
+        - - Application
+          - The named thing you deploy, either to EC2 and on-premises servers or to Lambda
+        - - Deployment group
+          - The instances that receive it, usually picked by tag
+        - - Deployment
+          - One release of a bundle from S3 or GitHub to a group
+      note:
+        label: Remember
+        text: CodeCommit is not a direct source for CodeDeploy. Use a pipeline, or have a build place the bundle in S3.
+    - watch: 6:31–28:02
+      title: Ship a first deployment
+      steps:
+      - title: Set permissions
+        text: Give the instance a profile that can read S3, and give CodeDeploy a service role.
+      - title: Install the agent
+        text: Add Ruby and wget, download the installer from your region’s bucket, then start the service.
+      - title: Bundle the files
+        text: Zip them with `appspec.yml` at the top level and upload to S3.
+      - title: Create the group
+        text: Choose the tag, in-place or blue/green, and how many instances to update at once.
+      - title: Deploy and check
+        text: Open the lifecycle events to see which stage passed or failed.
+      note:
+        label: Remember
+        text: Stuck on “download bundle”? The instance probably cannot read S3, and it can retry for 15 minutes before it fails.
+    id: codedeploy-foundations
+  - title: 'CodeDeploy: local instances'
+    idea: One release process for cloud servers and your own.
+    parts:
+    - watch: 0:57–5:51
+      title: Why deploy to your own servers
+      sub: AWS calls these on-premises instances. They can be physical servers or virtual machines.
+      cards:
+      - title: The need
+        text: Legacy apps, local storage already paid for, or a rule that some systems stay on site.
+      - title: The benefit
+        text: One release process for cloud and local machines, instead of two sets of tools.
+      - title: What works
+        text: Windows, Red Hat, CentOS and Ubuntu servers. The video knows of no agent for macOS.
+      note:
+        label: Remember
+        text: Migration and hybrid setups are fair exam topics, so do not assume everything already runs in AWS.
+    - watch: 8:20–24:22
+      title: Connect a local server to CodeDeploy
+      steps:
+      - title: Install the tools
+        text: Put the AWS CLI and the CodeDeploy agent on the server.
+      - title: Register it
+        text: Give the server a name and a tag. This creates an IAM user for that machine.
+      - title: Add its config
+        text: Move the generated file into the agent’s config folder in `/etc`, then restart the agent.
+      - title: Create the group
+        text: Choose on-premises instances and match the tag you set.
+      - title: Deploy
+        text: Release the same S3 bundle and appspec file you would use on EC2.
+      note:
+        label: Remember
+        text: One IAM user per server is the simple route. Temporary credentials from a role are another option. Script it either way.
+    id: codedeploy-local-instances
+  - title: 'CodePipeline: foundations'
+    idea: Each stage saves its output to S3, and the next stage picks it up.
+    parts:
+    - watch: 0:43–3:35
+      title: How CodePipeline joins the services
+      flow:
+      - title: Source
+        text: CodeCommit, S3 or GitHub
+      - title: Build
+        text: CodeBuild or Jenkins. You can skip it.
+      - title: Deploy
+        text: Beanstalk, CodeDeploy, CloudFormation and others
+      cards:
+      - title: Between stages
+        text: Each stage saves its output to an S3 bucket, and the next stage picks it up from there.
+      - title: What starts it
+        text: CloudWatch Events reacts as soon as code changes. Polling checks at set intervals instead.
+    - watch: 4:40–15:24
+      title: Build a first pipeline
+      steps:
+      - title: Name and role
+        text: A new service role per pipeline keeps permissions separate.
+      - title: Source
+        text: Choose the repository, the branch and how changes are detected.
+      - title: Build
+        text: Pick a CodeBuild project, or create one without leaving the wizard.
+      - title: Deploy
+        text: Pick the target. An Elastic Beanstalk application must already exist.
+      - title: Watch it run
+        text: Each commit starts a run. History shows what ran, when and for how long.
+      note:
+        label: Remember
+        text: You need a source and at least one more stage. Start small, then add test and production stages later.
+    id: codepipeline-foundations
+  - title: 'CodePipeline: actions and transitions'
+    idea: Add the manual approval before the first production run.
+    parts:
+    - watch: 8:06–12:28
+      title: What a pipeline is made of
+      table:
+        head:
+        - Part
+        - What it does
+        rows:
+        - - Stage
+          - A large step such as Build or Deploy
+        - - Action group
+          - A set of actions inside a stage. Groups run from top to bottom.
+        - - Action
+          - 'One task: build, deploy, call Lambda or wait for approval'
+        - - Transition
+          - The link between two stages, which you can switch off
+        - - Artifact
+          - What an action reads or produces, such as the build output
+      note:
+        label: Remember
+        text: The next group starts only when every action in the current one has finished.
+    - watch: 5:35–23:39
+      title: Pause a release before production
+      cards:
+      - title: Manual approval
+        text: The run waits for someone to approve or reject. It can send an SNS message with a review link.
+      - title: Disabled transition
+        text: Nothing passes until you switch it on again. Use it when the build itself is broken.
+      - title: Lambda check
+        text: Your code decides. It must report success or failure, or the pipeline gets stuck.
+      note:
+        label: Remember
+        text: Add the approval before the first production run. In the video, the release reached production while it was still being added.
+    id: codepipeline-actions-and-transitions
+  - title: 'CodeStar: bring it all together'
+    idea: Now retired. The lasting idea is to start every project from one tested template.
+    parts:
+    - watch: 2:41–14:22
+      title: One project across the code services
+      cards:
+      - title: Template
+        text: Choose a language and a target, such as Express on Elastic Beanstalk. The repo and pipeline are made for you.
+      - title: Dashboard
+        text: Commits, builds, pipeline status, CloudWatch metrics and a team wiki sit on one page.
+      - title: Team roles
+        text: Owners manage, contributors change code, and viewers only look.
+      note:
+        label: Retired
+        text: AWS closed the CodeStar console and new projects on 31 July 2024. Learn the pattern, not the screens.
+    - watch: 9:47–17:26
+      title: What the template sets up
+      table:
+        head:
+        - Piece
+        - Its job
+        rows:
+        - - Git repository
+          - Starter code and tests, in CodeCommit or GitHub
+        - - buildspec.yml
+          - Installs packages, runs tests, then packages the CloudFormation template
+        - - template.yml
+          - Describes the infrastructure, so you can repeat it elsewhere
+        - - Pipeline
+          - Builds each commit and deploys through a CloudFormation change set
+        - - Cloud9 (optional)
+          - An editor in the browser, tied to the project
+      note:
+        label: Remember
+        text: 'The lasting idea is consistency: every new project starts from the same tested template.'
+    id: codestar-bring-it-all-together
+    tag: Retired
+- title: Automation
+  text: Building environments and infrastructure the same way every time.
   lessons:
-    - { title: "Elastic Beanstalk: foundations", idea: "You supply the code. Beanstalk creates the servers, proxy and scaling.", page: 24, slides: ["Applications and environments", "Deploy from the console or the CLI"] }
-    - { title: "Elastic Beanstalk: environments and deployments", idea: "Swap URLs between two environments for a blue/green release.", page: 26, slides: ["Choose a deployment policy", "Swap URLs for a blue/green release"] }
-    - { title: "Elastic Beanstalk: work with Docker", idea: "Give Beanstalk a Dockerfile, and it builds and runs the container.", page: 28, slides: ["Why add Docker to Beanstalk", "Deploy a single container"] }
-    - { title: "Elastic Beanstalk: multiple containers", idea: "Use several containers only when scale or structure needs them.", page: 30, slides: ["One environment, several containers", "Read a version 2 Dockerrun file"] }
-    - { title: "Elastic Beanstalk: advanced configuration", idea: "Save the configuration before you change it, so you can load it again.", page: 32, slides: ["Where Beanstalk settings live", "Change settings and recover safely"] }
-    - { title: "ECS: foundations", idea: "A task definition is the blueprint. A task is a running copy of it.", page: 34, slides: ["The parts of ECS", "Choose Fargate or EC2"] }
-    - { title: "ECS: use tasks and services", idea: "Set the host port to 0, and one host can run many containers.", page: 36, slides: ["How a request reaches a container", "Add a new service to a cluster"] }
-    - { title: "CloudFormation: foundations", idea: "Resources are the heart of a template. Make changes there, not by hand.", page: 38, slides: ["Read a CloudFormation template", "From template to running stack"] }
-    - { title: "CloudFormation: deployments and updates", idea: "A change set lets you review a change before anything happens.", page: 40, slides: ["Three ways to change a stack", "Plan a change with a change set"] }
-    - { title: "CloudFormation: use nested stacks", idea: "A child stack must output a value before another child can use it.", page: 42, slides: ["Split one large template into parts", "Package and deploy nested stacks"] }
-    - { title: "Managing apps with OpsWorks", idea: "Managed Chef, now retired. Read it as background.", page: 44, slides: ["OpsWorks is managed Chef", "Stack, layer, instance, app"] }
-    - { title: "Managing apps with OpsWorks, part 2", idea: "Recipes run at five points in a server's life, and their order matters.", page: 46, slides: ["The five lifecycle events", "Scaling choices and cookbook layout"] }
-    - { title: "Managing apps with OpsWorks, part 3", idea: "Change the code, not the server. Replace, don't repair.", page: 48, slides: ["Attach recipes and roll them out", "Keep servers consistent"] }
-- title: "Serverless development"
-  text: "Running code in response to events, with no servers to look after."
+  - title: 'Elastic Beanstalk: foundations'
+    idea: You supply the code. Beanstalk creates the servers, proxy and scaling.
+    parts:
+    - watch: 15:19–20:51
+      title: Applications and environments
+      sub: You supply the code. Elastic Beanstalk creates the servers, proxy and scaling around it.
+      cards:
+      - title: Application
+        text: The container for one product. It holds its versions and all of its environments.
+      - title: Web environment
+        text: Serves requests. Use one small instance for development and a load balancer for production.
+      - title: Worker environment
+        text: Handles long jobs from an SQS queue, with a dead-letter queue for failures.
+    - watch: 2:27–26:03
+      title: Deploy from the console or the CLI
+      table:
+        head:
+        - Step
+        - Console
+        - Command line
+        rows:
+        - - Start
+          - Upload a zip and choose the platform
+          - '`eb init`'
+        - - Create
+          - Create application
+          - '`eb create --single` for one instance'
+        - - Configure
+          - Set the runtime version and start command first
+          - The video sets these in the console afterwards
+        - - Remove
+          - Delete the application and its environments together
+          - With the AWS CLI, delete environments first
+      note:
+        label: Remember
+        text: Zip the files at the top level. If health turns red, request the last 100 log lines and check the start command.
+    id: elastic-beanstalk-foundations
+  - title: 'Elastic Beanstalk: environments and deployments'
+    idea: Swap URLs between two environments for a blue/green release.
+    parts:
+    - watch: 14:45–18:50
+      title: Choose a deployment policy
+      table:
+        head:
+        - Policy
+        - What happens
+        - Capacity during it
+        rows:
+        - - All at once
+          - Every instance gets the new version together
+          - Risk of downtime
+        - - Rolling
+          - Instances update in batches, so versions mix for a while
+          - Drops by one batch
+        - - Rolling with additional batch
+          - A new batch starts before an old one leaves
+          - Stays full
+        - - Immutable
+          - A new set must pass health checks before the old set goes
+          - Stays full
+      note:
+        label: Remember
+        text: The deployment policy covers new app versions. A separate setting covers changes to the servers or the VPC.
+    - watch: 6:02–14:45
+      title: Swap URLs for a blue/green release
+      steps:
+      - title: Copy
+        text: Create a second environment that matches production.
+      - title: Test
+        text: Deploy the new version there and check it on its own URL.
+      - title: Swap
+        text: Use “Swap environment URLs”. It changes DNS while both keep running.
+      - title: Wait
+        text: Allow a few minutes. Cached DNS can show the old version for a while.
+      - title: Finish
+        text: Swap back if something is wrong. If not, remove the old environment to stop paying for it.
+      note:
+        label: Remember
+        text: Run `eb list` and `eb use` before `eb deploy`, so you do not release to the wrong environment.
+    id: elastic-beanstalk-environments-and-deployments
+  - title: 'Elastic Beanstalk: work with Docker'
+    idea: Give Beanstalk a Dockerfile, and it builds and runs the container.
+    parts:
+    - watch: 0:51–3:23, 18:07–19:26
+      title: Why add Docker to Beanstalk
+      sub: You give Beanstalk a Dockerfile, and it builds and runs the container for you.
+      cards:
+      - title: Same everywhere
+        text: Development, testing and production run the same image, so fewer surprises appear on release.
+      - title: Settings in code
+        text: The Dockerfile records the runtime and packages, and changes go through version control.
+      - title: Still servers
+        text: Beanstalk runs an EC2 instance, installs Docker and passes traffic through nginx.
+    - watch: 5:03–17:37
+      title: Deploy a single container
+      table:
+        head:
+        - File or command
+        - What it does
+        rows:
+        - - '`Dockerfile`'
+          - 'Defines the image: base, files, install step, port and start command'
+        - - '`Dockerrun.aws.json`'
+          - Version 1 format. Lists the ports, plus an image name if you have no Dockerfile
+        - - '`docker build`, `docker run`'
+          - Tests the container on your own machine first
+        - - '`eb init`'
+          - Detects Docker and asks which version to use
+        - - '`eb create --single`'
+          - Launches one instance with no load balancer
+      note:
+        label: Remember
+        text: For a private registry, keep the login file in a locked-down S3 bucket and point the configuration at it.
+    id: elastic-beanstalk-work-with-docker
+  - title: 'Elastic Beanstalk: multiple containers'
+    idea: Use several containers only when scale or structure needs them.
+    parts:
+    - watch: 2:21–10:57
+      title: One environment, several containers
+      flow:
+      - title: Browser
+        text: Asks for a page
+      - title: nginx container
+        text: Listens on port 80
+      - title: PHP container
+        text: Runs .php files on port 9000
+      cards:
+      - title: Shared files
+        text: Both containers mount the same app folder, read-only. That lets either one serve from it.
+      - title: Linked by name
+        text: nginx reaches the other container by its name, `php-app`, rather than an address.
+      note:
+        label: Remember
+        text: Use several containers only when scale or structure needs them. The presenter would run this small app in one.
+    - watch: 4:26–17:14
+      title: Read a version 2 Dockerrun file
+      table:
+        head:
+        - Setting
+        - What it does
+        rows:
+        - - volumes
+          - Names the folders on the host that containers can use
+        - - image
+          - The image to run for each container, such as `php:fpm`
+        - - essential
+          - If this container fails, the whole task stops
+        - - memory
+          - How much memory to set aside, for example 128 MiB
+        - - portMappings, links
+          - Opens ports on the host, and connects containers to each other
+        - - mountPoints
+          - Puts a volume at a path inside the container
+      note:
+        label: Remember
+        text: Behind the scenes, ECS runs the containers, so the instance role needs ECS permissions as well.
+    id: elastic-beanstalk-multiple-containers
+  - title: 'Elastic Beanstalk: advanced configuration'
+    idea: Save the configuration before you change it, so you can load it again.
+    parts:
+    - watch: 2:39–12:43
+      title: Where Beanstalk settings live
+      table:
+        head:
+        - Place
+        - What it holds
+        rows:
+        - - '`.elasticbeanstalk/config.yml`'
+          - 'Defaults for the CLI: app, environment, platform, region and SSH key'
+        - - '`eb config`'
+          - The full live settings, including scaling, load balancer and roles
+        - - Saved configuration
+          - A named snapshot of an environment that you can load again
+        - - '`.ebextensions/`'
+          - Settings files kept with your code and applied on each deploy
+      note:
+        label: Remember
+        text: For the exam, know what each of these is for. You are unlikely to need every option name.
+    - watch: 6:28–20:05
+      title: Change settings and recover safely
+      steps:
+      - title: Save first
+        text: Use “Save Configuration” and add a version to the name, such as `development-v1`.
+      - title: Pick the environment
+        text: Check with `eb list`, then switch with `eb use`.
+      - title: Write the setting
+        text: Add `option_settings` to a `.config` file in `.ebextensions`.
+      - title: Deploy
+        text: Run `eb deploy` and read the messages as it updates.
+      - title: Undo if needed
+        text: Load the saved configuration from the console.
+      note:
+        label: Remember
+        text: Try it in development. In the video, a wrong WSGIPath broke the app before the health check showed a problem.
+    id: elastic-beanstalk-advanced-configuration
+  - title: 'ECS: foundations'
+    idea: A task definition is the blueprint. A task is a running copy of it.
+    parts:
+    - watch: 2:24–14:10
+      title: The parts of ECS
+      table:
+        head:
+        - Part
+        - What it is
+        rows:
+        - - Registry (ECR)
+          - Where your images are stored, like a private Docker Hub
+        - - Task definition
+          - 'The blueprint: image, CPU, memory, ports and network mode'
+        - - Task
+          - A running copy of that blueprint
+        - - Service
+          - Keeps a chosen number of tasks running, with a load balancer if you want one
+        - - Cluster
+          - The capacity that services and tasks run on
+      note:
+        label: Remember
+        text: 'The word “service” is used twice: ECS is the AWS service, and you also create services inside it.'
+    - watch: 4:54–23:35
+      title: Choose Fargate or EC2
+      table:
+        head:
+        - ''
+        - Fargate
+        - EC2 launch type
+        rows:
+        - - Servers
+          - Hidden and run by AWS
+          - Visible, and yours to look after
+        - - You pay for
+          - CPU and memory while tasks run
+          - The instances, busy or idle
+        - - Control
+          - Less
+          - More, including instance type
+        - - Good for
+          - Short or irregular jobs, and small teams
+          - Steady workloads, or instances you already have reserved
+      note:
+        label: Remember
+        text: The sample web task runs until you stop it, and it keeps billing. Delete it when you finish.
+    id: ecs-foundations
+  - title: 'ECS: use tasks and services'
+    idea: Set the host port to 0, and one host can run many containers.
+    parts:
+    - watch: 2:24–11:34
+      title: How a request reaches a container
+      flow:
+      - title: Load balancer
+        text: Checks the path in the URL
+      - title: Target group
+        text: Lists where that service runs
+      - title: ECS host
+        text: An EC2 instance in a private subnet
+      - title: Container
+        text: Answers the request
+      cards:
+      - title: Path rules
+        text: '`/products` goes to the product service. The root path goes to the website.'
+      - title: Flexible ports
+        text: Set the host port to 0 and ECS picks a free one, so a host can run many containers.
+      note:
+        label: Remember
+        text: This suits teams that already work with containers. For anything small, it is a lot of parts to manage.
+    - watch: 14:05–33:07
+      title: Add a new service to a cluster
+      steps:
+      - title: Build the image
+        text: CodePipeline and CodeBuild create it and push it to ECR.
+      - title: Define the task
+        text: Set the image address, memory, port mapping and environment variables.
+      - title: Create the service
+        text: Choose how many copies to run, and spread them across zones.
+      - title: Connect it
+        text: Add a path rule on the load balancer and set its order.
+      - title: Update it
+        text: Make a new task revision, then update the service with a forced new deployment.
+      note:
+        label: Remember
+        text: The first build failed because the CodeBuild role could not reach ECR. The demo gave full access; give a real role less.
+    id: ecs-use-tasks-and-services
+  - title: 'CloudFormation: foundations'
+    idea: Resources are the heart of a template. Make changes there, not by hand.
+    parts:
+    - watch: 9:26–15:11
+      title: Read a CloudFormation template
+      table:
+        head:
+        - Section
+        - What it holds
+        rows:
+        - - Parameters
+          - Values you supply at launch, such as key pair, instance type or database name
+        - - Mappings
+          - Lookup tables, for example the right AMI for each region
+        - - Resources
+          - The things AWS creates. This is the heart of the template.
+        - - Outputs
+          - Values returned at the end, such as the website address
+        - - Functions
+          - Helpers such as `Ref` and `Fn::GetAtt` that link the sections
+      note:
+        label: Remember
+        text: Templates can be JSON or YAML. YAML is usually easier to read and review.
+    - watch: 16:49–25:59
+      title: From template to running stack
+      steps:
+      - title: Choose a template
+        text: Use a sample, a file, an S3 link or the visual designer.
+      - title: Fill in values
+        text: Name the stack and enter its parameters.
+      - title: Set safeguards
+        text: Roll back on failure, add alarms and consider termination protection.
+      - title: Create and watch
+        text: The events list shows each resource and where a failure began.
+      - title: Delete
+        text: Removing the stack clears what it created, so nothing is left running up a bill.
+      note:
+        label: Remember
+        text: Drift detection shows when someone has changed a resource by hand. Make changes in the template instead.
+    id: cloudformation-foundations
+  - title: 'CloudFormation: deployments and updates'
+    idea: A change set lets you review a change before anything happens.
+    parts:
+    - watch: 10:38–20:34
+      title: Three ways to change a stack
+      table:
+        head:
+        - Method
+        - What happens
+        - Trade-off
+        rows:
+        - - Update directly
+          - Changes start as soon as you confirm
+          - Cheap, but may interrupt service
+        - - Change set
+          - You review the changes and run them later
+          - Same interruption, at a time you choose
+        - - New stack, then switch
+          - You build a copy and move DNS or the Elastic IP
+          - Little downtime, but two copies to pay for
+      note:
+        label: Remember
+        text: Weigh cost against availability. In the video, a new instance type stopped the server; a security group rule did not.
+    - watch: 12:44–17:31
+      title: Plan a change with a change set
+      steps:
+      - title: Edit the template
+        text: Add the change there, for example opening port 80, so new stacks get it too.
+      - title: Create the change set
+        text: Give it a clear name and description for whoever runs it.
+      - title: Review it
+        text: Check what is added, modified or removed, and whether anything is replaced.
+      - title: Run it
+        text: Execute it at a quiet time. Until then, nothing has changed.
+      - title: Confirm
+        text: Follow the events until the update completes.
+      note:
+        label: Remember
+        text: Reusing the current template lets you change parameter values only. Anything else needs an updated template.
+    id: cloudformation-deployments-and-updates
+  - title: 'CloudFormation: use nested stacks'
+    idea: A child stack must output a value before another child can use it.
+    parts:
+    - watch: 1:43–14:34
+      title: Split one large template into parts
+      cards:
+      - title: Why split
+        text: Teams can own networking, scaling or security separately, and reuse those parts in other projects.
+      - title: How it links
+        text: The main template has `AWS::CloudFormation::Stack` resources, each with a file location and parameters.
+      - title: What sets order
+        text: If one stack needs another’s output, CloudFormation builds the other one first.
+      note:
+        label: Remember
+        text: A child stack must list a value under Outputs before the main template can pass it to another child.
+    - watch: 14:50–22:05
+      title: Package and deploy nested stacks
+      sub: Uploading the main template alone fails, because it cannot find the local child files.
+      steps:
+      - title: Package
+        text: '`aws cloudformation package` uploads the child templates to S3 and writes their links into a new file.'
+      - title: Deploy
+        text: '`aws cloudformation deploy` needs that new file, a stack name and your parameter values.'
+      - title: Check
+        text: The console lists the main stack and each child. Detailed events are in the child stacks.
+      note:
+        label: Remember
+        text: 'Two mistakes from the video: a subnet ID pasted as the VPC ID, and one subnet where at least two were needed.'
+    id: cloudformation-use-nested-stacks
+  - title: Managing apps with OpsWorks
+    idea: Managed Chef, now retired. Read it as background.
+    parts:
+    - watch: 4:39–14:52
+      title: OpsWorks is managed Chef
+      sub: It suits teams that already use Chef, or that need many identical environments.
+      cards:
+      - title: Cookbook
+        text: A package of recipes, kept in Git or as an archive in S3.
+      - title: Recipe
+        text: Says what a server should have. If something is missing, Chef fixes it.
+      - title: Chef 11 or 12
+        text: Version 11 came with built-in cookbooks. Version 12 has none, so you supply everything.
+      note:
+        label: Retired
+        text: OpsWorks Stacks reached end of life on 26 May 2024 and is disabled for everyone. Treat these three videos as background.
+    - watch: 10:02–27:48
+      title: Stack, layer, instance, app
+      table:
+        head:
+        - Level
+        - What you decide there
+        rows:
+        - - Stack
+          - Region, network, operating system, default SSH key and where cookbooks come from
+        - - Layer
+          - 'The blueprint for one type of server: recipes, security groups, storage and load balancer'
+        - - Instance
+          - A server built from a layer. It also takes its name from the layer by default.
+        - - App
+          - The code that runs on those instances
+      note:
+        label: Remember
+        text: Create the load balancer first, because OpsWorks only attaches one that exists. Set recipes before you launch instances.
+    id: managing-apps-with-opsworks
+    tag: Retired
+  - title: Managing apps with OpsWorks, part 2
+    idea: Recipes run at five points in a server's life, and their order matters.
+    parts:
+    - watch: 11:35–17:23
+      title: The five lifecycle events
+      table:
+        head:
+        - Event
+        - When its recipes run
+        rows:
+        - - Setup
+          - Each time an instance boots
+        - - Configure
+          - When an instance joins or leaves the stack, and around app deployments
+        - - Deploy
+          - When you release an app to an instance
+        - - Undeploy
+          - When you remove an app from an instance
+        - - Shutdown
+          - Just before an instance stops, so you can save logs or temporary files
+      note:
+        label: Remember
+        text: Order matters. A recipe that starts Apache fails if it runs before the one that installs it.
+    - watch: 1:20–6:47, 18:24–28:30
+      title: Scaling choices and cookbook layout
+      table:
+        head:
+        - Item
+        - What it means
+        rows:
+        - - 24/7 instance
+          - Runs until you stop it. This is the default.
+        - - Time-based instance
+          - Runs only in the hours you choose
+        - - Load-based instance
+          - Starts and stops on CPU, memory or load averages for the layer
+        - - '`recipes/`'
+          - Ruby files with the steps, such as install a package or start a service
+        - - '`files/` and `templates/`'
+          - Content to copy to the server
+        - - '`metadata.rb`'
+          - The name of the cookbook
+      note:
+        label: Remember
+        text: Auto Scaling groups launch from a fixed AMI. OpsWorks can push changes to servers that are already running.
+    id: managing-apps-with-opsworks-part-2
+    tag: Retired
+  - title: Managing apps with OpsWorks, part 3
+    idea: Change the code, not the server. Replace, don't repair.
+    parts:
+    - watch: 1:17–13:42
+      title: Attach recipes and roll them out
+      steps:
+      - title: Attach
+        text: In the layer, add each recipe to an event as `cookbook::recipe`.
+      - title: New instances
+        text: They run every attached recipe as they start.
+      - title: Existing instances
+        text: Run “Update Custom Cookbooks”, then “Configure” or “Execute Recipes”.
+      - title: Read the log
+        text: A log line at the top of each recipe shows which ones ran.
+      - title: Verify
+        text: Sign in once and confirm the packages, services and files are there.
+      note:
+        label: Remember
+        text: Do not rely on order across separate recipes. If steps must run in sequence, put them in one recipe.
+    - watch: 10:00–18:51
+      title: Keep servers consistent
+      cards:
+      - title: Change the code
+        text: Edit the cookbook, not the server. Manual fixes can be overwritten and break consistency.
+      - title: Replace, don’t repair
+        text: If a server misbehaves, terminate it and launch another. The cookbook rebuilds it.
+      - title: Review first
+        text: Use pull requests, automated tests and a pipeline before changes reach a layer.
+      note:
+        label: Remember
+        text: These habits outlive OpsWorks. They apply equally to CloudFormation, Systems Manager and containers.
+    id: managing-apps-with-opsworks-part-3
+    tag: Retired
+- title: Serverless development
+  text: Running code in response to events, with no servers to look after.
   lessons:
-    - { title: "Lambda foundations", idea: "The trigger starts the function. The role decides what it may use.", page: 51, slides: ["Run code without servers", "Example: react to a file upload"] }
-    - { title: "Lambda: advanced usage", idea: "Three small functions, linked by events, turn a report into audio.", page: 53, slides: ["Turn a report into audio with events", "Build the first function"] }
-    - { title: "Lambda: advanced usage, part 2", idea: "Mark a job complete only after its file is saved.", page: 55, slides: ["What each function needs", "Find the fault in a chain"] }
-    - { title: "Step Functions foundations", idea: "Use it when steps must run in order and you need to track each run.", page: 57, slides: ["What a state machine contains", "Example: move records to a queue"] }
-- title: "Monitoring and logging"
-  text: "Seeing what your systems are doing, and reacting when something changes."
+  - title: Lambda foundations
+    idea: The trigger starts the function. The role decides what it may use.
+    parts:
+    - watch: 3:09–4:10, 12:39–17:47
+      title: Run code without servers
+      sub: Lambda suits small jobs that would otherwise leave a server idle most of the time.
+      cards:
+      - title: Runs on events
+        text: An upload, a queue message, a schedule or an API call can start your function.
+      - title: Pay for use
+        text: You pay for requests, and for run time multiplied by memory. A run can last up to 15 minutes.
+      - title: Needs a role
+        text: The trigger starts the function. The role decides which services it may then use.
+      note:
+        label: Updated
+        text: The video says billing is per 100 ms with 100 million free calls. AWS now bills per 1 ms, with 1 million free requests a month.
+    - watch: 16:42–25:51
+      title: 'Example: react to a file upload'
+      flow:
+      - title: S3
+        text: A file is uploaded
+      - title: Lambda
+        text: Reads the event, gets the file, does the work
+      - title: DynamoDB
+        text: Records what was processed
+      - title: SNS
+        text: Tells people or other functions
+      cards:
+      - title: Set it up
+        text: Add an S3 trigger for “object created”, and filter by folder or file type if you need to.
+      - title: Test it
+        text: Use a sample S3 event before uploading real files. Then read the log output and metrics.
+      note:
+        label: Updated
+        text: When a function reads from an SQS queue, Lambda deletes the messages it handled successfully. By default, failed ones go back to the queue and run again.
+    id: lambda-foundations
+  - title: 'Lambda: advanced usage'
+    idea: Three small functions, linked by events, turn a report into audio.
+    parts:
+    - watch: 0:48–5:21
+      title: Turn a report into audio with events
+      flow:
+      - title: S3
+        text: Report arrives
+      - title: Upload
+        text: Records it
+      - title: Convert
+        text: Polly makes an MP3
+      - title: Notify
+        text: Emails you
+      cards:
+      - title: Three small functions
+        text: Upload, Convert and Notify are separate Lambda functions. Each does one job.
+      - title: What links them
+        text: An SNS topic starts Convert. A change in the DynamoDB table starts Notify.
+      note:
+        label: Remember
+        text: The presenter says some of these steps could be combined. The aim is to show how events chain together.
+    - watch: 9:17–21:31
+      title: Build the first function
+      steps:
+      - title: Create the pieces
+        text: Make a DynamoDB table and two SNS topics first.
+      - title: Start from a blueprint
+        text: It brings a trigger and basic permissions with it.
+      - title: Add what is missing
+        text: Here, the role also needed permission to publish to SNS.
+      - title: Set the variables
+        text: Pass the table name and topic ARN in as environment variables.
+      - title: Test it
+        text: Upload a file, then check S3 and the CloudWatch logs.
+      note:
+        label: Remember
+        text: “Configuration is ambiguously defined” means the bucket still has an old event. Delete it in the bucket’s properties.
+    id: lambda-advanced-usage
+  - title: 'Lambda: advanced usage, part 2'
+    idea: Mark a job complete only after its file is saved.
+    parts:
+    - watch: 2:00–12:44
+      title: What each function needs
+      table:
+        head:
+        - Function
+        - Started by
+        - Permissions
+        rows:
+        - - Upload
+          - A new file in the S3 reports folder
+          - Write to DynamoDB, publish to SNS
+        - - Convert
+          - A message on the SNS topic
+          - Read and write S3, use Polly, update DynamoDB
+        - - Notify
+          - A change in the DynamoDB table
+          - Read the table’s stream, publish to SNS
+      note:
+        label: Remember
+        text: The demo uses full access to save time. In real work, limit each role to the bucket, table or topic it uses.
+    - watch: 13:09–19:55
+      title: Find the fault in a chain
+      cards:
+      - title: Follow the trail
+        text: The table said “completed”, but no audio file was in S3. So the fault was in Convert.
+      - title: Read the logs
+        text: CloudWatch showed “access denied”. The role could read from S3 but not write to it.
+      - title: Fix the order
+        text: Mark a job complete only after the file is saved, or the record can be wrong.
+      note:
+        label: Remember
+        text: Once the role was fixed, Lambda’s retry finished the earlier file too. The video gives Polly’s limit as 3,000 characters a request.
+    id: lambda-advanced-usage-part-2
+  - title: Step Functions foundations
+    idea: Use it when steps must run in order and you need to track each run.
+    parts:
+    - watch: 3:19–12:52
+      title: What a state machine contains
+      sub: You describe the steps in JSON, and each step passes its output to the next.
+      table:
+        head:
+        - Part
+        - What it does
+        rows:
+        - - Task
+          - Does one piece of work, such as calling Lambda or sending to SQS
+        - - Choice
+          - Picks the next step, like an if/else
+        - - Parallel, retry
+          - Runs steps at the same time, or tries a failed step again
+        - - Succeed
+          - Ends the run
+        - - Timeout
+          - Stops a run that takes too long, one hour in the example
+      note:
+        label: Remember
+        text: Choose Step Functions when steps must run in order and you need to know where each run has got to.
+    - watch: 5:53–24:09
+      title: 'Example: move records to a queue'
+      flow:
+      - title: Fill
+        text: Lambda adds ten messages to DynamoDB
+      - title: Check
+        text: Any left? If not, finish
+      - title: Read
+        text: Get the next message
+      - title: Send
+        text: Put it on the SQS queue
+      - title: Remove
+        text: Drop it, then check again
+      cards:
+      - title: Follow a run
+        text: The graph turns green or red step by step, and the history shows each input and output.
+      - title: Keep a record
+        text: DynamoDB still holds the messages afterwards, so you can compare what was sent.
+      note:
+        label: Remember
+        text: A standard SQS queue does not promise order, and it can deliver a message more than once.
+    id: step-functions-foundations
+- title: Monitoring and logging
+  text: Seeing what your systems are doing, and reacting when something changes.
   lessons:
-    - { title: "Monitoring performance with CloudWatch", idea: "Memory use and disk space are not included. An agent has to send them.", page: 60, slides: ["What CloudWatch gives you at the start", "Send your own metric"] }
-    - { title: "Monitoring logs with CloudWatch", idea: "Logs kept in one place survive when a server is removed.", page: 62, slides: ["Why keep logs in one place", "Send a server's logs to CloudWatch"] }
-    - { title: "CloudWatch alarms", idea: "You start with no alarms at all, so set up the ones you need.", page: 64, slides: ["The parts of an alarm", "Set up a CPU alarm by email"] }
-    - { title: "CloudWatch events", idea: "An alarm watches a number. An event watches for something happening.", page: 66, slides: ["Choose an alarm or an event", "Example: snapshot a server when it stops"] }
-    - { title: "CloudWatch and CloudTrail", idea: "CloudWatch shows how systems perform. CloudTrail shows who changed them.", page: 68, slides: ["CloudTrail records account activity", "Keep activity for longer than 90 days"] }
-- title: "Compliance"
-  text: "Keeping systems set up the way you intended after they go live."
+  - title: Monitoring performance with CloudWatch
+    idea: Memory use and disk space are not included. An agent has to send them.
+    parts:
+    - watch: 1:39–14:24
+      title: What CloudWatch gives you at the start
+      cards:
+      - title: Included
+        text: CPU, disk activity, network and status checks for each instance, with no setup.
+      - title: Not included
+        text: Memory in use and how full a disk is. An agent or script has to send those.
+      - title: Kept
+        text: Metrics stay for up to 15 months, even after the instance is terminated.
+      note:
+        label: Remember
+        text: Basic monitoring reports every five minutes. Turn on detailed monitoring for every minute, so short spikes are easier to see.
+    - watch: 14:24–32:21
+      title: Send your own metric
+      steps:
+      - title: Allow it
+        text: Give the instance a role that includes `cloudwatch:PutMetricData`.
+      - title: Get a number
+        text: For example, count log files with `ls -l *.log | wc -l`.
+      - title: Name the server
+        text: Get the instance ID from `169.254.169.254`. Newer setups also need a token.
+      - title: Send it
+        text: Run `aws cloudwatch put-metric-data` with a namespace, dimension, name and value.
+      - title: Repeat it
+        text: Put the commands in a script and schedule it with cron.
+      note:
+        label: Remember
+        text: No output means it worked. A new namespace can take a few minutes to appear in the console.
+    id: monitoring-performance-with-cloudwatch
+  - title: Monitoring logs with CloudWatch
+    idea: Logs kept in one place survive when a server is removed.
+    parts:
+    - watch: 2:47–5:54, 17:41–23:07
+      title: Why keep logs in one place
+      sub: CloudWatch Logs can take log files from EC2, your own servers or another cloud.
+      cards:
+      - title: They survive
+        text: If Auto Scaling removes a server, its logs are still in CloudWatch.
+      - title: Easy to search
+        text: Look across hundreds of servers at once, without signing in to any of them.
+      - title: Safer access
+        text: Helpdesk staff can read logs without being able to touch production servers.
+      note:
+        label: Remember
+        text: Some industries must keep logs for a set time, so check the retention setting on each log group.
+    - watch: 6:18–22:37
+      title: Send a server’s logs to CloudWatch
+      steps:
+      - title: Allow it
+        text: Add a role that can create log groups and streams, and put log events.
+      - title: Install the agent
+        text: The video uses the `awslogs` package.
+      - title: Say what to send
+        text: List each file, with its log group and stream names, in `awslogs.conf`.
+      - title: Start it
+        text: Enable the service so it also runs after a restart.
+      - title: Share it
+        text: Give a group read-only access to the log groups it needs.
+      note:
+        label: Updated
+        text: The awslogs agent is now deprecated and unsupported. Use the unified CloudWatch agent, which sends logs and metrics.
+    id: monitoring-logs-with-cloudwatch
+  - title: CloudWatch alarms
+    idea: You start with no alarms at all, so set up the ones you need.
+    parts:
+    - watch: 9:26–15:45
+      title: The parts of an alarm
+      table:
+        head:
+        - Part
+        - What you decide
+        rows:
+        - - Metric
+          - What to watch, such as CPU on one instance
+        - - Threshold
+          - The value that counts as a problem, such as above 30%
+        - - Data points
+          - How many readings must be over the limit before it goes off
+        - - Missing data
+          - Whether silence counts as good or bad, for example when a server is stopped
+        - - Action
+          - Send an SNS message, scale a group, or act on the instance
+      note:
+        label: Remember
+        text: Three data points at five-minute intervals means 15 minutes over the limit before you hear about it.
+    - watch: 4:26–20:53
+      title: Set up a CPU alarm by email
+      steps:
+      - title: Create a topic
+        text: Make an SNS topic and add your email address.
+      - title: Confirm it
+        text: Open the email from AWS and accept, or no alerts will reach you.
+      - title: Pick the metric
+        text: Find the instance, choose CPU, then click “Select metric”.
+      - title: Set the limit
+        text: Use the chart of past values to find a sensible level.
+      - title: Test it
+        text: Put the server under load and watch the alarm change state.
+      note:
+        label: Remember
+        text: You start with no alarms at all. The video warns they can lag by up to 15 minutes, so do not rely on them for instant alerts.
+    id: cloudwatch-alarms
+  - title: CloudWatch events
+    idea: An alarm watches a number. An event watches for something happening.
+    parts:
+    - watch: 0:46–5:46, 21:42–23:11
+      title: Choose an alarm or an event
+      table:
+        head:
+        - ''
+        - Alarm
+        - Event
+        rows:
+        - - Watches
+          - A number crossing a limit
+          - Something happening in AWS, or a set time
+        - - Example
+          - CPU above 70%
+          - Someone signs in as root
+        - - You must know
+          - What normal looks like
+          - Which action or schedule matters
+        - - Best for
+          - Performance, and your own custom metrics
+          - Changes in your account, and scheduled jobs
+      note:
+        label: Updated
+        text: CloudWatch Events is now called Amazon EventBridge. It uses the same API, so existing rules still work.
+    - watch: 9:08–21:10
+      title: 'Example: snapshot a server when it stops'
+      flow:
+      - title: Instance stops
+        text: State becomes “stopped”
+      - title: Rule matches
+        text: Only for the chosen instance ID
+      - title: Targets run
+        text: EBS snapshot and SNS email
+      cards:
+      - title: Build the rule
+        text: Choose the service, event type and state, then add targets. AWS can create the role for you.
+      - title: No fixed order
+        text: Targets run side by side. If order matters, send the event to Step Functions.
+      note:
+        label: Remember
+        text: A rule keeps running until you remove it. Here, every stop adds another snapshot that you pay to store.
+    id: cloudwatch-events
+  - title: CloudWatch and CloudTrail
+    idea: CloudWatch shows how systems perform. CloudTrail shows who changed them.
+    parts:
+    - watch: 1:07–9:12
+      title: CloudTrail records account activity
+      sub: CloudWatch shows how systems perform. CloudTrail shows who changed them.
+      cards:
+      - title: What it sees
+        text: Console clicks, CLI commands and code all become API calls, and CloudTrail lists them.
+      - title: What you learn
+        text: Who did it, what they did, when, and from which IP address.
+      - title: What limits it
+        text: You can view the last 90 days, and new entries can be many minutes late.
+      note:
+        label: Remember
+        text: If the user shown is “root”, someone signed in with the main account. Staff should use their own logins.
+    - watch: 9:12–25:48
+      title: Keep activity for longer than 90 days
+      steps:
+      - title: Create a trail
+        text: One is enough for most accounts. Apply it to all regions.
+      - title: Choose the events
+        text: Record reads as well as writes, since a read can count as a data breach.
+      - title: Store in S3
+        text: Keep files as long as you need. Turn on encryption and log file validation.
+      - title: Add CloudWatch Logs
+        text: Edit the trail to send events there too, which makes searching far easier.
+      - title: Search
+        text: Filter by user, access key or instance ID to see who did what.
+      note:
+        label: Remember
+        text: Turn it on before you need it. A trail starts from the day you create it and does not fill in the past.
+    id: cloudwatch-and-cloudtrail
+- title: Compliance
+  text: Keeping systems set up the way you intended after they go live.
   lessons:
-    - { title: "AWS Config", idea: "It tells you when a setting is wrong. Fixing it takes extra work.", page: 71, slides: ["How AWS Config checks your setup", "Set up rules and see the results"] }
-    - { title: "AWS Systems Manager", idea: "It looks inside servers and can act, for example by patching them.", page: 73, slides: ["Compare Config with Systems Manager", "Patch a group of servers"] }
-    - { title: "AWS Secrets Manager and Service Catalog", idea: "Keep passwords out of code, and let people launch only approved setups.", page: 75, slides: ["Keep passwords out of your code", "Let people launch only approved setups"] }
-- title: "Before you revise"
-  text: "What has changed on AWS since the course was recorded. Checked 30 December 2026."
+  - title: AWS Config
+    idea: It tells you when a setting is wrong. Fixing it takes extra work.
+    parts:
+    - watch: 2:36–12:44, 20:19–22:37
+      title: How AWS Config checks your setup
+      flow:
+      - title: Change
+        text: Someone alters a resource
+      - title: Recorder
+        text: Notes the new settings
+      - title: Rule
+        text: Compares them with what you want
+      - title: Result
+        text: Compliant or not, with an alert
+      cards:
+      - title: Two timelines
+        text: One lists every change. The other shows only when a resource went in or out of compliance.
+      - title: Mostly alerts
+        text: It tells you about a problem. Fixing it takes extra work, such as a Lambda function.
+      note:
+        label: Remember
+        text: 'A good first rule: check that S3 buckets have versioning on, before someone deletes a file you need.'
+    - watch: 6:19–25:32
+      title: Set up rules and see the results
+      steps:
+      - title: Start the recorder
+        text: Choose which resources to record. It covers one region.
+      - title: Choose outputs
+        text: Pick an S3 bucket, an SNS topic if you want alerts, and a role.
+      - title: Add AWS rules
+        text: For example, S3 versioning or no open common ports.
+      - title: Add your own
+        text: Write a Lambda check that runs on a change, or every 1 to 24 hours.
+      - title: Combine views
+        text: Use an aggregator to see several regions or accounts together.
+      note:
+        label: Remember
+        text: AWS shares ready-made custom rules on GitHub, in `awslabs/aws-config-rules`. Start from one of those.
+    id: aws-config
+  - title: AWS Systems Manager
+    idea: It looks inside servers and can act, for example by patching them.
+    parts:
+    - watch: 0:31–6:25
+      title: Compare Config with Systems Manager
+      table:
+        head:
+        - ''
+        - AWS Config
+        - Systems Manager
+        rows:
+        - - Looks at
+          - Settings of AWS resources
+          - Inside servers too, such as installed patches
+        - - Responds by
+          - Alerting you
+          - 'Taking action: patching, running commands'
+        - - Runs
+          - On changes or set intervals
+          - On a schedule or when you ask
+        - - Covers
+          - Resources in AWS
+          - AWS, plus on-premises servers with the agent
+        - - Setup
+          - Quick
+          - More steps and more planning
+      note:
+        label: Remember
+        text: They work well together. Add CloudTrail and CloudWatch for a fuller view of compliance.
+    - watch: 6:25–25:02
+      title: Patch a group of servers
+      steps:
+      - title: Set a baseline
+        text: 'List what to approve: critical patches at once, others after seven days.'
+      - title: Tag the servers
+        text: Give each one the tag “Patch Group”, for example “web servers”.
+      - title: Set a window
+        text: Say when work may run, such as daily at 1 AM for six hours.
+      - title: Configure patching
+        text: Join the baseline, group and window. Scan only, or scan and install.
+      - title: Check compliance
+        text: See which servers are missing patches, and how serious they are.
+      note:
+        label: Remember
+        text: Nothing happens until you configure patching. If a group is missing, check the region and give it time to appear.
+    id: aws-systems-manager
+  - title: AWS Secrets Manager and Service Catalog
+    idea: Keep passwords out of code, and let people launch only approved setups.
+    parts:
+    - watch: 0:57–9:44
+      title: Keep passwords out of your code
+      sub: A password written into an app can be found by anyone who takes that app apart.
+      cards:
+      - title: Store
+        text: Save a database login, key or other text. It is encrypted with a KMS key.
+      - title: Fetch
+        text: The app asks for the secret when it runs. AWS gives sample code for several languages.
+      - title: Rotate
+        text: A Lambda function can change the password on a schedule, such as every 30 days.
+      note:
+        label: Remember
+        text: A database secret can also hold the host, port and engine, so the app gets everything it needs to connect.
+    - watch: 9:44–17:53
+      title: Let people launch only approved setups
+      sub: Service Catalog gives people a short menu in place of the full AWS console.
+      cards:
+      - title: Product
+        text: A template for one thing people may launch, such as a Linux desktop.
+      - title: Portfolio
+        text: A set of products for one group. A product can be in several portfolios.
+      - title: Limits
+        text: Rules that restrict choices, for example only small test instances.
+      note:
+        label: Remember
+        text: Developers can create and rebuild test environments themselves, and each one still follows your security rules.
+    id: aws-secrets-manager-and-service-catalog
+- title: Before you revise
+  text: What has changed on AWS since the course was recorded. Checked 30 December 2026.
   lessons:
-    - { title: "Changes since the videos", idea: "OpsWorks and CodeStar are retired, and CloudWatch Events is now EventBridge.", page: 77, slides: ["What has changed since the videos", "Tools with a newer replacement"] }
+  - title: Changes since the videos
+    idea: OpsWorks and CodeStar are retired, and CloudWatch Events is now EventBridge.
+    parts:
+    - watch: Checked 30 December 2026
+      title: What has changed since the videos
+      table:
+        head:
+        - Topic
+        - In the videos
+        - Now
+        rows:
+        - - OpsWorks
+          - Three videos on Stacks with Chef
+          - Reached end of life on 26 May 2024
+        - - CodeStar
+          - A dashboard for new projects
+          - No new projects or console since 31 July 2024
+        - - CodeCommit
+          - A standard choice for source control
+          - Closed to new customers in July 2024, then reopened in November 2025
+        - - Lambda billing
+          - Per 100 ms
+          - Per 1 ms
+        - - The exam
+          - 170 minutes
+          - 'DOP-C02: 180 minutes, 75 questions, $300'
+      source: 'Sources: AWS documentation, AWS pricing and certification pages, and the AWS DevOps Blog'
+    - watch: Checked 30 December 2026
+      title: Tools with a newer replacement
+      table:
+        head:
+        - Topic
+        - In the videos
+        - Now
+        rows:
+        - - CloudWatch Events
+          - A part of CloudWatch
+          - Renamed Amazon EventBridge, with the same API
+        - - Sending logs
+          - The awslogs agent
+          - Deprecated. Use the unified CloudWatch agent
+        - - Beanstalk with several containers
+          - Multi-container Docker on the first Amazon Linux
+          - Retired 18 July 2022. Move to ECS on Amazon Linux 2023, which still reads the version 2 file
+      source: 'Sources: AWS documentation for EventBridge, CloudWatch Logs and Elastic Beanstalk'
+    id: changes-since-the-videos

@@ -7,21 +7,42 @@ author_profile: false
 ---
 
 {% include base_path %}
-{% include hub-hero.html eyebrow="Technology" title="AWS DevOps" sub="Study notes for the AWS Certified DevOps Engineer – Professional exam. Open a lesson to see its two slides." %}
+{% include hub-hero.html eyebrow="Technology" title="AWS DevOps" sub="Study notes for the AWS Certified DevOps Engineer – Professional exam: 35 short lessons, from a first commit to compliance." %}
+
+<section class="lp-wrap lp-section dv-top">
+  <div class="dv-find" hidden>
+    <label for="dv-q">Search the notes</label>
+    <input id="dv-q" type="search" placeholder="Try blue/green, buildspec or SQS" autocomplete="off">
+    <p class="dv-count" role="status"></p>
+  </div>
+  <nav class="dv-nav" aria-label="Modules">
+    {% for m in site.data.aws_devops %}<a href="#{{ m.title | slugify }}">{{ m.title }}</a>{% endfor %}
+  </nav>
+</section>
 
 {% for m in site.data.aws_devops %}
-<section class="lp-wrap lp-section">
+<section class="lp-wrap lp-section dv-module" id="{{ m.title | slugify }}">
   <h2 class="lp-h2">{{ m.title }}</h2>
   <p class="dv-text">{{ m.text }}</p>
   <div class="dv-list">
     {% for l in m.lessons %}
-    <details class="dv-item">
-      <summary>
-        <span class="dv-main"><strong>{{ l.title }}</strong><span>{{ l.idea }}</span></span>
-      </summary>
-      <div class="dv-slides">
-        {% for s in l.slides %}{% assign n = l.page | plus: forloop.index0 %}
-        <a href="{{ base_path }}/images/aws-devops/{{ n }}.webp"><img src="{{ base_path }}/images/aws-devops/{{ n }}.webp" alt="Slide: {{ s | escape }}" width="1456" height="820" loading="lazy"></a>
+    <details class="dv-item" id="{{ l.id }}">
+      <summary><span class="dv-main"><strong>{{ l.title }}{% if l.tag %} <em class="dv-tag">{{ l.tag }}</em>{% endif %}</strong><span>{{ l.idea }}</span></span></summary>
+      <div class="dv-body">
+        {% for p in l.parts %}
+        <div class="dv-part">
+          <h3>{% include dv-text.html t=p.title %}</h3>
+          {% if p.sub %}<p class="dv-sub">{% include dv-text.html t=p.sub %}</p>{% endif %}
+          {% if p.flow %}<ol class="dv-flow">{% for f in p.flow %}<li><strong>{% include dv-text.html t=f.title %}</strong><span>{% include dv-text.html t=f.text %}</span></li>{% endfor %}</ol>{% endif %}
+          {% if p.cards %}<div class="dv-cards">{% for c in p.cards %}<div><h4>{% include dv-text.html t=c.title %}</h4><p>{% include dv-text.html t=c.text %}</p></div>{% endfor %}</div>{% endif %}
+          {% if p.steps %}<ol class="dv-steps">{% for s in p.steps %}<li><strong>{% include dv-text.html t=s.title %}</strong><span>{% include dv-text.html t=s.text %}</span></li>{% endfor %}</ol>{% endif %}
+          {% if p.table %}<table class="dv-table"><thead><tr>{% for h in p.table.head %}{% if h == "" %}<td></td>{% else %}<th scope="col">{{ h | escape }}</th>{% endif %}{% endfor %}</tr></thead><tbody>
+            {% for r in p.table.rows %}<tr>{% for c in r %}{% if forloop.first %}<th scope="row">{% include dv-text.html t=c %}</th>{% else %}<td data-label="{{ p.table.head[forloop.index0] | escape }}">{% include dv-text.html t=c %}</td>{% endif %}{% endfor %}</tr>{% endfor %}
+          </tbody></table>{% endif %}
+          {% if p.note %}<p class="dv-note"><strong>{{ p.note.label }}</strong><span>{% include dv-text.html t=p.note.text %}</span></p>{% endif %}
+          {% if p.source %}<p class="dv-source">{{ p.source }}</p>{% endif %}
+          {% if p.watch contains ":" %}<p class="dv-source">Course video {{ p.watch }}</p>{% endif %}
+        </div>
         {% endfor %}
       </div>
     </details>
@@ -29,3 +50,4 @@ author_profile: false
   </div>
 </section>
 {% endfor %}
+<script src="{{ base_path }}/assets/js/aws-notes.js?v={{ site.time | date: '%s' }}" defer></script>

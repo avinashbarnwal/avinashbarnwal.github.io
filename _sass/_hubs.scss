@@ -355,35 +355,95 @@
 @media (max-width: 760px) { .tv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2em 0.8em; } .tv-note { aspect-ratio: auto; grid-column: 1 / -1; } }
 
 /* AWS DevOps notes */
+.dv-top { padding-bottom: 0; }
+.dv-find {
+  margin: 0 0 1.6em;
+  label { display: block; margin: 0 0 0.5em; color: $sr-text; font-size: 1rem; font-weight: 600; }
+  input {
+    display: block; box-sizing: border-box; width: 100%; max-width: 560px; margin: 0; padding: 0.75em 0.9em;
+    border: 1px solid #6b6b76; border-radius: 0; background: $sr-card; color: $sr-text; font: inherit; font-size: 1rem; box-shadow: none;
+    &::placeholder { color: $sr-text-3; opacity: 1; }
+    &:focus { outline: 2px solid $sr-indigo; outline-offset: 0; }
+  }
+}
+.dv-count { min-height: 1.5em; margin: 0.6em 0 0; color: $sr-text-2; font-size: 1rem; }
+.dv-nav {
+  display: flex; flex-wrap: wrap; gap: 0.6em;
+  a { padding: 0.5em 0.9em; border: 1px solid $sr-border; background: $sr-card; color: $sr-text; font-size: 1rem; text-decoration: none; }
+  a:hover { border-color: $sr-indigo; color: $sr-text; }
+}
+.dv-find[hidden], .dv-nav[hidden], .dv-module[hidden], .dv-item[hidden] { display: none; }
+.dv-module, .dv-item { scroll-margin-top: 70px; }
 .dv-text { margin: 0 0 1.4em; color: $sr-text-2; font-size: 1.05rem; }
 .dv-list { border-top: 1px solid $sr-border; }
 .dv-item {
   border-bottom: 1px solid $sr-border;
   summary {
-    display: flex;
-    gap: 1.2em;
-    align-items: baseline;
-    padding: 1em 0.4em;
-    cursor: pointer;
-    list-style: none;
+    display: flex; gap: 1.2em; align-items: baseline; padding: 1em 0; cursor: pointer; list-style: none;
     &::-webkit-details-marker { display: none; }
-    &::after { content: "+"; margin-left: auto; color: $sr-indigo; font-size: 1.4rem; line-height: 1; }
-    &:hover { background: $sr-card; }
-    &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: -2px; }
+    &::after { content: "+"; margin-left: auto; color: $sr-indigo; font-size: 1.5rem; line-height: 1; }
+    &:hover strong { color: $sr-indigo; }
+    &:focus-visible { outline: 2px solid $sr-indigo; outline-offset: 2px; }
   }
   &[open] summary::after { content: "\2212"; }
+  code { padding: 0.1em 0.35em; border: 0; border-radius: 0; background: $sr-surface-2; color: $sr-text; font-family: $agent-mono; font-size: 0.9em; overflow-wrap: anywhere; }
 }
 .dv-main {
   display: block;
-  strong { display: block; color: $sr-text; font-size: 1.1rem; font-weight: 600; }
-  span { display: block; margin-top: 0.2em; color: $sr-text-2; font-size: 1rem; line-height: 1.5; }
+  strong { display: block; color: $sr-text; font-size: 1.15rem; font-weight: 600; }
+  > span { display: block; margin-top: 0.2em; color: $sr-text-2; font-size: 1rem; line-height: 1.5; }
 }
-.dv-slides {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1em;
-  padding: 0.4em 0.4em 1.6em;
-  a { display: block; }
-  img { display: block; width: 100%; height: auto; border-radius: 0; }
+.dv-tag { margin-left: 0.4em; padding: 0.15em 0.5em; border: 1px solid #6b6b76; color: $sr-text-2; font-size: 0.85rem; font-style: normal; font-weight: 400; white-space: nowrap; }
+.dv-body { padding: 0.6em 0 2.4em; }
+.dv-part {
+  + .dv-part { margin-top: 2.8em; }
+  h3 { margin: 0 0 0.8em; color: $sr-text; font-size: 1.45rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+  p, li, td, th { color: $sr-text-2; font-size: 1rem; line-height: 1.55; }
+  .dv-sub { max-width: 65ch; margin: -0.4em 0 1.2em; }
+  .dv-source { margin: 0.9em 0 0; color: $sr-text-3; font-size: 0.9rem; }
 }
-@media (max-width: 760px) { .dv-slides { grid-template-columns: minmax(0, 1fr); } .dv-item summary { gap: 0.6em; } }
+.dv-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; border: 1px solid $sr-border; background: $sr-border;
+  > div { padding: 1.1em 1.2em 1.2em; background: $sr-card; }
+  h4 { margin: 0 0 0.4em; color: $sr-text; font-size: 1.1rem; font-weight: 600; }
+  p { margin: 0; }
+}
+.dv-flow {
+  display: flex; gap: 2em; margin: 0 0 1.2em; padding: 0; list-style: none;
+  li { position: relative; flex: 1 1 0; min-width: 0; margin: 0; padding: 1em 1.1em; border: 1px solid $sr-indigo; background: $sr-card; }
+  li + li::before { content: "\2192"; position: absolute; top: 50%; left: -2em; width: 2em; color: $sr-indigo; font-size: 1.1rem; line-height: 1; text-align: center; transform: translateY(-50%); }
+  strong { display: block; color: $sr-text; font-size: 1.05rem; }
+  span { display: block; margin-top: 0.2em; line-height: 1.45; }
+}
+.dv-steps {
+  margin: 0; padding: 0; list-style: none; counter-reset: dv; border-top: 1px solid $sr-border;
+  li { display: grid; grid-template-columns: 2em 13em minmax(0, 1fr); gap: 0 0.8em; margin: 0; padding: 0.75em 0; border-bottom: 1px solid $sr-border; counter-increment: dv; }
+  li::before { content: counter(dv); color: $sr-indigo; font-size: 1.1rem; font-weight: 600; }
+  strong { color: $sr-text; }
+}
+.dv-table {
+  display: table; width: 100%; margin: 0; border: 0; border-collapse: collapse; background: transparent;
+  th, td { padding: 0.75em 1.4em 0.75em 0; border: 0; border-bottom: 1px solid $sr-border; background: transparent; text-align: left; vertical-align: top; }
+  thead, thead tr { background: transparent; }
+  thead th, thead td { border-bottom-color: #6b6b76; color: $sr-text-3; font-size: 0.95rem; font-weight: 600; }
+  tbody th { min-width: 9em; color: $sr-text; font-weight: 600; }
+  tbody th code { font-weight: 400; }
+}
+.dv-part .dv-note {
+  display: flex; gap: 1.2em; margin: 1.2em 0 0; padding: 0.9em 1.2em; background: $sr-surface-2; color: $sr-text;
+  strong { flex: none; min-width: 5.6em; color: $sr-indigo-lt; }
+}
+@media (max-width: 760px) {
+  .dv-flow { flex-direction: column; gap: 1.8em; li + li::before { content: "\2193"; top: -1.5em; left: 0; width: 100%; transform: none; } }
+  .dv-steps li { grid-template-columns: 1.6em minmax(0, 1fr); span { grid-column: 2; } }
+  .dv-table {
+    display: block;
+    thead { display: none; }
+    tbody, tr, th, td { display: block; }
+    tr { padding: 0.8em 0; border-bottom: 1px solid $sr-border; }
+    th, td { padding: 0; border: 0; }
+    td { margin-top: 0.3em; }
+    tr td:nth-child(n + 2):not(:only-of-type)::before { content: attr(data-label) ": "; color: $sr-text-3; }
+  }
+  .dv-part .dv-note { display: block; strong { display: block; } }
+}
