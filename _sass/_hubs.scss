@@ -332,16 +332,14 @@
   gap: 1.6em 1.2em;
   figure { display: block; margin: 0; }
   img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 0; }
-  .tv-wide { grid-column: 1 / -1; img { aspect-ratio: auto; } }
+  figcaption small { display: block; margin-top: 0.2em; color: $sr-text-2; font-size: 0.9rem; font-weight: 400; a { color: inherit; } }
   figcaption { margin: 0.6em 0 0; color: $sr-text; font-family: inherit; font-size: 1.1rem; font-weight: 600; }
 }
 .tv-note {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   gap: 0.6em;
-  aspect-ratio: 1;
-  align-self: start;
+  grid-column: 1 / -1;
   padding: 1.4em;
   border: 1px solid $sr-border;
   background: $sr-card;
@@ -353,7 +351,7 @@
   .tv-note__go { color: $sr-indigo; text-decoration: underline; }
   &:hover { background: $sr-surface-2; color: $sr-text-2; }
 }
-@media (max-width: 760px) { .tv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2em 0.8em; } .tv-note { aspect-ratio: auto; grid-column: 1 / -1; } }
+@media (max-width: 760px) { .tv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2em 0.8em; } }
 
 /* AWS DevOps notes */
 .dv-top { padding-bottom: 0; }

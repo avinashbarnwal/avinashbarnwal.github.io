@@ -1,9 +1,9 @@
 # Places on /travel/, one photo each. Photos: images/travel/<photo>.jpg
-# wide: true shows a photo across the full row, uncropped.
+# credit and credit_url (optional) name the photographer of a photo that is not mine.
 # focus (optional) is the part of the photo to keep when it is cropped square.
 - country: India
   places:
-    - { name: "IIT Kharagpur", photo: iit-kharagpur, alt: "A cricket team in whites, wearing medals", wide: true }
+    - { name: "IIT Kharagpur", photo: iit-kharagpur-team, alt: "A cricket team in whites, wearing medals" }
     - { name: "Mumbai", photo: mumbai, alt: "A decorated Ganesh idol and a crowd of devotees" }
     - { name: "Rishikesh", photo: rishikesh, alt: "A tall statue of Shiva holding a trident", focus: "50% 45%" }
 - country: United States
@@ -11,7 +11,7 @@
     - { name: "Niagara Falls", photo: niagara-falls, alt: "Avinash looking out over Niagara Falls" }
     - { name: "San Francisco", photo: san-francisco, alt: "The Golden Gate Bridge under low cloud" }
     - { name: "Washington, DC", photo: washington-dc, alt: "Avinash under cherry trees in blossom", focus: "50% 100%" }
-    - { name: "New York City", photo: new-york-city-poster, alt: "Avinash presenting a research poster" }
+    - { name: "New York City", photo: new-york-city-skyline, alt: "The Manhattan skyline under a pink and purple sunset", credit: "Srikanta H. U., Wikimedia Commons", credit_url: "https://commons.wikimedia.org/wiki/File:Pink_and_purple_skyline_(Unsplash).jpg" }
     - { name: "Miami", photo: miami, alt: "A white beach and blue sea" }
     - { name: "Virginia Beach", photo: virginia-beach, alt: "Avinash on the beach at night with lights behind" }
     - { name: "Arlington", photo: arlington, alt: "Avinash sitting among trees strung with lights" }

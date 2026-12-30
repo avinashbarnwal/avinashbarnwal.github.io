@@ -16,9 +16,9 @@ author_profile: false
   <h2 class="lp-h2">{{ c.country }}</h2>
   <div class="tv-grid">
     {% for p in c.places %}
-    <figure{% if p.wide %} class="tv-wide"{% endif %}>
+    <figure>
       <img src="{{ base_path }}/images/travel/{{ p.photo }}.jpg" alt="{{ p.alt }}" loading="lazy"{% if p.focus %} style="object-position: {{ p.focus }}"{% endif %}>
-      <figcaption>{{ p.name }}</figcaption>
+      <figcaption>{{ p.name }}{% if p.credit %}<small>Photo: <a href="{{ p.credit_url }}">{{ p.credit }}</a></small>{% endif %}</figcaption>
     </figure>
     {% endfor %}
     {% if c.country == "India" %}{% assign ch = site.posts | where: "title", "My Journey in Chennai" | first %}{% if ch %}
