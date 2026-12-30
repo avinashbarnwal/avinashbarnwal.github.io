@@ -11,7 +11,7 @@
     - { name: "Niagara Falls", photo: niagara-falls, alt: "Avinash looking out over Niagara Falls" }
     - { name: "San Francisco", photo: san-francisco, alt: "The Golden Gate Bridge under low cloud" }
     - { name: "Washington, DC", photo: washington-dc, alt: "Avinash under cherry trees in blossom", focus: "50% 100%" }
-    - { name: "New York City", photo: new-york-city-skyline, alt: "The Manhattan skyline under a pink and purple sunset", credit: "Srikanta H. U., Wikimedia Commons", credit_url: "https://commons.wikimedia.org/wiki/File:Pink_and_purple_skyline_(Unsplash).jpg" }
+    - { name: "New York City", photo: new-york-city-night, alt: "Museum steps and columns lit up at night" }
     - { name: "Miami", photo: miami, alt: "A white beach and blue sea" }
     - { name: "Virginia Beach", photo: virginia-beach, alt: "Avinash on the beach at night with lights behind" }
     - { name: "Arlington", photo: arlington, alt: "Avinash sitting among trees strung with lights" }
