@@ -16,7 +16,7 @@ author_profile: false
   <h2 class="lp-h2">{{ c.country }}</h2>
   <div class="tv-grid">
     {% for p in c.places %}
-    <figure>
+    <figure{% if p.wide %} class="tv-wide"{% endif %}>
       <img src="{{ base_path }}/images/travel/{{ p.photo }}.jpg" alt="{{ p.alt }}" loading="lazy"{% if p.focus %} style="object-position: {{ p.focus }}"{% endif %}>
       <figcaption>{{ p.name }}</figcaption>
     </figure>
