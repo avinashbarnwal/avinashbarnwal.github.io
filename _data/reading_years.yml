@@ -1,6 +1,6 @@
 # Yearly Goodreads numbers shown on /books/, newest first.
 # Images: images/books/<year>-shelf.jpg (shelves only) and <year>-in-books.jpg (full poster)
-- {year: 2026, books: 21, pages: 6764, rating: "4.15", longest: "How to Think Like a CEO", longest_pages: 470}
+- {year: 2026, books: 24, pages: 7868, rating: "3.99", longest: "How to Think Like a CEO", longest_pages: 470}
 - {year: 2025, books: 36, pages: 10534, rating: "3.83", longest: "Personal History", longest_pages: 642}
 - {year: 2024, books: 55, pages: 16584, rating: "3.69", longest: "A Short History of Nearly Everything", longest_pages: 544}
 - {year: 2023, books: 39, pages: 10179, rating: "4.12", longest: "Sapiens", longest_pages: 512}
